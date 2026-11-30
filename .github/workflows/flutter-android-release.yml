@@ -1,0 +1,56 @@
+name: Flutter Android Release
+
+on:
+  push:
+    tags:
+      - 'v0.1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  publish-apk:
+    name: Compilar y adjuntar APK a la versión
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: Proyecto_1_Optica_22121280/optica_22121280/flutter_app
+    steps:
+      - name: Obtener código de la etiqueta
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Java
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+      - name: Instalar dependencias
+        run: flutter pub get --enforce-lockfile
+      - name: Compilar el APK de demostración
+        run: flutter build apk --debug --no-pub
+      - name: Publicar APK en GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          apk=Lumina-Optica-demo.apk
+          cp build/app/outputs/flutter-apk/app-debug.apk "$apk"
+          if assets=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name'); then
+            if ! grep -Fxq "$apk" <<< "$assets"; then
+              gh release upload "$GITHUB_REF_NAME" "$apk"
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$apk" \
+              --verify-tag --prerelease --latest=false \
+              --title "Lúmina Óptica · práctica GitHub Actions · $GITHUB_REF_NAME" \
+              --notes 'APK de demostración. Usa Django local mediante adb reverse tcp:8000 tcp:8000.'
+          fi

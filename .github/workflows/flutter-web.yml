@@ -1,0 +1,38 @@
+name: Flutter Web
+
+on:
+  push:
+    paths:
+      - 'Proyecto_1_Optica_22121280/optica_22121280/flutter_app/**'
+      - '.github/workflows/flutter-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    name: Compilar y guardar Flutter Web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Proyecto_1_Optica_22121280/optica_22121280/flutter_app
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v7.0.1
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+      - name: Instalar dependencias
+        run: flutter pub get --enforce-lockfile
+      - name: Compilar para web
+        run: flutter build web --no-pub --no-web-resources-cdn
+      - name: Guardar compilación web
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lumina-web
+          path: Proyecto_1_Optica_22121280/optica_22121280/flutter_app/build/web/
+          if-no-files-found: error

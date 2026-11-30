@@ -2,6 +2,8 @@ name: Flutter Web
 
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'Proyecto_1_Optica_22121280/optica_22121280/flutter_app/**'
       - '.github/workflows/flutter-web.yml'

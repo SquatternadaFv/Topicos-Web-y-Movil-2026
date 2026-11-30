@@ -1,4 +1,5 @@
 from decimal import Decimal, InvalidOperation
+from .receta import CAMPOS_BASE, normalizar_receta
 
 class ErrorDominio(Exception):
     def __init__(self, mensaje, status=400, campos=None):
@@ -10,7 +11,7 @@ USOS = ('general', 'estudio', 'oficina', 'exterior')
 def validar_entradas(datos):
     if not isinstance(datos, dict):
         raise ErrorDominio('El cuerpo debe ser un objeto JSON.')
-    campos = {'horas_pantalla', 'horas_exterior', 'presupuesto', 'uso_principal', 'prefiere_fotocromatico'}
+    campos = set(CAMPOS_BASE) | {'receta'}
     errores, resultado = {}, {}
     for campo, minimo, maximo in [('horas_pantalla', 0, 16), ('horas_exterior', 0, 12), ('presupuesto', 300, 10000)]:
         valor = datos.get(campo)
@@ -33,6 +34,8 @@ def validar_entradas(datos):
         errores['prefiere_fotocromatico'] = 'Debe ser verdadero o falso.'
     else:
         resultado['prefiere_fotocromatico'] = datos['prefiere_fotocromatico']
+    if 'receta' in datos:
+        resultado['receta'] = normalizar_receta(datos['receta'], errores)
     for campo in datos.keys() - campos:
         errores[campo] = 'Campo no permitido; el servidor calcula el resultado y el precio.'
     if errores:

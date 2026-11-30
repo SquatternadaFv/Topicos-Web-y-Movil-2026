@@ -33,6 +33,23 @@ class RecommendationView extends StatelessWidget {
         style: const TextStyle(fontSize: 22, color: ink),
       ),
       const SizedBox(height: 18),
+      FichaOpticaView(ficha: result.paquete.fichaOptica),
+      const SizedBox(height: 10),
+      if (result.entradas['receta'] case final Json receta) ...[
+        Text(
+          'Receta en cilindro negativo',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        for (final ojo in const ['od', 'oi'])
+          Text(
+            '${ojo.toUpperCase()} · Esfera ${receta[ojo]['esfera']} D · '
+            'Cilindro ${receta[ojo]['cilindro']} D · '
+            'Eje ${receta[ojo]['eje'] == null ? '—' : "${receta[ojo]['eje']}°"} · '
+            'Adición ${receta[ojo]['adicion']} D',
+          ),
+        if (receta['dp'] != null) Text('DP binocular ${receta['dp']} mm'),
+        const SizedBox(height: 12),
+      ],
       Wrap(
         spacing: 8,
         children: result.paquete.tratamientos
@@ -219,21 +236,31 @@ class _ResultScreenState extends State<ResultScreen> {
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Text(error!, style: const TextStyle(color: Colors.red)),
               ),
-            FilledButton.icon(
-              onPressed: loading ? null : confirm,
-              icon: loading
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.check),
-              label: Text(
-                loading
-                    ? 'Registrando…'
-                    : 'Registrar solicitud y obtener folio',
+            if (widget.recommendation.requiereRevision)
+              const ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.fact_check_outlined),
+                title: Text('Revisión profesional'),
+                subtitle: Text(
+                  'Confirma el diseño, el montaje y los rangos del proveedor antes de cotizar. La receta solo se usa en esta consulta.',
+                ),
+              )
+            else
+              FilledButton.icon(
+                onPressed: loading ? null : confirm,
+                icon: loading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.check),
+                label: Text(
+                  loading
+                      ? 'Registrando…'
+                      : 'Registrar solicitud y obtener folio',
+                ),
               ),
-            ),
             const SizedBox(height: 24),
           ],
         ),

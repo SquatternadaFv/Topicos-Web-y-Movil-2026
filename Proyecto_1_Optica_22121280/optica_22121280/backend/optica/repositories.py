@@ -1,11 +1,13 @@
 """Único borde de persistencia usado por los servicios de negocio."""
 from .models import Paquete, Orden
+from django.db.models import Q
 
 class CatalogoRepository:
     def listar(self, busqueda=''):
         qs = Paquete.objects.filter(activo=True)
         if busqueda:
-            qs = qs.filter(nombre__icontains=busqueda)
+            qs = qs.filter(Q(nombre__icontains=busqueda) | Q(codigo__icontains=busqueda) |
+                           Q(descripcion__icontains=busqueda) | Q(ficha_optica__tipo__icontains=busqueda))
         return list(qs)
 
     def obtener(self, codigo):

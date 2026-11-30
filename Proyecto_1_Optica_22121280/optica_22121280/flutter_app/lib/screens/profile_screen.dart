@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/api_client.dart';
 import '../models/models.dart';
 import '../widgets/common.dart';
+import '../widgets/formulario_receta.dart';
 import 'result_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -16,14 +17,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final pantalla = TextEditingController(text: '8');
   final exterior = TextEditingController(text: '1');
   final presupuesto = TextEditingController(text: '700');
+  final od = CamposOjo(), oi = CamposOjo();
+  final dp = TextEditingController();
   String uso = 'oficina';
-  bool foto = false, loading = false;
+  bool foto = false, loading = false, conReceta = false;
   String? error;
   @override
   void dispose() {
     pantalla.dispose();
     exterior.dispose();
     presupuesto.dispose();
+    od.dispose();
+    oi.dispose();
+    dp.dispose();
     super.dispose();
   }
 
@@ -52,6 +58,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'presupuesto': double.parse(presupuesto.text.replaceAll(',', '.')),
       'uso_principal': uso,
       'prefiere_fotocromatico': foto,
+      if (conReceta)
+        'receta': {
+          'od': od.toJson(),
+          'oi': oi.toJson(),
+          if (dp.text.trim().isNotEmpty) 'dp': FormularioReceta.numero(dp.text),
+        },
     };
     try {
       final result = await widget.api.recomendar(profile);
@@ -156,6 +168,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onChanged: loading ? null : (v) => setState(() => foto = v),
             ),
             const SizedBox(height: 20),
+            SwitchListTile(
+              key: const Key('usar_receta'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Comparar con una receta óptica'),
+              subtitle: const Text(
+                'Captura opcional de ambos ojos para revisión profesional.',
+              ),
+              value: conReceta,
+              onChanged: loading
+                  ? null
+                  : (value) => setState(() => conReceta = value),
+            ),
+            if (conReceta)
+              FormularioReceta(od: od, oi: oi, dp: dp, habilitado: !loading),
+            const SizedBox(height: 12),
             if (error != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),

@@ -5,8 +5,8 @@ from typing import Protocol
 import joblib
 import pandas as pd
 from .validation import ErrorDominio
+from .receta import CAMPOS_MODELO, caracteristicas
 
-CAMPOS = ['horas_pantalla', 'horas_exterior', 'presupuesto', 'uso_principal', 'prefiere_fotocromatico']
 RUTA_MODELO = Path(__file__).resolve().parent / 'modelo' / 'modelo_optica.joblib'
 
 class Predictor(Protocol):
@@ -22,7 +22,8 @@ class RecomendadorArbol:
             raise ErrorDominio('Modelo no disponible. Ejecuta ml/entrenar.py y reinicia el backend.', 503) from exc
 
     def ranking(self, entradas):
-        probabilidades = self.modelo.predict_proba(pd.DataFrame([entradas], columns=CAMPOS))[0]
+        perfil = pd.DataFrame([caracteristicas(entradas)], columns=list(CAMPOS_MODELO))
+        probabilidades = self.modelo.predict_proba(perfil)[0]
         return sorted([(str(c), float(p)) for c, p in zip(self.modelo.classes_, probabilidades)], key=lambda par: (-par[1], par[0]))
 
 @lru_cache(maxsize=1)

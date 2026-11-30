@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
 import 'data/api_client.dart';
+import 'data/connection_preferences.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/order_screen.dart';
 import 'screens/chat_screen.dart';
+import 'screens/connection_dialog.dart';
 import 'widgets/common.dart';
 
-void main() => runApp(const OpticaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  String? savedUrl;
+  try {
+    savedUrl = await ConnectionPreferences().loadUrl();
+  } catch (_) {
+    // La configuración de compilación sigue disponible si falla el almacenamiento.
+  }
+  runApp(OpticaApp(api: ApiClient(baseUrl: savedUrl)));
+}
 
 class OpticaApp extends StatelessWidget {
   final ApiClient? api;
@@ -86,12 +97,28 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  late final api = widget.api ?? ApiClient();
+  late ApiClient api = widget.api ?? ApiClient();
   late final tabs = TabController(length: 4, vsync: this);
   int selected = 0;
   void select(int index) {
     tabs.animateTo(index);
     setState(() => selected = index);
+  }
+
+  Future<void> configureConnection() async {
+    final next = await showDialog<ApiClient>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => ConnectionDialog(currentUrl: api.baseUrl),
+    );
+    if (next == null) return;
+    if (!mounted) {
+      next.dispose();
+      return;
+    }
+    final previous = api;
+    setState(() => api = next);
+    previous.dispose();
   }
 
   @override
@@ -147,8 +174,16 @@ class _HomeScreenState extends State<HomeScreen>
                 ],
               ),
             ),
+          IconButton(
+            tooltip: 'Conexión',
+            onPressed: configureConnection,
+            icon: const Icon(Icons.wifi_rounded),
+          ),
           Padding(
-            padding: EdgeInsets.only(right: desktop ? 48 : 22, left: 24),
+            padding: EdgeInsets.only(
+              right: desktop ? 48 : 16,
+              left: desktop ? 24 : 2,
+            ),
             child: Center(
               child: Text(
                 'ÓPTICA',
@@ -167,6 +202,7 @@ class _HomeScreenState extends State<HomeScreen>
           const Divider(height: 1),
           Expanded(
             child: IndexedStack(
+              key: ObjectKey(api),
               index: selected,
               children: [
                 CatalogScreen(api: api, onRecommend: () => select(1)),

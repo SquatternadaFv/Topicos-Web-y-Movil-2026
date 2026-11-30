@@ -1,84 +1,187 @@
 {
-  "version": "asistente-v1-cb544a468f18",
+  "version": "asistente-v2-a41ddd6a9db8",
   "sklearn": "1.8.0",
-  "filas": 160,
-  "entrenamiento": 128,
-  "prueba": 32,
+  "filas": 500,
+  "sha256_dataset": "baea2fa9291f07e5a3404be7d2f0115b6e520695867dab391d4bc175d60c3123",
+  "entrenamiento": 300,
+  "validacion": 100,
+  "prueba": 100,
   "semilla_split": 42,
-  "umbral_inferencia": 0.3,
-  "accuracy": 0.75,
+  "semilla_validacion": 43,
+  "umbral_inferencia": 0.35,
+  "margen_minimo": 0.0,
+  "seleccion_umbral": "Solo validación; coste error=1, aclaración=0.35; cobertura mínima 70%.",
+  "seleccion_modelo": "F1 macro de validación; nunca métricas de prueba.",
+  "modelo_elegido": {
+    "peso_palabras": 1.0,
+    "C": 12.0,
+    "f1_macro_validacion": 0.6666637832449179,
+    "accuracy_validacion": 0.67
+  },
+  "exploracion_validacion": [
+    {
+      "peso_palabras": 1.0,
+      "C": 2.0,
+      "f1_macro_validacion": 0.6228153926683339,
+      "accuracy_validacion": 0.63
+    },
+    {
+      "peso_palabras": 1.0,
+      "C": 6.0,
+      "f1_macro_validacion": 0.6563977825007237,
+      "accuracy_validacion": 0.66
+    },
+    {
+      "peso_palabras": 1.0,
+      "C": 12.0,
+      "f1_macro_validacion": 0.6666637832449179,
+      "accuracy_validacion": 0.67
+    },
+    {
+      "peso_palabras": 2.0,
+      "C": 2.0,
+      "f1_macro_validacion": 0.6282345052645564,
+      "accuracy_validacion": 0.63
+    },
+    {
+      "peso_palabras": 2.0,
+      "C": 6.0,
+      "f1_macro_validacion": 0.6343317630082336,
+      "accuracy_validacion": 0.64
+    },
+    {
+      "peso_palabras": 2.0,
+      "C": 12.0,
+      "f1_macro_validacion": 0.6237736936266348,
+      "accuracy_validacion": 0.63
+    },
+    {
+      "peso_palabras": 4.0,
+      "C": 2.0,
+      "f1_macro_validacion": 0.6016750353227335,
+      "accuracy_validacion": 0.61
+    },
+    {
+      "peso_palabras": 4.0,
+      "C": 6.0,
+      "f1_macro_validacion": 0.6168719299313928,
+      "accuracy_validacion": 0.62
+    },
+    {
+      "peso_palabras": 4.0,
+      "C": 12.0,
+      "f1_macro_validacion": 0.6168719299313928,
+      "accuracy_validacion": 0.62
+    }
+  ],
+  "accuracy": 0.73,
+  "aciertos": 73,
+  "cobertura_prueba": 0.78,
+  "accuracy_aceptadas": 0.8076923076923077,
   "clases": [
+    "ayuda",
+    "buscar_productos",
     "catalogo",
+    "comparar_productos",
     "detalle_producto",
     "explicar_recomendacion",
     "fuera_dominio",
+    "informacion_tratamientos",
     "politicas",
     "recomendar",
     "saludo",
     "seguimiento"
   ],
-  "vocabulario": 638,
+  "vocabulario": 3606,
+  "caracteristicas_por_tipo": {
+    "palabras": 1340,
+    "caracteres": 2266
+  },
   "reporte": {
-    "catalogo": {
-      "precision": 1.0,
+    "ayuda": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1-score": 0.5,
+      "support": 8.0
+    },
+    "buscar_productos": {
+      "precision": 0.8888888888888888,
       "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 4.0
+      "f1-score": 0.9411764705882353,
+      "support": 8.0
+    },
+    "catalogo": {
+      "precision": 0.6363636363636364,
+      "recall": 0.875,
+      "f1-score": 0.7368421052631579,
+      "support": 8.0
+    },
+    "comparar_productos": {
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "f1-score": 0.7142857142857143,
+      "support": 8.0
     },
     "detalle_producto": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 4.0
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1-score": 0.8235294117647058,
+      "support": 8.0
     },
     "explicar_recomendacion": {
-      "precision": 0.42857142857142855,
-      "recall": 0.75,
-      "f1-score": 0.5454545454545454,
-      "support": 4.0
+      "precision": 0.5833333333333334,
+      "recall": 0.875,
+      "f1-score": 0.7,
+      "support": 8.0
     },
     "fuera_dominio": {
-      "precision": 1.0,
-      "recall": 0.25,
-      "f1-score": 0.4,
-      "support": 4.0
+      "precision": 0.7777777777777778,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.6666666666666666,
+      "support": 12.0
+    },
+    "informacion_tratamientos": {
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "f1-score": 0.7142857142857143,
+      "support": 8.0
     },
     "politicas": {
       "precision": 0.6666666666666666,
       "recall": 0.5,
       "f1-score": 0.5714285714285714,
-      "support": 4.0
+      "support": 8.0
     },
     "recomendar": {
-      "precision": 0.6,
-      "recall": 0.75,
-      "f1-score": 0.6666666666666666,
-      "support": 4.0
+      "precision": 0.6363636363636364,
+      "recall": 0.875,
+      "f1-score": 0.7368421052631579,
+      "support": 8.0
     },
     "saludo": {
       "precision": 1.0,
-      "recall": 0.75,
-      "f1-score": 0.8571428571428571,
-      "support": 4.0
+      "recall": 0.625,
+      "f1-score": 0.7692307692307693,
+      "support": 8.0
     },
     "seguimiento": {
-      "precision": 0.8,
-      "recall": 1.0,
-      "f1-score": 0.8888888888888888,
-      "support": 4.0
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
+      "support": 8.0
     },
-    "accuracy": 0.75,
+    "accuracy": 0.73,
     "macro avg": {
-      "precision": 0.8119047619047619,
-      "recall": 0.75,
-      "f1-score": 0.7411976911976912,
-      "support": 32.0
+      "precision": 0.750736531986532,
+      "recall": 0.7361111111111112,
+      "f1-score": 0.7291072940647242,
+      "support": 100.0
     },
     "weighted avg": {
-      "precision": 0.8119047619047619,
-      "recall": 0.75,
-      "f1-score": 0.7411976911976912,
-      "support": 32.0
+      "precision": 0.7518181818181818,
+      "recall": 0.73,
+      "f1-score": 0.7266096689688021,
+      "support": 100.0
     }
   },
   "matriz_confusion": [
@@ -88,37 +191,95 @@
       0,
       0,
       0,
+      1,
+      1,
       0,
       0,
-      0
-    ],
-    [
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      3,
-      0,
-      0,
-      0,
+      1,
       0,
       1
     ],
     [
       0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      0,
       0,
       0,
       1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
       1,
-      2,
+      5,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      7,
+      0,
+      1,
+      1,
       0,
       0
     ],
@@ -127,29 +288,41 @@
       0,
       2,
       0,
+      0,
+      1,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
       2,
       0,
       0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4,
+      0,
+      0,
       0
     ],
     [
-      0,
-      0,
-      1,
-      0,
-      0,
-      3,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
       1,
       0,
       0,
       0,
-      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
       0
     ],
     [
@@ -160,8 +333,26 @@
       0,
       0,
       0,
-      4
+      0,
+      1,
+      2,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
     ]
   ],
-  "limitacion": "Prueba pequeña de frases redactadas, sin validación con clientes reales; accuracy del clasificador, no de respuestas completas."
+  "limitacion": "Frases académicas redactadas, sin clientes reales. Mismo origen de redacción entre particiones; no demuestra generalización universal. Métrica del clasificador, no de operaciones ni de respuestas completas."
 }

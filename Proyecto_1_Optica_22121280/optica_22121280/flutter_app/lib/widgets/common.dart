@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/models.dart';
 
 const ink = Color(0xFF302638);
 const accent = Color(0xFFE1D5F3);
@@ -25,6 +26,35 @@ class PageBody extends StatelessWidget {
       ),
     ),
   );
+}
+
+class FichaOpticaView extends StatelessWidget {
+  final Json ficha;
+  const FichaOpticaView({super.key, required this.ficha});
+
+  @override
+  Widget build(BuildContext context) {
+    if (ficha.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${ficha['tipo']} · ${ficha['material']} · índice ${ficha['indice']}',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Potencias de ${ficha['potencia_min']} a ${ficha['potencia_max']} D por meridiano · cilindro hasta ${ficha['cilindro_max']} D en magnitud.',
+        ),
+        if ((ficha['adicion_max'] as num? ?? 0) > 0)
+          Text(
+            'Adición de ${ficha['adicion_min']} a ${ficha['adicion_max']} D.',
+          ),
+        if (ficha['solo_con_receta'] == true)
+          const Text('Requiere receta en ambos ojos.'),
+      ],
+    );
+  }
 }
 
 class ErrorPanel extends StatelessWidget {

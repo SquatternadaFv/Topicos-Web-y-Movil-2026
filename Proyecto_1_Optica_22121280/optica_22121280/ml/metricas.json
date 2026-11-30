@@ -1,81 +1,248 @@
 {
-  "version": "optica-v1-f68e75c47161",
+  "version": "optica-v2-2f749691070a",
   "sklearn": "1.8.0",
-  "origen": "sintético; no validación clínica ni evidencia de eficacia",
-  "filas": 1200,
-  "entrenamiento": 960,
-  "prueba": 240,
+  "origen": "sintético; mide el aprendizaje de una simulación comercial",
+  "filas": 15000,
+  "perfiles_con_receta": 10724,
+  "entrenamiento": 12000,
+  "prueba": 3000,
+  "semilla_generacion": 22121280,
   "semilla_split": 42,
-  "accuracy": 0.9375,
+  "accuracy": 0.929,
+  "pesos_etiquetado_sintetico": {
+    "miopia": 0.55,
+    "hipermetropia": 0.4,
+    "astigmatismo": 1.05,
+    "diferencia_ojos": 0.35,
+    "pantalla": 0.8,
+    "exterior": 1.0,
+    "fotocromatico": 3.0,
+    "adicion": 1.8
+  },
+  "importancia_permutacion_prueba": {
+    "horas_pantalla": 0.15942,
+    "horas_exterior": 0.17792,
+    "presupuesto": 0.0,
+    "prefiere_fotocromatico": 0.05942,
+    "con_receta": 0.11192,
+    "od_miopia": 0.03317,
+    "od_hipermetropia": 0.0135,
+    "od_astigmatismo": 0.02675,
+    "od_adicion": 0.45308,
+    "oi_miopia": 0.02908,
+    "oi_hipermetropia": 0.01433,
+    "oi_astigmatismo": 0.04725,
+    "oi_adicion": 0.00175,
+    "diferencia_ojos": 0.01742,
+    "uso_principal": 0.07225
+  },
   "clases": [
+    "alto-indice-167",
+    "alto-indice-174",
+    "alto-indice-foto",
     "antirreflejante",
     "esencial",
     "fotocromatico",
-    "premium"
+    "policarbonato",
+    "premium",
+    "progresivo",
+    "progresivo-foto"
   ],
   "matriz_confusion": [
     [
-      38,
+      55,
+      3,
+      4,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      8,
+      83,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      9,
+      446,
+      0,
+      0,
+      6,
+      3,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      154,
+      0,
       0,
       2,
-      3
+      1,
+      0,
+      0
     ],
     [
+      0,
+      0,
+      0,
+      0,
+      56,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      0,
+      337,
+      1,
+      5,
+      0,
+      0
+    ],
+    [
+      15,
       0,
       19,
+      2,
       0,
-      4
+      3,
+      36,
+      8,
+      0,
+      0
     ],
     [
       0,
       0,
-      67,
-      4
+      16,
+      1,
+      0,
+      1,
+      6,
+      437,
+      0,
+      0
     ],
     [
       0,
-      1,
-      1,
-      101
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      171,
+      45
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      23,
+      1012
     ]
   ],
   "reporte": {
+    "alto-indice-167": {
+      "precision": 0.6707317073170732,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.7482993197278912,
+      "support": 65.0
+    },
+    "alto-indice-174": {
+      "precision": 0.8736842105263158,
+      "recall": 0.83,
+      "f1-score": 0.8512820512820513,
+      "support": 100.0
+    },
+    "alto-indice-foto": {
+      "precision": 0.892,
+      "recall": 0.9369747899159664,
+      "f1-score": 0.9139344262295082,
+      "support": 476.0
+    },
     "antirreflejante": {
-      "precision": 1.0,
-      "recall": 0.8837209302325582,
-      "f1-score": 0.9382716049382716,
-      "support": 43.0
+      "precision": 0.9808917197452229,
+      "recall": 0.9808917197452229,
+      "f1-score": 0.9808917197452229,
+      "support": 157.0
     },
     "esencial": {
-      "precision": 0.95,
-      "recall": 0.8260869565217391,
-      "f1-score": 0.8837209302325582,
-      "support": 23.0
+      "precision": 1.0,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9824561403508771,
+      "support": 58.0
     },
     "fotocromatico": {
-      "precision": 0.9571428571428572,
-      "recall": 0.9436619718309859,
-      "f1-score": 0.950354609929078,
-      "support": 71.0
+      "precision": 0.9711815561959655,
+      "recall": 0.9656160458452722,
+      "f1-score": 0.9683908045977011,
+      "support": 349.0
+    },
+    "policarbonato": {
+      "precision": 0.6792452830188679,
+      "recall": 0.43373493975903615,
+      "f1-score": 0.5294117647058824,
+      "support": 83.0
     },
     "premium": {
-      "precision": 0.9017857142857143,
-      "recall": 0.9805825242718447,
-      "f1-score": 0.9395348837209302,
-      "support": 103.0
+      "precision": 0.9520697167755992,
+      "recall": 0.9479392624728851,
+      "f1-score": 0.95,
+      "support": 461.0
     },
-    "accuracy": 0.9375,
+    "progresivo": {
+      "precision": 0.8814432989690721,
+      "recall": 0.7916666666666666,
+      "f1-score": 0.8341463414634146,
+      "support": 216.0
+    },
+    "progresivo-foto": {
+      "precision": 0.9574266792809839,
+      "recall": 0.9777777777777777,
+      "f1-score": 0.9674952198852772,
+      "support": 1035.0
+    },
+    "accuracy": 0.929,
     "macro avg": {
-      "precision": 0.9522321428571429,
-      "recall": 0.908513095714282,
-      "f1-score": 0.9279705072052096,
-      "support": 240.0
+      "precision": 0.8858674171829101,
+      "recall": 0.8676272289715984,
+      "f1-score": 0.8726307787987826,
+      "support": 3000.0
     },
     "weighted avg": {
-      "precision": 0.9403794642857143,
-      "recall": 0.9375,
-      "f1-score": 0.9371605447329787,
-      "support": 240.0
+      "precision": 0.9277034028992962,
+      "recall": 0.929,
+      "f1-score": 0.92705854451622,
+      "support": 3000.0
     }
   }
 }

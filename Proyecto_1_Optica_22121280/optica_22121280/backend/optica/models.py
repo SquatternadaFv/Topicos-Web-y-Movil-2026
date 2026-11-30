@@ -9,6 +9,7 @@ class Paquete(models.Model):
     precio = models.DecimalField(max_digits=9, decimal_places=2)
     tratamientos = models.JSONField(default=list)
     fotocromatico = models.BooleanField(default=False)
+    ficha_optica = models.JSONField(default=dict, blank=True)
     disponible = models.BooleanField(default=True)
     activo = models.BooleanField(default=True)
 

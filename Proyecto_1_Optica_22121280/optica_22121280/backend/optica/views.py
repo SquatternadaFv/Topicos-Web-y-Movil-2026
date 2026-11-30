@@ -51,7 +51,9 @@ def detalle(request, codigo):
 
 @api(['POST'])
 def recomendar(request):
-    return JsonResponse(servicio.recomendar(cuerpo(request)))
+    response = JsonResponse(servicio.recomendar(cuerpo(request)))
+    response['Cache-Control'] = 'no-store'
+    return response
 
 @api(['POST'])
 def registrar(request):

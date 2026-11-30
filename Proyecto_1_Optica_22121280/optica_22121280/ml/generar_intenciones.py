@@ -1,6 +1,8 @@
 """Dataset propio, redactado para el dominio comercial ficticio de Lúmina."""
 import csv
+import unicodedata
 from pathlib import Path
+from intenciones_ampliadas import ADICIONALES
 
 ROOT=Path(__file__).resolve().parent
 FRASES={
@@ -66,10 +68,19 @@ def generar():
     with ruta.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=['id','texto','intencion','origen'])
         w.writeheader()
-        for intencion,textos in FRASES.items():
+        todas = {k: list(v) for k, v in FRASES.items()}
+        for intencion, textos in ADICIONALES.items():
+            todas.setdefault(intencion, []).extend(textos)
+        vistos = set()
+        for intencion,textos in todas.items():
             for i,texto in enumerate(textos,1):
+                normal = ''.join(c for c in unicodedata.normalize('NFD', texto.casefold()) if unicodedata.category(c) != 'Mn')
+                normal = ' '.join(normal.split())
+                if normal in vistos:
+                    continue
+                vistos.add(normal)
                 w.writerow({'id':f'{intencion}-{i:02d}','texto':texto,'intencion':intencion,'origen':'redacción académica propia asistida; sin conversaciones reales'})
-    print(f'Dataset del asistente: {sum(map(len,FRASES.values()))} frases, {len(FRASES)} intenciones.')
+    print(f'Dataset del asistente: {len(vistos)} frases únicas, {len(todas)} intenciones.')
 
 
 if __name__=='__main__':generar()

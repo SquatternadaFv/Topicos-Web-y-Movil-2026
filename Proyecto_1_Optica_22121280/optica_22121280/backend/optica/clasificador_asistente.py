@@ -20,6 +20,7 @@ class ClasificadorIntenciones:
             self.pipeline=artefacto['pipeline']
             self.version=artefacto['version']
             self.umbral=artefacto['umbral']
+            self.margen=artefacto.get('margen', 0.)
         except (OSError,ValueError,KeyError,TypeError) as error:
             raise ErrorDominio('Asistente no disponible. Ejecuta ml/entrenar_asistente.py y reinicia el backend.',503) from error
 
@@ -31,8 +32,10 @@ class ClasificadorIntenciones:
         probs=self.pipeline.predict_proba([texto])[0]
         orden=sorted(zip(self.pipeline.classes_,probs),key=lambda par:(-par[1],par[0]))
         etiqueta,confianza=orden[0]
-        intencion=str(etiqueta) if confianza>=self.umbral else 'aclaracion'
+        margen=float(orden[0][1]-orden[1][1])
+        intencion=str(etiqueta) if confianza>=self.umbral and margen>=self.margen else 'aclaracion'
         return {'intencion':intencion,'confianza':float(confianza),'version':self.version,
+                'clase_modelo':str(etiqueta),'margen':margen,
                 'ranking_intenciones':[{'intencion':str(k),'probabilidad':float(v)} for k,v in orden[:3]]}
 
 

@@ -18,10 +18,45 @@ class ApiClient {
   final String baseUrl;
   final http.Client _client;
   ApiClient({String? baseUrl, http.Client? client})
-    : baseUrl = (baseUrl ?? defaultUrl).replaceFirst(RegExp(r'/+$'), ''),
+    : baseUrl = normalizeBaseUrl(baseUrl ?? defaultUrl),
       _client = client ?? http.Client();
 
-  Future<Json> _request(String path, {Json? body, String? key}) async {
+  static String normalizeBaseUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
+    if (uri == null ||
+        !['http', 'https'].contains(uri.scheme) ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        uri.hasQuery ||
+        uri.hasFragment ||
+        uri.port < 1 ||
+        uri.port > 65535) {
+      throw const FormatException(
+        'Escribe una dirección http:// o https:// válida.',
+      );
+    }
+    final path = uri.path.replaceFirst(RegExp(r'/+$'), '');
+    if (path.isNotEmpty && path != '/api') {
+      throw const FormatException(
+        'La dirección debe terminar en /api o indicar solo el servidor.',
+      );
+    }
+    return uri.replace(path: '/api').toString();
+  }
+
+  Future<void> checkConnection() async {
+    final result = await _request('salud/');
+    if (result['estado'] != 'ok' || result['proyecto'] != 'Optica 22121280') {
+      throw ApiException('Esa dirección no corresponde al servidor de Lúmina.');
+    }
+  }
+
+  Future<Json> _request(
+    String path, {
+    Json? body,
+    String? key,
+    Duration timeout = const Duration(seconds: 15),
+  }) async {
     try {
       final uri = Uri.parse('$baseUrl/$path');
       final response =
@@ -35,7 +70,7 @@ class ApiClient {
                       },
                       body: jsonEncode(body),
                     ))
-              .timeout(const Duration(seconds: 15));
+              .timeout(timeout);
       Json j;
       try {
         j = jsonDecode(utf8.decode(response.bodyBytes)) as Json;
@@ -59,11 +94,13 @@ class ApiClient {
       return j;
     } on TimeoutException {
       throw ApiException(
-        'La conexión tardó demasiado. Reintenta; la confirmación conserva su clave para evitar duplicados.',
+        key == null
+            ? 'La conexión tardó demasiado. Intenta de nuevo.'
+            : 'La conexión tardó demasiado. Reintenta; la confirmación conserva su clave para evitar duplicados.',
       );
     } on http.ClientException {
       throw ApiException(
-        'No se pudo conectar. Revisa que Django esté activo y la URL base sea correcta.',
+        'No se pudo conectar. Servidor: $baseUrl. Comprueba que la PC esté encendida, que ambos equipos estén en la misma Wi-Fi y revisa Conexión en el encabezado.',
       );
     }
   }
@@ -83,12 +120,15 @@ class ApiClient {
       Orden(await _request('ordenes/', body: body, key: key));
   Future<Orden> consultar(String folio) async =>
       Orden(await _request('ordenes/${Uri.encodeComponent(folio.trim())}/'));
-  Future<Json> conversar(String mensaje, {String? folio}) => _request(
-    'asistente/',
-    body: {
-      'mensaje': mensaje.trim(),
-      if (folio != null && folio.trim().isNotEmpty) 'folio': folio.trim(),
-    },
-  );
+  Future<Json> conversar(String mensaje, {String? folio, Json? contexto}) =>
+      _request(
+        'asistente/',
+        timeout: const Duration(seconds: 60),
+        body: {
+          'mensaje': mensaje.trim(),
+          if (folio != null && folio.trim().isNotEmpty) 'folio': folio.trim(),
+          if (contexto != null && contexto.isNotEmpty) 'contexto': contexto,
+        },
+      );
   void dispose() => _client.close();
 }

@@ -75,15 +75,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Cuatro paquetes. Encuentra el que acompaña tu rutina.',
-              ),
+              const Text('Paquetes monofocales y progresivos para comparar.'),
               const SizedBox(height: 18),
               TextField(
                 controller: search,
                 onSubmitted: (_) => reload(),
                 decoration: InputDecoration(
-                  labelText: 'Buscar por nombre',
+                  labelText: 'Buscar por nombre o tipo de lente',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: IconButton(
                     onPressed: reload,
@@ -106,7 +104,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     return const Padding(
                       padding: EdgeInsets.all(32),
                       child: Text(
-                        'No hay paquetes con ese nombre. Prueba otra búsqueda.',
+                        'No hay paquetes que coincidan con esa búsqueda.',
                       ),
                     );
                   }
@@ -453,6 +451,8 @@ class _DetailScreenState extends State<DetailScreen> {
                 const SizedBox(height: 20),
                 Text(p.descripcion),
                 const SizedBox(height: 18),
+                FichaOpticaView(ficha: p.fichaOptica),
+                const SizedBox(height: 12),
                 ...p.tratamientos.map(
                   (t) => ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -467,7 +467,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'Fotografía de referencia del armazón. Los tratamientos corresponden a la descripción del paquete de demostración; no incluye una prescripción ni una graduación automática.',
+                  'Fotografía de referencia del armazón. Los rangos de fabricación corresponden al catálogo de demostración.',
                 ),
               ],
             ),

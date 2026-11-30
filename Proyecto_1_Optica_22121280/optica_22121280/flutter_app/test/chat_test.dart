@@ -39,7 +39,14 @@ void main() {
       await tester.pump();
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(
-        tester.widget<IconButton>(find.byType(IconButton)).onPressed,
+        tester
+            .widget<IconButton>(
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is IconButton && widget.tooltip == 'Enviar mensaje',
+              ),
+            )
+            .onPressed,
         isNull,
       );
       expect(requests.single.url.path, '/api/asistente/');

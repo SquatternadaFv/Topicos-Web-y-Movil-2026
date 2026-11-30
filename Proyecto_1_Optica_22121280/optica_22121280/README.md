@@ -1,5 +1,7 @@
 # Lúmina Óptica · Proyectos 1 y 2 individuales
 
+**Lúmina 1.4.0.** La comparación acepta una receta óptica por ojo, el catálogo ofrece diez paquetes de demostración y el asistente redacta respuestas con Ollama local y fuentes recuperadas. [Cómo instalar, probar y reproducir el entrenamiento](docs/RECETA_Y_ASISTENTE.md)
+
 **Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**  
 Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia  
 Tópicos Selectos de Tecnologías Web y Móvil · Entrega de análisis: 12 de noviembre de 2026

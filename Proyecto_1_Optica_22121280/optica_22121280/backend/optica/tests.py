@@ -17,7 +17,7 @@ class FlujoTests(TestCase):
         return self.client.post('/api/' + ruta + '/', json.dumps(datos), content_type='application/json', **headers)
 
     def test_catalogo_busqueda_y_detalle(self):
-        self.assertEqual(len(self.client.get('/api/catalogo/').json()['resultados']), 4)
+        self.assertEqual(len(self.client.get('/api/catalogo/').json()['resultados']), 10)
         self.assertEqual(len(self.client.get('/api/catalogo/?q=Claridad').json()['resultados']), 1)
         self.assertEqual(self.client.get('/api/catalogo/esencial/').json()['precio'], '650.00')
         self.assertEqual(self.client.get('/api/catalogo/no-existe/').status_code, 404)

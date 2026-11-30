@@ -1,109 +1,466 @@
-|--- numericas__horas_pantalla <= 6.50
-|   |--- numericas__horas_exterior <= 3.50
-|   |   |--- categoricas__uso_principal_exterior <= 0.50
-|   |   |   |--- numericas__horas_pantalla <= 4.50
-|   |   |   |   |--- numericas__presupuesto <= 850.00
-|   |   |   |   |   |--- class: esencial
-|   |   |   |   |--- numericas__presupuesto >  850.00
-|   |   |   |   |   |--- numericas__presupuesto <= 2500.00
+|--- numericas__od_adicion <= 0.38
+|   |--- numericas__con_receta <= 0.50
+|   |   |--- numericas__horas_pantalla <= 6.88
+|   |   |   |--- numericas__horas_exterior <= 3.88
+|   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |--- numericas__horas_pantalla <= 4.88
 |   |   |   |   |   |   |--- class: esencial
-|   |   |   |   |   |--- numericas__presupuesto >  2500.00
-|   |   |   |   |   |   |--- class: esencial
-|   |   |   |--- numericas__horas_pantalla >  4.50
-|   |   |   |   |--- class: antirreflejante
-|   |   |--- categoricas__uso_principal_exterior >  0.50
-|   |   |   |--- numericas__presupuesto <= 2500.00
-|   |   |   |   |--- class: fotocromatico
-|   |   |   |--- numericas__presupuesto >  2500.00
-|   |   |   |   |--- class: fotocromatico
-|   |--- numericas__horas_exterior >  3.50
-|   |   |--- numericas__prefiere_fotocromatico <= 0.50
-|   |   |   |--- numericas__presupuesto <= 600.00
-|   |   |   |   |--- numericas__horas_exterior <= 6.50
+|   |   |   |   |   |--- numericas__horas_pantalla >  4.88
+|   |   |   |   |   |   |--- class: antirreflejante
+|   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
 |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |--- numericas__horas_exterior >  6.50
-|   |   |   |   |   |--- class: fotocromatico
-|   |   |   |--- numericas__presupuesto >  600.00
-|   |   |   |   |--- numericas__presupuesto <= 2500.00
-|   |   |   |   |   |--- numericas__horas_pantalla <= 5.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |   |--- numericas__horas_pantalla >  5.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |--- numericas__presupuesto >  2500.00
-|   |   |   |   |   |--- numericas__horas_exterior <= 6.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |   |--- numericas__horas_exterior >  6.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |--- numericas__prefiere_fotocromatico >  0.50
-|   |   |   |--- numericas__horas_exterior <= 8.50
-|   |   |   |   |--- numericas__horas_pantalla <= 4.50
-|   |   |   |   |   |--- numericas__horas_exterior <= 6.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |   |--- numericas__horas_exterior >  6.50
-|   |   |   |   |   |   |--- class: fotocromatico
-|   |   |   |   |--- numericas__horas_pantalla >  4.50
-|   |   |   |   |   |--- class: fotocromatico
-|   |   |   |--- numericas__horas_exterior >  8.50
+|   |   |   |--- numericas__horas_exterior >  3.88
 |   |   |   |   |--- class: fotocromatico
-|--- numericas__horas_pantalla >  6.50
-|   |--- numericas__horas_exterior <= 3.50
-|   |   |--- categoricas__uso_principal_exterior <= 0.50
-|   |   |   |--- numericas__presupuesto <= 850.00
-|   |   |   |   |--- numericas__horas_pantalla <= 12.50
+|   |   |--- numericas__horas_pantalla >  6.88
+|   |   |   |--- numericas__horas_exterior <= 3.88
+|   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
 |   |   |   |   |   |--- class: antirreflejante
-|   |   |   |   |--- numericas__horas_pantalla >  12.50
-|   |   |   |   |   |--- class: antirreflejante
-|   |   |   |--- numericas__presupuesto >  850.00
-|   |   |   |   |--- numericas__prefiere_fotocromatico <= 0.50
-|   |   |   |   |   |--- numericas__presupuesto <= 2500.00
-|   |   |   |   |   |   |--- class: antirreflejante
-|   |   |   |   |   |--- numericas__presupuesto >  2500.00
-|   |   |   |   |   |   |--- class: antirreflejante
-|   |   |   |   |--- numericas__prefiere_fotocromatico >  0.50
-|   |   |   |   |   |--- numericas__presupuesto <= 1750.00
-|   |   |   |   |   |   |--- class: antirreflejante
-|   |   |   |   |   |--- numericas__presupuesto >  1750.00
-|   |   |   |   |   |   |--- class: antirreflejante
-|   |   |--- categoricas__uso_principal_exterior >  0.50
-|   |   |   |--- numericas__horas_pantalla <= 11.50
-|   |   |   |   |--- numericas__horas_exterior <= 1.50
+|   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
 |   |   |   |   |   |--- class: premium
-|   |   |   |   |--- numericas__horas_exterior >  1.50
-|   |   |   |   |   |--- class: premium
-|   |   |   |--- numericas__horas_pantalla >  11.50
+|   |   |   |--- numericas__horas_exterior >  3.88
 |   |   |   |   |--- class: premium
-|   |--- numericas__horas_exterior >  3.50
-|   |   |--- numericas__presupuesto <= 1750.00
-|   |   |   |--- numericas__horas_pantalla <= 10.50
-|   |   |   |   |--- numericas__horas_pantalla <= 7.50
-|   |   |   |   |   |--- class: premium
-|   |   |   |   |--- numericas__horas_pantalla >  7.50
-|   |   |   |   |   |--- numericas__horas_exterior <= 5.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |   |   |--- numericas__horas_exterior >  5.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |--- numericas__horas_pantalla >  10.50
-|   |   |   |   |--- numericas__horas_pantalla <= 11.50
-|   |   |   |   |   |--- class: premium
-|   |   |   |   |--- numericas__horas_pantalla >  11.50
-|   |   |   |   |   |--- numericas__horas_pantalla <= 13.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |   |   |--- numericas__horas_pantalla >  13.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |--- numericas__presupuesto >  1750.00
-|   |   |   |--- numericas__horas_exterior <= 5.50
-|   |   |   |   |--- numericas__horas_pantalla <= 13.50
-|   |   |   |   |   |--- class: premium
-|   |   |   |   |--- numericas__horas_pantalla >  13.50
-|   |   |   |   |   |--- class: premium
-|   |   |   |--- numericas__horas_exterior >  5.50
-|   |   |   |   |--- categoricas__uso_principal_general <= 0.50
-|   |   |   |   |   |--- categoricas__uso_principal_oficina <= 0.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |   |   |--- categoricas__uso_principal_oficina >  0.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |   |--- categoricas__uso_principal_general >  0.50
-|   |   |   |   |   |--- numericas__horas_pantalla <= 10.50
-|   |   |   |   |   |   |--- class: premium
-|   |   |   |   |   |--- numericas__horas_pantalla >  10.50
-|   |   |   |   |   |   |--- class: premium
+|   |--- numericas__con_receta >  0.50
+|   |   |--- numericas__oi_astigmatismo <= 3.88
+|   |   |   |--- numericas__horas_exterior <= 4.12
+|   |   |   |   |--- numericas__prefiere_fotocromatico <= 0.50
+|   |   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |   |--- numericas__od_miopia <= 4.88
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 3.62
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 1.88
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia <= 4.88
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 1.06
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  1.06
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia >  4.88
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  1.88
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 0.75
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  0.75
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla <= 10.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla >  10.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  3.62
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 3.12
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 2.88
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  2.88
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  3.12
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |--- numericas__od_miopia >  4.88
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.88
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 3.38
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 6.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  6.12
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  3.38
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.88
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 7.00
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-167
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia >  7.00
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia <= 10.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia >  10.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
+|   |   |   |   |   |   |--- numericas__oi_miopia <= 3.12
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 3.12
+|   |   |   |   |   |   |   |   |--- numericas__horas_pantalla <= 5.12
+|   |   |   |   |   |   |   |   |   |--- class: fotocromatico
+|   |   |   |   |   |   |   |   |--- numericas__horas_pantalla >  5.12
+|   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 1.12
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 1.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: premium
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  1.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: premium
+|   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  1.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  3.12
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__oi_miopia >  3.12
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.38
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 4.88
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia >  4.88
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.38
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |--- numericas__prefiere_fotocromatico >  0.50
+|   |   |   |   |   |--- numericas__od_miopia <= 2.88
+|   |   |   |   |   |   |--- numericas__od_hipermetropia <= 3.12
+|   |   |   |   |   |   |   |--- numericas__horas_pantalla <= 4.38
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.38
+|   |   |   |   |   |   |   |   |   |--- class: fotocromatico
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.38
+|   |   |   |   |   |   |   |   |   |--- class: fotocromatico
+|   |   |   |   |   |   |   |--- numericas__horas_pantalla >  4.38
+|   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.12
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.56
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.62
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: premium
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.56
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.12
+|   |   |   |   |   |   |   |   |   |--- numericas__presupuesto <= 5150.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__presupuesto >  5150.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__od_hipermetropia >  3.12
+|   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |--- numericas__od_miopia >  2.88
+|   |   |   |   |   |   |--- numericas__od_miopia <= 9.88
+|   |   |   |   |   |   |   |--- numericas__od_miopia <= 3.88
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__od_miopia >  3.88
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__od_miopia >  9.88
+|   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |--- numericas__horas_exterior >  4.12
+|   |   |   |   |--- numericas__od_miopia <= 4.12
+|   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.38
+|   |   |   |   |   |   |--- numericas__horas_pantalla <= 4.62
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 2.88
+|   |   |   |   |   |   |   |   |--- numericas__oi_miopia <= 4.12
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 3.12
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 3.56
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  3.56
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  3.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__oi_miopia >  4.12
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  2.88
+|   |   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 3.62
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  3.62
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__horas_pantalla >  4.62
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 3.12
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.19
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia <= 3.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 3.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  3.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_miopia >  3.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 6.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: policarbonato
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  6.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.19
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 3.06
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 5.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: policarbonato
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  5.88
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  3.06
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.12
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  3.12
+|   |   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 4.12
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 8.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  8.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  4.12
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |--- numericas__oi_astigmatismo >  1.38
+|   |   |   |   |   |   |--- numericas__diferencia_ojos <= 0.31
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 2.12
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 8.88
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  8.88
+|   |   |   |   |   |   |   |   |   |--- class: premium
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  2.12
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__diferencia_ojos >  0.31
+|   |   |   |   |   |   |   |--- numericas__horas_exterior <= 5.38
+|   |   |   |   |   |   |   |   |--- numericas__presupuesto <= 3237.50
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__presupuesto >  3237.50
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 4.62
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  4.62
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__horas_exterior >  5.38
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.62
+|   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.62
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla <= 6.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla >  6.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 0.69
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  0.69
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |--- numericas__od_miopia >  4.12
+|   |   |   |   |   |--- numericas__od_miopia <= 12.25
+|   |   |   |   |   |   |--- numericas__oi_miopia <= 11.38
+|   |   |   |   |   |   |   |--- numericas__horas_exterior <= 6.62
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 1.88
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 5.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  5.12
+|   |   |   |   |   |   |   |   |   |   |--- categoricas__uso_principal_oficina <= 0.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |   |--- categoricas__uso_principal_oficina >  0.50
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  1.88
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 7.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  7.00
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__horas_exterior >  6.62
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__oi_miopia >  11.38
+|   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |--- numericas__od_miopia >  12.25
+|   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |--- numericas__oi_astigmatismo >  3.88
+|   |   |   |--- numericas__od_astigmatismo <= 5.12
+|   |   |   |   |--- numericas__oi_astigmatismo <= 5.12
+|   |   |   |   |   |--- numericas__oi_miopia <= 10.38
+|   |   |   |   |   |   |--- numericas__horas_exterior <= 7.12
+|   |   |   |   |   |   |   |--- numericas__prefiere_fotocromatico <= 0.50
+|   |   |   |   |   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 5.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 4.00
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  4.00
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  5.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 1.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  1.31
+|   |   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 4.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  4.12
+|   |   |   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |   |--- numericas__prefiere_fotocromatico >  0.50
+|   |   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |   |--- numericas__horas_exterior >  7.12
+|   |   |   |   |   |   |   |--- class: alto-indice-foto
+|   |   |   |   |   |--- numericas__oi_miopia >  10.38
+|   |   |   |   |   |   |--- numericas__oi_miopia <= 12.12
+|   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |   |   |--- numericas__oi_miopia >  12.12
+|   |   |   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |   |--- numericas__oi_astigmatismo >  5.12
+|   |   |   |   |   |--- class: alto-indice-174
+|   |   |   |--- numericas__od_astigmatismo >  5.12
+|   |   |   |   |--- class: alto-indice-174
+|--- numericas__od_adicion >  0.38
+|   |--- numericas__horas_exterior <= 3.62
+|   |   |--- numericas__prefiere_fotocromatico <= 0.50
+|   |   |   |--- numericas__oi_miopia <= 6.88
+|   |   |   |   |--- numericas__oi_hipermetropia <= 5.12
+|   |   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |   |--- numericas__od_astigmatismo <= 3.88
+|   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 5.12
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 7.12
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 2.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 3.62
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  3.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  2.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 0.88
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  0.88
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |--- numericas__od_miopia >  7.12
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  5.12
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__od_astigmatismo >  3.88
+|   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 4.12
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  4.12
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
+|   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.88
+|   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.81
+|   |   |   |   |   |   |   |   |--- numericas__od_adicion <= 2.50
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 1.62
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  1.62
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo <= 0.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.12
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__od_adicion >  2.50
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 2.12
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  2.12
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.81
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__od_astigmatismo >  0.88
+|   |   |   |   |   |   |   |--- numericas__oi_adicion <= 1.50
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__oi_adicion >  1.50
+|   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 2.88
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  2.88
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__oi_hipermetropia >  5.12
+|   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |--- numericas__oi_miopia >  6.88
+|   |   |   |   |--- numericas__od_miopia <= 5.38
+|   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__od_miopia >  5.38
+|   |   |   |   |   |--- class: progresivo-foto
+|   |   |--- numericas__prefiere_fotocromatico >  0.50
+|   |   |   |--- numericas__horas_exterior <= 0.12
+|   |   |   |   |--- class: progresivo-foto
+|   |   |   |--- numericas__horas_exterior >  0.12
+|   |   |   |   |--- class: progresivo-foto
+|   |--- numericas__horas_exterior >  3.62
+|   |   |--- numericas__horas_exterior <= 7.88
+|   |   |   |--- numericas__oi_miopia <= 3.12
+|   |   |   |   |--- numericas__prefiere_fotocromatico <= 0.50
+|   |   |   |   |   |--- numericas__oi_astigmatismo <= 0.88
+|   |   |   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia <= 4.62
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.69
+|   |   |   |   |   |   |   |   |   |--- numericas__od_adicion <= 2.50
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 3.88
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  3.88
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |--- numericas__od_adicion >  2.50
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_miopia <= 1.38
+|   |   |   |   |   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_miopia >  1.38
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.69
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 3.62
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  3.62
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__oi_hipermetropia >  4.62
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 6.38
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  6.38
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
+|   |   |   |   |   |   |   |--- numericas__horas_exterior <= 4.38
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__horas_exterior >  4.38
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 5.50
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  5.50
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__oi_astigmatismo >  0.88
+|   |   |   |   |   |   |--- numericas__od_astigmatismo <= 1.88
+|   |   |   |   |   |   |   |--- categoricas__uso_principal_exterior <= 0.50
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 2.44
+|   |   |   |   |   |   |   |   |   |--- numericas__od_adicion <= 2.00
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 0.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  0.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |   |   |   |--- numericas__od_adicion >  2.00
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior <= 5.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |   |   |--- numericas__horas_exterior >  5.62
+|   |   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  2.44
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 1.88
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  1.88
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- categoricas__uso_principal_exterior >  0.50
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__od_astigmatismo >  1.88
+|   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 0.19
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  0.19
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__prefiere_fotocromatico >  0.50
+|   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |--- numericas__oi_miopia >  3.12
+|   |   |   |   |--- numericas__oi_miopia <= 4.12
+|   |   |   |   |   |--- numericas__oi_adicion <= 1.50
+|   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.38
+|   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.38
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__oi_adicion >  1.50
+|   |   |   |   |   |   |--- numericas__horas_exterior <= 5.12
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__horas_exterior >  5.12
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__oi_miopia >  4.12
+|   |   |   |   |   |--- numericas__oi_miopia <= 5.62
+|   |   |   |   |   |   |--- numericas__oi_adicion <= 1.50
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo <= 1.12
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__oi_astigmatismo >  1.12
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__oi_adicion >  1.50
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__oi_miopia >  5.62
+|   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |--- numericas__horas_exterior >  7.88
+|   |   |   |--- numericas__horas_exterior <= 9.62
+|   |   |   |   |--- numericas__od_miopia <= 1.88
+|   |   |   |   |   |--- numericas__od_hipermetropia <= 1.38
+|   |   |   |   |   |   |--- numericas__od_adicion <= 1.00
+|   |   |   |   |   |   |   |--- class: progresivo
+|   |   |   |   |   |   |--- numericas__od_adicion >  1.00
+|   |   |   |   |   |   |   |--- numericas__horas_exterior <= 8.38
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__horas_exterior >  8.38
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 1.06
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  1.06
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla <= 13.12
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |   |--- numericas__horas_pantalla >  13.12
+|   |   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__od_hipermetropia >  1.38
+|   |   |   |   |   |   |--- numericas__horas_pantalla <= 14.12
+|   |   |   |   |   |   |   |--- numericas__od_hipermetropia <= 1.88
+|   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |--- numericas__od_hipermetropia >  1.88
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos <= 0.56
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |   |   |--- numericas__diferencia_ojos >  0.56
+|   |   |   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__horas_pantalla >  14.12
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__od_miopia >  1.88
+|   |   |   |   |   |--- numericas__diferencia_ojos <= 0.44
+|   |   |   |   |   |   |--- numericas__od_astigmatismo <= 1.12
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |   |--- numericas__od_astigmatismo >  1.12
+|   |   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__diferencia_ojos >  0.44
+|   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |--- numericas__horas_exterior >  9.62
+|   |   |   |   |--- numericas__horas_exterior <= 9.88
+|   |   |   |   |   |--- numericas__diferencia_ojos <= 0.44
+|   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |   |--- numericas__diferencia_ojos >  0.44
+|   |   |   |   |   |   |--- class: progresivo-foto
+|   |   |   |   |--- numericas__horas_exterior >  9.88
+|   |   |   |   |   |--- class: progresivo-foto

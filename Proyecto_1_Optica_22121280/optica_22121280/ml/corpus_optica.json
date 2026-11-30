@@ -1,8 +1,146 @@
 [
-  {"id":"alcance","titulo":"Alcance comercial y límites del prototipo","version":"1.0","audiencia":"publica","activo":true,"contenido":"Lúmina es una demostración académica de una óptica ficticia. El sistema compara paquetes comerciales, muestra restricciones y registra solicitudes de prueba. El modelo no obtiene una graduación, no diagnostica enfermedades y no sustituye a un profesional. El formulario solo usa horas de pantalla, horas de exterior, presupuesto, uso principal y preferencia de fotocromático. La recomendación comercial debe obtenerse mediante el formulario y las reglas del servidor; una conversación no equivale a una receta. Las cifras del entrenamiento describen datos sintéticos, no eficacia de tratamientos."},
-  {"id":"registro","titulo":"Registro, seguimiento y retiro de una solicitud","version":"1.0","audiencia":"publica","activo":true,"contenido":"Primero se solicita una recomendación y después se confirma el registro. La confirmación devuelve un folio UUID que permite consultar la solicitud. La consulta de estado se obtiene de la base de datos y no de este documento. El prototipo registra solicitudes, pero no procesa pagos, no fabrica lentes ni programa entregas o retiros. Tener un folio registrado no prueba que un producto esté listo para recoger. El asistente puede consultar el estado guardado cuando recibe el folio; nunca debe inventar una fecha de entrega o una cita."},
-  {"id":"cuidados","titulo":"Información de cuidados de lentes y armazones","version":"1.0","audiencia":"publica","activo":true,"contenido":"El catálogo identifica tratamientos comerciales, pero no incluye una ficha de limpieza aprobada por un fabricante concreto. El asistente no debe inventar instrucciones sobre líquidos, temperaturas o procedimientos de limpieza. Para incorporar una guía de cuidados real se necesita identificar el producto, su fabricante, las instrucciones verificables y la versión vigente. En esta demostración solo se explica esa limitación documental. Las preguntas de cuidados no autorizan al asistente a diagnosticar molestias o a indicar una graduación."},
-  {"id":"garantia","titulo":"Garantía y devoluciones en la demostración","version":"1.0","audiencia":"publica","activo":true,"contenido":"No se ha definido una política comercial real de garantía, devolución o reembolso. Los precios y paquetes pertenecen al ejercicio académico y no representan una compraventa realizada. El asistente no puede prometer garantía de por vida, plazos de devolución ni condiciones que no estén aprobadas y documentadas. Para convertirlo en un negocio real deben incorporarse políticas verificables, su responsable y vigencia. La aplicación actual permite recomendar y registrar una solicitud; no implementa cobros, devoluciones ni reembolsos."},
-  {"id":"privacidad","titulo":"Datos del perfil y privacidad del prototipo local","version":"1.0","audiencia":"publica","activo":true,"contenido":"El perfil guarda características comerciales de uso y presupuesto, junto con el resultado de la recomendación. No solicita nombre, dirección, receta ni historial clínico. Las órdenes se guardan localmente en SQLite para la demostración. El chat conserva sus mensajes en el estado de la pantalla y no crea un historial de conversaciones en el servidor. El folio identifica una orden, pero no constituye autenticación. Antes de usar datos de clientes reales se necesitan controles de identidad y autorización, además de una política de privacidad aprobada."},
-  {"id":"horario","titulo":"Horario y atención de la óptica ficticia","version":"1.0","audiencia":"publica","activo":true,"contenido":"Esta aplicación no representa una sucursal en funcionamiento y no existe un horario de atención confirmado. El asistente no debe inventar horas de apertura, disponibilidad de citas ni prometer que habrá personal presente. Para un establecimiento real se incorporaría un documento autorizado por sucursal, con días, excepciones, responsable y fecha de vigencia. El servidor local puede usarse durante la exposición mientras sus procesos estén activos; eso es disponibilidad técnica de la demo, no horario de una tienda."}
+  {
+    "id": "receta-ocular",
+    "titulo": "Cómo leer una receta de anteojos",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.aao.org/eye-health/glasses-contacts/how-to-read-eyeglasses-prescription",
+    "terminos": "receta graduación graduacion dioptrías dioptrias fórmula fórmula sph cyl axis od oi dp pupilar cilindro eje esfera transposición",
+    "contenido": "OD significa ojo derecho y OI ojo izquierdo. SPH o esfera expresa potencia en dioptrías; CYL o cilindro indica la corrección del astigmatismo y el eje indica su orientación en grados. ADD corresponde a potencia adicional de cerca. La distancia pupilar se usa para centrar los lentes y debe medirse. Los anteojos y los lentes de contacto requieren prescripciones y ajustes diferentes."
+  },
+  {
+    "id": "miopia",
+    "titulo": "Miopía y visión de lejos",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.nei.nih.gov/espanol/informacion-sobre-la-salud-ocular/enfermedades-y-afecciones-de-los-ojos/errores-de-refraccion",
+    "terminos": "miopía miope visión lejana lejos de lejos corto corta vista borroso",
+    "contenido": "La miopía dificulta ver con claridad los objetos distantes. Suele representarse con potencia esférica negativa. Puede coexistir con astigmatismo. Una exploración visual permite determinar qué corrección corresponde a cada ojo."
+  },
+  {
+    "id": "hipermetropia",
+    "titulo": "Hipermetropía y visión de cerca",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors",
+    "terminos": "hipermetropía hipermetrope hiperopia farsightedness visión cercana de cerca borrosa diferencia presbicia",
+    "contenido": "En la hipermetropía puede costar enfocar objetos cercanos y, según el caso, también los lejanos. La corrección esférica suele llevar signo positivo. La presbicia se relaciona con la pérdida de capacidad de enfoque de cerca a medida que el cristalino envejece. Son conceptos diferentes."
+  },
+  {
+    "id": "astigmatismo",
+    "titulo": "Astigmatismo, cilindro y eje",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors",
+    "terminos": "astigmatismo astigmático cilindro cil cyl eje grados meridiano deformado distorsionada",
+    "contenido": "El astigmatismo puede hacer que la visión se vea borrosa o distorsionada tanto de lejos como de cerca. Puede coexistir con miopía o hipermetropía. En una receta de anteojos el cilindro representa la magnitud de la corrección y el eje indica su orientación. El eje está en grados; la potencia está en dioptrías."
+  },
+  {
+    "id": "lentes-diseno",
+    "titulo": "Anteojos monofocales y multifocales",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/eyeglasses-refractive-errors",
+    "terminos": "lente lentes tipos anteojos gafas monofocal monofocales progresivo progresivos bifocal multifocal presbicia adición lectura cerca lejos",
+    "contenido": "Un lente monofocal tiene una graduación destinada a una distancia. Los lentes multifocales incluyen zonas para más de una distancia. Los progresivos cambian de potencia gradualmente de una zona a otra. La elección depende de la receta, las tareas visuales y el ajuste realizado por el profesional."
+  },
+  {
+    "id": "dp-ajuste",
+    "titulo": "Distancia pupilar y ajuste de anteojos",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.aao.org/eye-health/ask-ophthalmologist-q/does-pupillary-distance-axis-have-to-be-exact",
+    "terminos": "dp pd distancia distancia pupilar centrado montaje pupilas medición medida montura lentes",
+    "contenido": "La distancia pupilar ayuda a centrar las zonas ópticas frente a las pupilas. Una medida o un eje incorrectos pueden afectar la comodidad visual. La medición y el ajuste del armazón corresponden al profesional encargado del montaje."
+  },
+  {
+    "id": "senales-urgentes",
+    "titulo": "Cambios visuales repentinos",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "url": "https://www.nei.nih.gov/espanol/informacion-sobre-la-salud-ocular/enfermedades-y-afecciones-de-los-ojos/desprendimiento-de-la-retina",
+    "terminos": "destellos moscas volantes sombra cortina vision perdida perdida súbita urgencia repentina retina",
+    "contenido": "La aparición repentina de muchos cuerpos flotantes, destellos o una sombra en forma de cortina requiere valoración urgente. Si aparecen estas señales, busca atención oftalmológica inmediata o acude a urgencias."
+  },
+  {
+    "id": "alcance",
+    "titulo": "Alcance comercial y límites del prototipo",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Lúmina es una demostración académica de una óptica ficticia. El sistema compara paquetes comerciales y permite registrar solicitudes de prueba con un perfil de rutina. El formulario acepta opcionalmente una receta ya emitida para revisar los rangos de fabricación simulados de cada paquete. La receta se procesa al comparar, sin guardar sus valores en una solicitud. El asistente explica conceptos generales sin emitir recetas ni diagnósticos. La revisión profesional confirma la elección y las especificaciones de un proveedor."
+  },
+  {
+    "id": "registro",
+    "titulo": "Registro, seguimiento y retiro de una solicitud",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Primero se solicita una recomendación y después se confirma el registro. La confirmación devuelve un folio UUID que permite consultar la solicitud. La consulta de estado se obtiene de la base de datos y no de este documento. El prototipo registra solicitudes, pero no procesa pagos, no fabrica lentes ni programa entregas o retiros. Tener un folio registrado no prueba que un producto esté listo para recoger. El asistente puede consultar el estado guardado cuando recibe el folio; nunca debe inventar una fecha de entrega o una cita."
+  },
+  {
+    "id": "cuidados",
+    "titulo": "Información de cuidados de lentes y armazones",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "El catálogo identifica tratamientos comerciales, pero no incluye una ficha de limpieza aprobada por un fabricante concreto. El asistente no debe inventar instrucciones sobre líquidos, temperaturas o procedimientos de limpieza. Para incorporar una guía de cuidados real se necesita identificar el producto, su fabricante, las instrucciones verificables y la versión vigente. En esta demostración solo se explica esa limitación documental. Las preguntas de cuidados no autorizan al asistente a diagnosticar molestias o a indicar una graduación."
+  },
+  {
+    "id": "garantia",
+    "titulo": "Garantía y devoluciones en la demostración",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "No se ha definido una política comercial real de garantía, devolución o reembolso. Los precios y paquetes pertenecen al ejercicio académico y no representan una compraventa realizada. El asistente no puede prometer garantía de por vida, plazos de devolución ni condiciones que no estén aprobadas y documentadas. Para convertirlo en un negocio real deben incorporarse políticas verificables, su responsable y vigencia. La aplicación actual permite recomendar y registrar una solicitud; no implementa cobros, devoluciones ni reembolsos."
+  },
+  {
+    "id": "privacidad",
+    "titulo": "Datos del perfil y privacidad del prototipo local",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Una solicitud de demostración guarda el perfil de rutina y su resultado en SQLite. La captura opcional de receta se usa durante la consulta y queda fuera de las solicitudes. El chat usa Ollama local y conserva el historial visible en la pantalla; Django no guarda las conversaciones. El folio identifica una solicitud. Para manejo de datos clínicos se requieren controles adicionales de identidad y autorización."
+  },
+  {
+    "id": "horario",
+    "titulo": "Horario y atención de la óptica ficticia",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Esta aplicación no representa una sucursal en funcionamiento y no existe un horario de atención confirmado. El asistente no debe inventar horas de apertura, disponibilidad de citas ni prometer que habrá personal presente. Para un establecimiento real se incorporaría un documento autorizado por sucursal, con días, excepciones, responsable y fecha de vigencia. El servidor local puede usarse durante la exposición mientras sus procesos estén activos; eso es disponibilidad técnica de la demo, no horario de una tienda."
+  },
+  {
+    "id": "pagos",
+    "titulo": "Pagos y confirmación de solicitudes",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Esta demostración no procesa pagos con tarjeta, efectivo ni transferencia. Registrar una solicitud guarda la elección y un total confirmado, pero no realiza un cobro. No existe una pasarela de pago ni se han aprobado métodos de pago de una tienda real. Para consultar lo registrado usa tu folio; para cambiar el perfil pide una recomendación nueva y revisa el resultado antes de confirmar."
+  },
+  {
+    "id": "tratamiento_antirreflejante",
+    "titulo": "Qué significa tratamiento antirreflejante",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Un tratamiento antirreflejante es un recubrimiento que reduce los reflejos en las superficies del lente. Es un tratamiento de la lente, no una graduación. Esta es una definición general: los paquetes de esta óptica son ficticios y no se presentan como productos del fabricante de la fuente. Los componentes y precios concretos se consultan en el catálogo actual.",
+    "url": "https://www.zeiss.es/vision-care/necesitas-lentes-nuevas/protectores-duravision.html"
+  },
+  {
+    "id": "tratamiento_fotocromatico",
+    "titulo": "Qué significa tratamiento fotocromático",
+    "version": "1.0",
+    "audiencia": "publica",
+    "activo": true,
+    "contenido": "Las lentes fotocromáticas cambian de tono con las condiciones de luz: pueden oscurecerse en exteriores y aclararse en interiores. Esto describe un tipo de tratamiento, no una graduación ni una recomendación personalizada. La definición es general; los paquetes ficticios del catálogo no se presentan como productos de la marca de la fuente. Consulta los componentes y precios en el catálogo actual.",
+    "url": "https://www.transitions.com/es/"
+  }
 ]

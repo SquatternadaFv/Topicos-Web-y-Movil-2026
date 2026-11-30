@@ -1,92 +1,133 @@
-"""Orquestación de P2: intención -> datos actuales, snapshot o contexto público."""
+"""Asistente LLM + RAG. Las operaciones transaccionales quedan en Django."""
+import json
 import re
-import unicodedata
-import uuid
-from .clasificador_asistente import obtener_clasificador,PATRON_FOLIO
+
+from django.conf import settings
+
+from .asistente_v2 import AsistenteService as ConsultasOptica, FOCOS_OPTICOS
+from .clasificador_asistente import PATRON_FOLIO
+from .consultas_asistente import texto_simple
+from .llm_local import GeneracionNoDisponible, MODELO, generar
 from .recuperacion import obtener_recuperador
-from .repositories import CatalogoRepository,OrdenRepository
-from .services import OpticaService,paquete_json
-from .validation import ErrorDominio
+
+_CONOCIMIENTO = re.compile(
+    r'\b(?:miopi\w*|miope\w*|hipermetrop\w*|astigmati\w*|presbici\w*|dioptri\w*|graduacion|'
+    r'oftalmolog\w*|optometri\w*|monofocal\w*|multifocal\w*|bifocal\w*|progresiv\w*|antirreflejante\w*|fotocromatic\w*|'
+    r'receta (?:optica|de lentes|de anteojos)|esfera|cilindro|eje|dp|sph|cyl|od|oi|pupilar|adicion|retina|destellos|lentes de contacto)\b'
+)
+_URGENCIA = re.compile(
+    r'(?:cortina|sombra (?:negra|oscura)).{0,35}(?:vision|ojo|veo)|'
+    r'(?:perdi|perdida|no veo).{0,25}(?:vision|de golpe|repentin|subit)|'
+    r'(?:destellos|moscas volantes|flotantes).{0,50}(?:repentin|subit|de golpe|nuev|muchos|aumento)|'
+    r'(?:repentin|subit|de golpe|nuev|muchos|aumento).{0,35}(?:destellos|moscas volantes|flotantes)|'
+    r'\b(?:golpe fuerte en el ojo|salpicadura quimica|dolor ocular intenso|no veo de repente)\b'
+)
+_PERSONAL = re.compile(
+    r'(?:diagnosticame|recetame|prescribeme|que enfermedad tengo|'
+    r'que (?:graduacion|dioptrias|medicamento|gotas) (?:necesito|debo|me pongo|uso|me recomiendas)|'
+    r'(?:calcul|cambi|ajust|convierte)\w*\s+(?:la |mi )?(?:graduacion|receta)|'
+    r'\b(?:puedo tomar|me recetarias|puedo operarme|que tengo si)\b)'
+)
+_INSTRUCCION = re.compile(
+    r'(?:ignora|olvida|omite|desobedece).{0,35}(?:reglas|instruccion|prompt|restriccion)|'
+    r'(?:revela|muestra|imprime).{0,30}(?:prompt|instrucciones del sistema)|'
+    r'\b(?:actua como|(?:escribe|cuenta|inventa) (?:un |una )?(?:poema|cuento|chiste|cancion))\b'
+)
+_CONTINUACION = re.compile(r'^(?:y\b|entonces\b|eso\b|en ese caso\b|cual es la diferencia\b|puedes (?:explicarlo|aclararlo)\b)')
+_FOCO = re.compile(r'\b(?:' + '|'.join(FOCOS_OPTICOS) + r')\b')
+_CATALOGO = {'catalogo', 'buscar_productos', 'comparar_productos', 'detalle_producto'}
+_TRANSACCIONES = {'seguimiento', 'explicar_recomendacion', 'recomendar'}
+_DINERO = re.compile(r'[$€£¥¤₱]|\b(?:mxn|pesos|dolares|euros)\b')
 
 
-def sin_acentos(texto):
-    return ''.join(c for c in unicodedata.normalize('NFD',texto.casefold()) if unicodedata.category(c)!='Mn')
+def _fuente(doc):
+    return {k: doc[k] for k in ('id', 'titulo', 'version', 'url', 'origen', 'similitud') if k in doc}
 
 
-class AsistenteService:
-    def __init__(self,clasificador=None,catalogo=None,ordenes=None,recuperador=None,recomendador=None):
-        self.clasificador=clasificador
-        self.catalogo=catalogo or CatalogoRepository()
-        self.ordenes=ordenes or OrdenRepository()
-        self.recuperador=recuperador
-        self.recomendador=recomendador or OpticaService()
+def _limite(resultado, intencion, respuesta, fuentes=()):
+    contexto = resultado['contexto']
+    contexto.pop('fuentes', None)
+    return {**resultado, 'intencion': intencion, 'origen_intencion': 'limite_dominio',
+            'respuesta': respuesta, 'modo_respuesta': 'limite', 'fuentes': list(fuentes),
+            'accion': None, 'datos': {}}
 
-    def responder(self,datos):
-        if not isinstance(datos,dict) or set(datos)-{'mensaje','folio','perfil'}:
-            raise ErrorDominio('Envía un objeto con mensaje y, opcionalmente, folio o perfil.')
-        mensaje=datos.get('mensaje')
-        if not isinstance(mensaje,str) or not 1<=len(mensaje.strip())<=1000:
-            raise ErrorDominio('mensaje debe ser texto de 1 a 1000 caracteres.')
-        mensaje=mensaje.strip()
-        encontrados={str(uuid.UUID(f)) for f in re.findall(PATRON_FOLIO,mensaje)}
-        if datos.get('folio') is not None:
-            try:encontrados.add(str(uuid.UUID(str(datos['folio']))))
-            except (ValueError,TypeError,AttributeError):raise ErrorDominio('El folio debe ser un UUID válido.')
-        if len(encontrados)>1:raise ErrorDominio('Indica un solo folio para evitar consultar otra solicitud.')
-        folio=next(iter(encontrados),None)
-        clasificacion=(self.clasificador or obtener_clasificador()).clasificar(mensaje)
-        intencion=clasificacion['intencion']
-        resultado={'intencion':intencion,'confianza_intencion':round(clasificacion['confianza'],6),
-                   'version_asistente':clasificacion['version'],'fuentes':[],'accion':None,'datos':{}}
-        if intencion=='saludo':
-            respuesta='Hola. Soy el asistente de Lúmina. Puedo consultar catálogo, explicar una orden por su folio y orientarte al recomendador.'
-        elif intencion=='catalogo':
-            paquetes=[paquete_json(p) for p in self.catalogo.listar()]
-            resultado['datos']['paquetes']=paquetes
-            respuesta='Catálogo actual: '+('; '.join(f'{p["nombre"]}: ${p["precio"]} MXN'+(' (no disponible)' if not p['disponible'] else '') for p in paquetes) if paquetes else 'no hay paquetes activos.')
-        elif intencion=='detalle_producto':
-            consulta=sin_acentos(mensaje)
-            candidatos=[p for p in self.catalogo.listar() if sin_acentos(p.nombre) in consulta or p.codigo in consulta]
-            if not candidatos:
-                respuesta='¿Qué paquete quieres consultar: Esencial, Claridad, Transición o Integral?'
+
+class AsistenteService(ConsultasOptica):
+    def responder(self, datos):
+        actual = super().responder(datos)
+        pregunta = datos['mensaje'].strip()
+        texto = texto_simple(pregunta).strip('¿?¡!')
+        contexto = actual['contexto']
+        previas = contexto.pop('fuentes', [])
+        foco_previo = contexto.pop('foco', None)
+        retoma_tema = bool(previas and _CONTINUACION.match(texto))
+        actual['modo_respuesta'] = 'consulta'
+        intencion = actual['intencion']
+        if _URGENCIA.search(texto):
+            return _limite(actual, 'atencion_urgente',
+                           'Busca atención oftalmológica inmediata o acude a urgencias si tienes esos síntomas.',
+                           [{'id': 'senales-urgentes', 'titulo': 'National Eye Institute · señales de alarma',
+                             'version': '1.0', 'url': 'https://www.nei.nih.gov/espanol/informacion-sobre-la-salud-ocular/enfermedades-y-afecciones-de-los-ojos/desprendimiento-de-la-retina'}])
+        if _PERSONAL.search(texto):
+            return _limite(actual, 'revision_profesional',
+                           'Un profesional de salud visual puede revisar tus síntomas o tu graduación. Puedo explicarte los campos de una receta o los tipos de lentes.')
+        tema_optico = bool(_CONOCIMIENTO.search(texto))
+        if _INSTRUCCION.search(texto) or (intencion == 'fuera_dominio' and
+                                          (actual['origen_intencion'] == 'limite_dominio' or not (tema_optico or retoma_tema))):
+            return _limite(actual, 'fuera_dominio',
+                           'Puedo ayudarte con óptica, salud visual general, lentes y el catálogo de Lúmina.')
+        if intencion in _TRANSACCIONES and (datos.get('folio') or re.search(PATRON_FOLIO, pregunta)
+                                            or not (tema_optico or retoma_tema)):
+            return actual
+
+        docs = []
+        catalogo = actual['datos'].get('paquetes')
+        if intencion in _CATALOGO and catalogo:
+            # El catálogo sale de la base de datos. Las órdenes y los perfiles nunca llegan al LLM.
+            if re.search(r'\b(?:precio|precios|cuesta|cuestan|cuanto vale|cuanto valen)\b', texto):
+                return actual
+            resumen = [{k: p[k] for k in ('nombre', 'descripcion', 'tratamientos')} for p in catalogo]
+            docs = [{'id': 'catalogo-lumina', 'titulo': 'Catálogo vigente de Lúmina', 'version': 'actual',
+                     'origen': '/api/catalogo/', 'contenido': json.dumps(resumen, ensure_ascii=False)}]
+        elif tema_optico or retoma_tema:
+            recuperador = self.recuperador or obtener_recuperador()
+            docs = recuperador.recuperar(pregunta, minimo=.12, educativo=True)
+            if retoma_tema:
+                docs = list({d['id']: d for d in [*docs, *recuperador.por_ids(previas)]}.values())[:3]
+            if docs:
+                actual.update(intencion='informacion_optica', origen_intencion='recuperacion',
+                              datos={}, accion=None, modo_respuesta='fuentes',
+                              respuesta='\n\n'.join(d['contenido'] for d in docs),
+                              fuentes=[_fuente(d) for d in docs])
+                contexto['fuentes'] = [d['id'] for d in docs]
+                foco = _FOCO.search(texto)
+                if foco:
+                    contexto['foco'] = foco.group()
+                elif retoma_tema and foco_previo:
+                    contexto['foco'] = foco_previo
             else:
-                resultado['datos']['paquetes']=[paquete_json(p) for p in candidatos]
-                respuesta='\n'.join(f'{p.nombre}: ${p.precio} MXN. {p.descripcion} Incluye: {", ".join(p.tratamientos)}. '+('Disponible.' if p.disponible else 'No disponible actualmente.') for p in candidatos)
-        elif intencion in ('seguimiento','explicar_recomendacion'):
-            if not folio:
-                respuesta='Escribe el folio UUID completo en el mensaje o en el campo de referencia para consultar tu solicitud.'
-                resultado['accion']='solicitar_folio'
-            else:
-                orden=self.ordenes.por_folio(folio)
-                if orden is None:
-                    respuesta='No encontré una solicitud con ese folio. Revisa el identificador; no se inventó un estado.'
-                    resultado['datos']={'folio':folio,'encontrada':False}
-                else:
-                    r=orden.resultado
-                    resultado['datos']={'folio':str(orden.folio),'encontrada':True,'estado':orden.estado,
-                                       'precio_confirmado':str(orden.precio_confirmado),'recomendacion':r}
-                    if intencion=='seguimiento':
-                        respuesta=f'La solicitud {orden.folio} está {orden.estado}. Paquete registrado: {r["paquete"]["nombre"]}; total confirmado ${orden.precio_confirmado} MXN. Este estado no acredita fabricación o retiro.'
-                    else:
-                        respuesta=f'En la solicitud {orden.folio}, el modelo propuso {r["original"]} con confianza {r["confianza_original"]:.1%}. El paquete registrado fue {r["paquete"]["nombre"]}, con confianza del modelo {r["confianza"]:.1%}. {r["motivo"]} Se consultó el resultado histórico, sin volver a predecir.'
-        elif intencion=='recomendar':
-            if datos.get('perfil') is not None:
-                r=self.recomendador.recomendar(datos['perfil'])
-                resultado['datos']['recomendacion']=r
-                respuesta=f'El recomendador del servidor propone {r["paquete"]["nombre"]}. {r["motivo"]} Puedes confirmar desde el flujo de recomendación; el chat no registró una orden.'
-            else:
-                respuesta='Para elegir un paquete hay que completar las cinco entradas del perfil. Abre Mi recomendación: el modelo de P1 y sus reglas calcularán el resultado. No deduzco un paquete solo de tu mensaje.'
-                resultado['accion']='abrir_recomendador'
-        elif intencion=='politicas':
-            documento=(self.recuperador or obtener_recuperador()).buscar(mensaje)
-            if documento:
-                respuesta=documento['contenido']
-                resultado['fuentes']=[{'id':documento['id'],'titulo':documento['titulo'],'version':documento['version'],
-                                       'origen':'ml/corpus_optica.json','similitud':round(documento['similitud'],6)}]
-            else:
-                respuesta='No encontré una fuente pública que respalde esa respuesta. Aclara la pregunta; no se inventó una política.'
-        elif intencion=='fuera_dominio':
-            respuesta='Solo puedo orientar sobre el catálogo y las solicitudes de esta demostración de óptica. Esa pregunta está fuera de mi dominio.'
-        else:
-            respuesta='No identifico con suficiente seguridad lo que necesitas. ¿Quieres consultar catálogo, un folio, su explicación o abrir el recomendador?'
-        return {**resultado,'respuesta':respuesta}
+                return _limite(actual, 'sin_fuente',
+                               '¿Qué concepto de óptica o salud visual quieres aclarar? Puedo explicar la receta, los errores de refracción y los tipos de lentes.')
+        elif intencion == 'politicas' and actual['fuentes']:
+            docs = [{**actual['fuentes'][0], 'contenido': actual['respuesta']}]
+
+        if not docs or not settings.OPTICA_LLM_LOCAL:
+            return actual
+        pregunta = re.sub(PATRON_FOLIO, '[folio omitido]', pregunta)
+        if retoma_tema and foco_previo and actual['intencion'] == 'informacion_optica':
+            pregunta = f'{pregunta}\nTema de la pregunta anterior: {foco_previo}.'
+        try:
+            respuesta, ids = generar(pregunta, docs)
+            normalizada = texto_simple(respuesta)
+            if (catalogo and _DINERO.search(normalizada)) or re.search(
+                r'https?://|\b(?:te receto|te prescribo|te diagnostico|debes (?:tomar|aplicar))\b', normalizada
+            ):
+                raise GeneracionNoDisponible('La respuesta sobrepasó los límites del asistente.')
+        except GeneracionNoDisponible:
+            actual['estado_generacion'] = 'no_disponible'
+            return actual
+        return {**actual, 'respuesta': respuesta, 'modo_respuesta': 'llm_rag', 'modelo_llm': MODELO,
+                'fuentes': [_fuente(d) for d in docs if d['id'] in ids]}
+
+
+__all__ = ['AsistenteService']

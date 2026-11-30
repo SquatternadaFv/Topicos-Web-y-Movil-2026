@@ -1,33 +1,101 @@
-id,texto,intencion,origen,predicho,confianza_maxima
-detalle_producto-01,cuánto cuesta claridad,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.3732765797069798
-explicar_recomendacion-09,explicación de mi resultado,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.4156012864371061
-politicas-16,política de privacidad de la demostración,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.2266593363089603
-saludo-19,hola cómo estás,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.6914981954564118
-saludo-20,buenas necesito ayuda,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.6265734956810419
-detalle_producto-18,precio actual de integral,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.5382184081444759
-fuera_dominio-17,quiero reservar un hotel,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,recomendar,0.4058257110343448
-politicas-14,qué dice su guía de cuidados,politicas,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.29730425819520556
-explicar_recomendacion-18,explícame el resultado de mi orden,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.44363994395634915
-recomendar-13,quisiera que el modelo evalúe mi perfil,recomendar,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.35498136886780474
-catalogo-11,qué paquetes están activos,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.719108054773804
-fuera_dominio-03,compra acciones de una empresa,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,politicas,0.2664850586327382
-saludo-07,qué tal,saludo,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.4311654203341491
-explicar_recomendacion-04,por qué cambiaron mi paquete,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.7048446842074332
-fuera_dominio-14,traduce una canción al inglés,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,recomendar,0.29120782734761136
-seguimiento-05,ya registraron mi solicitud,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.7729370474729722
-seguimiento-15,mi solicitud ya está registrada,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.6765269412746773
-recomendar-07,recomiéndame un paquete,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.3081675913320442
-detalle_producto-12,tienen disponible integral,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.33157965363691605
-catalogo-07,qué opciones de lentes tienen,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.6888006092132483
-detalle_producto-02,qué incluye esencial,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.5365753435931896
-politicas-15,qué puede y qué no puede hacer la aplicación,politicas,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.25456400365114007
-explicar_recomendacion-07,por qué descartaron premium,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.7239366493090391
-seguimiento-14,en qué estado está mi folio,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.43179255747297274
-saludo-09,buen día quiero ayuda,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.3871807058894771
-catalogo-08,puedo ver los productos,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.40942220505377647
-seguimiento-03,rastrear solicitud <folio>,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.6538144114212301
-recomendar-01,qué paquete me recomiendas,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.3988649978606229
-recomendar-15,quiero completar el perfil para recomendar,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.32460105213206325
-politicas-04,qué significa una garantía en esta demo,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.19109065454475652
-catalogo-15,enséñame el catálogo de la óptica,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.3870273673850235
-fuera_dominio-15,cuál equipo ganó el torneo,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.28122846365688964
+id,texto,intencion,origen,predicho,confianza_maxima,aceptada
+fuera_dominio-32,busca una sucursal cerca de mí,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.6333409347216628,True
+politicas-24,en qué horario abren,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.2655468494060726,False
+comparar_productos-27,haz una tabla de paquetes,comparar_productos,redacción académica propia asistida; sin conversaciones reales,catalogo,0.40963877657568937,True
+recomendar-20,puedes recomendarme una opción,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.4737374061716132,True
+detalle_producto-20,ficha del paquete transición,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.8985055029579839,True
+fuera_dominio-53,puedes decirme la capital de francia,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,politicas,0.35960504552635725,True
+comparar_productos-14,integral versus esencial,comparar_productos,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.5155769166587885,True
+recomendar-08,quiero usar el recomendador,recomendar,redacción académica propia asistida; sin conversaciones reales,ayuda,0.3728945471294974,True
+buscar_productos-09,cuál es el de menor precio,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.4039572176225266,True
+seguimiento-28,dime cómo va el folio que envié,seguimiento,redacción académica propia asistida; sin conversaciones reales,ayuda,0.6091976521225446,True
+ayuda-29,no sé por dónde empezar,ayuda,redacción académica propia asistida; sin conversaciones reales,ayuda,0.39050199734153357,True
+comparar_productos-23,qué incluye cada uno de esos dos,comparar_productos,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.39823138555958465,True
+recomendar-36,recomiendame lentes porfa,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.3140325648434369,False
+informacion_tratamientos-16,qué es una capa endurecida en el catálogo,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.7555412261259576,True
+catalogo-24,qué opciones puedo consultar,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.27614712316735146,False
+informacion_tratamientos-20,qué tratamientos son fotocromáticos,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.90104644928384,True
+politicas-29,qué pasa si quiero devolverlos,politicas,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.26558922568137944,False
+comparar_productos-22,qué gana uno respecto al otro,comparar_productos,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.43346544411583215,True
+detalle_producto-28,cuál es su precio,detalle_producto,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.27821111113667885,False
+seguimiento-16,buscar el pedido <folio>,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.8615610445041313,True
+fuera_dominio-19,resuelve mi ecuación diferencial,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.3053138506031091,False
+seguimiento-37,quiero ver el total confirmado de mi orden,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.631719798994628,True
+detalle_producto-11,detalles del producto claridad,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.7015190159750124,True
+seguimiento-14,en qué estado está mi folio,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.7944099508031894,True
+politicas-21,puedo pagar con tarjeta,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.45804675265121014,True
+comparar_productos-35,y cuál de los dos es el más barato,comparar_productos,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.32955248514045293,False
+catalogo-08,puedo ver los productos,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.5281595509500987,True
+explicar_recomendacion-02,explica la recomendación de mi folio,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.8507379576505377,True
+buscar_productos-40,que pakete es mas varato,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.40973869310642486,True
+informacion_tratamientos-36,cómo se llaman los componentes del catálogo,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,catalogo,0.4666949163962774,True
+catalogo-18,dame la lista de productos,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.5769485922745885,True
+explicar_recomendacion-03,por qué el modelo eligió claridad,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.8094183812002921,True
+seguimiento-12,revisar estado de mi pedido <folio>,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.9855022627790396,True
+politicas-31,el chat guarda conversaciones,politicas,redacción académica propia asistida; sin conversaciones reales,ayuda,0.20899446301177893,False
+buscar_productos-04,muéstrame paquetes de hasta mil pesos,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.5050007532576558,True
+recomendar-14,necesito una sugerencia comercial,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.36488615646894007,True
+buscar_productos-18,el más barato disponible,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.5614957354333167,True
+explicar_recomendacion-37,por qué cambió del original al final,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.8238824750304515,True
+ayuda-11,cómo obtengo un folio,ayuda,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.5281625025259276,True
+buscar_productos-25,quiero ver solo los que tengan antirreflejante,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.39939117640927146,True
+explicar_recomendacion-36,qué descartó el sistema en mi folio,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.5452316984360057,True
+recomendar-13,quisiera que el modelo evalúe mi perfil,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.7973584648985074,True
+catalogo-21,a ver qué tienen en la tienda,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.25926375058916185,False
+catalogo-16,qué paquetes hay para comprar,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.3604318041121089,True
+informacion_tratamientos-04,explícame los tratamientos que manejan,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.875107666604279,True
+saludo-16,quiero saludarte,saludo,redacción académica propia asistida; sin conversaciones reales,recomendar,0.35225498707436725,True
+informacion_tratamientos-14,qué es lo de monofocal,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.7689616180784985,True
+ayuda-08,no sé cómo usar el chat,ayuda,redacción académica propia asistida; sin conversaciones reales,ayuda,0.8354316412135268,True
+explicar_recomendacion-40,por ke me salio ese pakete,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.7514349718526906,True
+explicar_recomendacion-17,razón del paquete asignado,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.37937625581522494,True
+fuera_dominio-07,qué clima hay en marte,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.22819410355329162,False
+saludo-13,mucho gusto,saludo,redacción académica propia asistida; sin conversaciones reales,recomendar,0.18620375010787363,False
+seguimiento-05,ya registraron mi solicitud,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.906276638525252,True
+buscar_productos-14,qué tienen por debajo de 2000 pesos,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.7047858815925879,True
+saludo-30,perfecto gracias,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.7644977382536323,True
+ayuda-23,qué pasos hay para pedir una sugerencia,ayuda,redacción académica propia asistida; sin conversaciones reales,ayuda,0.32594186021162336,False
+fuera_dominio-18,qué computadora compro para videojuegos,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.4706496996548145,True
+detalle_producto-39,tengo una duda del paquete integral,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.5298982587229174,True
+saludo-17,hola buen día,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.9845009090137486,True
+comparar_productos-37,diferensias entre claridad y transicion,comparar_productos,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.6223674570081492,True
+fuera_dominio-01,quién ganó el partido de fútbol,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.5740041838539993,True
+fuera_dominio-33,dame resultados de las elecciones,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.36677562461867397,True
+informacion_tratamientos-33,qué tratamiento tiene cada paquete de lentes,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,catalogo,0.30032793370898947,False
+buscar_productos-39,busca paquetes que no pasen de tres mil,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.3383879574569645,False
+recomendar-16,qué opción sería adecuada para mí,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.6689777384076582,True
+saludo-35,nos vemos luego,saludo,redacción académica propia asistida; sin conversaciones reales,politicas,0.16133652642797883,False
+politicas-37,qué significa que la orden esté registrada,politicas,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.6632282844870123,True
+detalle_producto-30,me das detalles de ese producto,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.38044438303304795,True
+seguimiento-30,y mi solicitud en qué quedó,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.5901239603216043,True
+comparar_productos-24,diferencia entre esencial y transición,comparar_productos,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.7983530359559353,True
+ayuda-19,guíame por la aplicación,ayuda,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.8078694649069581,True
+buscar_productos-26,ordena las opciones del más económico al caro,buscar_productos,redacción académica propia asistida; sin conversaciones reales,buscar_productos,0.6131953470409419,True
+fuera_dominio-41,qué equipo de fútbol juega hoy,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.712948445467822,True
+catalogo-15,enséñame el catálogo de la óptica,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.7609132732766911,True
+politicas-06,el asistente puede darme un diagnóstico,politicas,redacción académica propia asistida; sin conversaciones reales,ayuda,0.3850895831027349,True
+informacion_tratamientos-21,me explicas lo del lente base,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.2524058875132918,False
+politicas-35,qué graduación necesito,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.1885764078603705,False
+ayuda-21,necesito saber cómo registrar mi elección,ayuda,redacción académica propia asistida; sin conversaciones reales,ayuda,0.3129283148731843,False
+recomendar-01,qué paquete me recomiendas,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.7488951428839552,True
+saludo-28,gracias por ayudarme,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.6154757432305483,True
+catalogo-23,quiero conocer sus productos,catalogo,redacción académica propia asistida; sin conversaciones reales,catalogo,0.4914712237223858,True
+catalogo-14,cuáles tratamientos manejan,catalogo,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.8152886099839233,True
+fuera_dominio-40,quiero una receta de comida,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.6264120989946999,True
+detalle_producto-25,transición,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.7181765362825604,True
+politicas-33,pueden calcular mis dioptrías,politicas,redacción académica propia asistida; sin conversaciones reales,politicas,0.39257812176136947,True
+saludo-19,hola cómo estás,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.8327633399326183,True
+fuera_dominio-52,tienen hamburguesas,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,catalogo,0.2950544199762705,False
+fuera_dominio-20,dame noticias internacionales,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.3389197441704544,False
+informacion_tratamientos-38,explícame el tratamiento foto cromático,informacion_tratamientos,redacción académica propia asistida; sin conversaciones reales,informacion_tratamientos,0.7518475848464012,True
+comparar_productos-01,qué diferencia hay entre claridad y transición,comparar_productos,redacción académica propia asistida; sin conversaciones reales,comparar_productos,0.5886226758157501,True
+fuera_dominio-39,rastrea mi paquete de mercado libre,fuera_dominio,redacción académica propia asistida; sin conversaciones reales,recomendar,0.18737826394791865,False
+ayuda-15,no encuentro el botón para registrar,ayuda,redacción académica propia asistida; sin conversaciones reales,recomendar,0.31735099149612434,False
+explicar_recomendacion-23,y por qué,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.9867163986335462,True
+explicar_recomendacion-28,por qué la confianza final es cero,explicar_recomendacion,redacción académica propia asistida; sin conversaciones reales,explicar_recomendacion,0.9127406684352249,True
+recomendar-07,recomiéndame un paquete,recomendar,redacción académica propia asistida; sin conversaciones reales,recomendar,0.3583274122691985,True
+detalle_producto-06,cuál es el precio de esencial,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.6196455953240245,True
+ayuda-39,muéstrame un ejemplo de pregunta,ayuda,redacción académica propia asistida; sin conversaciones reales,fuera_dominio,0.40070081359973353,True
+detalle_producto-38,cuanto kuesta claridad,detalle_producto,redacción académica propia asistida; sin conversaciones reales,detalle_producto,0.9207965122084109,True
+saludo-36,buen día asistente,saludo,redacción académica propia asistida; sin conversaciones reales,saludo,0.3963656869257029,True
+seguimiento-29,ya te pasé mi folio cómo va,seguimiento,redacción académica propia asistida; sin conversaciones reales,seguimiento,0.4595641051345996,True

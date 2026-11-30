@@ -4,13 +4,17 @@ class Paquete {
   final String codigo, nombre, descripcion, precio;
   final List<String> tratamientos;
   final bool disponible;
+  final Json fichaOptica;
   Paquete.fromJson(Json j)
     : codigo = j['codigo'] as String,
       nombre = j['nombre'] as String,
       descripcion = j['descripcion'] as String,
       precio = j['precio'] as String,
       tratamientos = List<String>.from(j['tratamientos'] as List),
-      disponible = j['disponible'] as bool;
+      disponible = j['disponible'] as bool,
+      fichaOptica = Map<String, dynamic>.from(
+        j['ficha_optica'] as Map? ?? const {},
+      );
 }
 
 class Recomendacion {
@@ -18,6 +22,7 @@ class Recomendacion {
   Recomendacion(this.json);
   Paquete get paquete => Paquete.fromJson(json['paquete'] as Json);
   bool get corregido => json['corregido'] as bool;
+  bool get requiereRevision => json['requiere_revision_profesional'] == true;
   double get confianza => (json['confianza'] as num).toDouble();
   double get confianzaOriginal =>
       (json['confianza_original'] as num).toDouble();

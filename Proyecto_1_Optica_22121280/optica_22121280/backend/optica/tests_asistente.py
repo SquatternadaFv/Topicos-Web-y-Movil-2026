@@ -2,12 +2,13 @@ import json
 import uuid
 from unittest.mock import Mock, patch
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from .asistente import AsistenteService
 from .models import Orden, Paquete
 from .tests import PERFIL
 
 
+@override_settings(OPTICA_LLM_LOCAL=False)
 class AsistenteTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -26,7 +27,7 @@ class AsistenteTests(TestCase):
             d = self.post(mensaje).json()
             self.assertEqual(d['intencion'], intencion)
             self.assertTrue(d['respuesta'])
-            self.assertTrue(d['version_asistente'].startswith('asistente-v1-'))
+            self.assertTrue(d['version_asistente'].startswith('asistente-v2-'))
         self.assertEqual(Orden.objects.count(), 0)
 
     def test_catalogo_y_detalle_consultan_precio_actual(self):
@@ -38,7 +39,7 @@ class AsistenteTests(TestCase):
         self.assertFalse(p['disponible'])
         d = self.post('cuanto cuesta claridad').json()
         self.assertEqual(d['intencion'], 'detalle_producto')
-        self.assertIn('1175.00', d['respuesta'])
+        self.assertIn('1,175.00', d['respuesta'])
 
     def test_seguimiento_real_snapshot_y_no_prediccion_nueva(self):
         orden = self.crear_orden()

@@ -23,4 +23,7 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.4.0" apply false
 }
 
+// Avoid collisions with other Flutter Android projects in the course workspace.
+rootProject.name = "lumina-optica-22121280"
+
 include(":app")

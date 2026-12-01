@@ -32,3 +32,6 @@ key.properties
 .cxx/
 coverage/
 /Proyecto_1_Optica_22121280/*.zip
+
+# Guía personal de estudio (respaldada en Material_personal_Lumina)
+/Proyecto_1_Optica_22121280/GUIA_ESTUDIO_PROYECTOS_1_Y_2.md

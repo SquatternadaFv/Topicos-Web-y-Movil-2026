@@ -104,7 +104,7 @@ Para la automatización se sincronizó el foco de los campos accesibles de Flutt
 
 ## Documentación entregada y ejecución para revisión
 
-- [Guía detallada P1/P2](../docs/DEFENSA_PROYECTOS_1_Y_2.md) y su PDF de 16 páginas: arquitectura, esquema, datasets, algoritmos, reglas, API, Flutter, corpus, entrenamiento/inferencia, instalación, demostración y 50 preguntas de defensa.
+- Guía detallada P1/P2 de 16 páginas (material personal de estudio, no publicado en el repositorio). La arquitectura vigente está en [ANALISIS_PATRONES_P1_P2.md](../docs/ANALISIS_PATRONES_P1_P2.md).
 - [Análisis actualizado de patrones](../docs/ANALISIS_PATRONES_P1_P2.md) y PDF de dos páginas.
 - [Matriz de requisitos de los apuntes](../docs/MATRIZ_PROYECTOS_1_Y_2.md) y PDF.
 - README e índices actualizados; se conservan los informes y guías originales de P1.

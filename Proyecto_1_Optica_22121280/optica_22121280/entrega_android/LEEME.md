@@ -1,5 +1,9 @@
 # App Android: Lúmina Óptica, proyectos 1 y 2
 
+**Servidor público (1.5.0, 01/12):** con el despliegue de [docs/DESPLIEGUE.md](../docs/DESPLIEGUE.md) las APK 1.2.0 o posteriores pueden usar `https://<usuario>-<space>.hf.space/api` desde el icono Conexión, sin PC ni cable.
+
+**Actualización Wi-Fi del 26/11:** también está disponible `Lumina-Optica-WiFi.apk`, versión 1.3.0+4, con un icono de conexión para comprobar y guardar la dirección de la API. Se descarga desde la PC ejecutando `INICIAR_WIFI.cmd`. Consulta [WIFI.md](WIFI.md). Las instrucciones siguientes corresponden al APK anterior preparado para USB.
+
 La misma aplicación Flutter incorpora catálogo, recomendador, órdenes/folio y asistente. El APK de demostración se llama **`Lumina-Optica-P1-P2.apk`**. Su firma y tipo son de depuración para revisión académica.
 
 **Versión actual: 1.1.0+2.** Reconstruida desde un clon limpio del commit `0bdbeba` de la rama publicada `revision-movil-2026-11-24`. Instalada y verificada en el realme RMX3760; usa el túnel USB al mismo Django. Consulta en el [README principal](../README.md#configuración-móvil-y-git-apuntes-actualizados-el-24112026) el contraste con los apuntes nuevos, los modos de URL y las instrucciones de Git. El docente permite APK debug para el salón; release necesita una API HTTPS y una firma propia únicamente si se publica en tienda.
@@ -55,4 +59,4 @@ En esta computadora Flutter está en `C:\dev\flutter\bin\flutter.bat`. El APK de
 
 En Catálogo, buscar y abrir un paquete. En Mi recomendación, usar pantalla 8, exterior 1, presupuesto 700, oficina y sin fotocromático; revisar la corrección Claridad → Esencial. Confirmar y copiar el folio. Consultarlo en la pestaña correspondiente y en Asistente con «quiero rastrear mi orden» y «explica mi orden». Probar también «hola», «qué paquetes ofrecen», «cuál es el horario de atención» y una pregunta de fútbol.
 
-La guía detallada está en `../docs/DEFENSA_PROYECTOS_1_Y_2.pdf`. El registro específico de esta compilación/ejecución está en `../evidencias/VALIDACION_ANDROID_2026-11-17.md`, que distingue generar el APK de comprobarlo en un dispositivo.
+La arquitectura está en `../docs/ANALISIS_PATRONES_P1_P2.md`. El registro específico de esta compilación/ejecución está en `../evidencias/VALIDACION_ANDROID_2026-11-17.md`, que distingue generar el APK de comprobarlo en un dispositivo.

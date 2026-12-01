@@ -86,7 +86,7 @@ class AsistenteService(ConsultasOptica):
             # El catálogo sale de la base de datos. Las órdenes y los perfiles nunca llegan al LLM.
             if re.search(r'\b(?:precio|precios|cuesta|cuestan|cuanto vale|cuanto valen)\b', texto):
                 return actual
-            resumen = [{k: p[k] for k in ('nombre', 'descripcion', 'tratamientos')} for p in catalogo]
+            resumen = [{k: p[k] for k in ('nombre', 'descripcion', 'tratamientos', 'ficha_optica')} for p in catalogo]
             docs = [{'id': 'catalogo-lumina', 'titulo': 'Catálogo vigente de Lúmina', 'version': 'actual',
                      'origen': '/api/catalogo/', 'contenido': json.dumps(resumen, ensure_ascii=False)}]
         elif tema_optico or retoma_tema:

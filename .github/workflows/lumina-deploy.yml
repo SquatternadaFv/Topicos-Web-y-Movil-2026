@@ -1,0 +1,68 @@
+name: Desplegar Lúmina (Hugging Face Spaces)
+
+# CD: cada push a main que toque Lúmina prueba backend y Flutter, compila la web con la API
+# en el mismo origen y sube el paquete al Space. Si no existe el secreto HF_TOKEN, solo prueba.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Proyecto_1_Optica_22121280/optica_22121280/backend/**'
+      - 'Proyecto_1_Optica_22121280/optica_22121280/flutter_app/**'
+      - 'Proyecto_1_Optica_22121280/optica_22121280/despliegue/**'
+      - '.github/workflows/lumina-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumina-deploy
+  cancel-in-progress: true
+
+jobs:
+  desplegar:
+    name: Probar, compilar y desplegar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Proyecto_1_Optica_22121280/optica_22121280
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE: ${{ vars.HF_SPACE }}
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Probar backend (sin LLM)
+        env:
+          OPTICA_LLM_LOCAL: '0'
+        run: |
+          pip install -r backend/requirements.txt
+          python backend/manage.py test optica
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+      - name: Probar y compilar Flutter web (API en el mismo origen)
+        working-directory: Proyecto_1_Optica_22121280/optica_22121280/flutter_app
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub
+          flutter build web --release --no-pub --no-web-resources-cdn --dart-define=API_BASE_URL=mismo-origen
+      - name: Armar y subir al Space
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE" ]; then
+            echo "::notice::Sin HF_TOKEN o HF_SPACE: se probó y compiló, pero no se desplegó."
+            python despliegue/armar_paquete.py
+            exit 0
+          fi
+          pip install 'huggingface_hub>=1.0,<3'
+          python despliegue/armar_paquete.py --subir "$HF_SPACE"

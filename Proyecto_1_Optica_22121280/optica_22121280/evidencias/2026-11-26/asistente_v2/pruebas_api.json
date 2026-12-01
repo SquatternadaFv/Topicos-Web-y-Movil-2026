@@ -1,0 +1,599 @@
+[
+  {
+    "mensaje": "¿Qué diferencia tienen Claridad y Transición?",
+    "status": 200,
+    "intencion": "comparar_productos",
+    "intencion_modelo": "comparar_productos",
+    "origen_intencion": "entidades",
+    "confianza_intencion": 0.55528,
+    "confianza_modelo": 0.55528,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": null,
+    "datos": {
+      "paquetes": [
+        {
+          "codigo": "antirreflejante",
+          "nombre": "Claridad",
+          "descripcion": "Paquete con tratamiento antirreflejante para preferencias de uso en interiores.",
+          "precio": "1100.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Antirreflejante",
+            "Capa endurecida"
+          ],
+          "fotocromatico": false,
+          "disponible": true
+        },
+        {
+          "codigo": "fotocromatico",
+          "nombre": "Transición",
+          "descripcion": "Tratamiento fotocromático para quien prefiere adaptación de tono en exteriores.",
+          "precio": "1800.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        }
+      ],
+      "comparacion": {
+        "diferencia_precio": "700.00",
+        "tratamientos_comunes": [
+          "Capa endurecida",
+          "Lente monofocal base"
+        ]
+      }
+    },
+    "contexto": {
+      "paquetes": [
+        "antirreflejante",
+        "fotocromatico"
+      ]
+    },
+    "sugerencias": [
+      "Y cuál es el más barato",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Comparación con precios actuales:\n• Claridad: $1,100.00 MXN\n  Incluye: Lente monofocal base, Antirreflejante, Capa endurecida.\n• Transición: $1,800.00 MXN\n  Incluye: Lente monofocal base, Fotocromático, Capa endurecida.\n\nLa diferencia entre Transición y Claridad es $700.00 MXN.\nComparten: Capa endurecida, Lente monofocal base.\nClaridad añade: Antirreflejante.\nTransición añade: Fotocromático."
+  },
+  {
+    "mensaje": "¿Tienes opciones hasta $700?",
+    "status": 200,
+    "intencion": "buscar_productos",
+    "intencion_modelo": "buscar_productos",
+    "origen_intencion": "consulta_explicita",
+    "confianza_intencion": 0.677377,
+    "confianza_modelo": 0.677377,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": "abrir_recomendador",
+    "datos": {
+      "paquetes": [
+        {
+          "codigo": "esencial",
+          "nombre": "Esencial",
+          "descripcion": "Una opción accesible para el uso cotidiano.",
+          "precio": "650.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Capa endurecida"
+          ],
+          "fotocromatico": false,
+          "disponible": true
+        }
+      ],
+      "consulta": {
+        "presupuesto_maximo": "700",
+        "filtros": [
+          "hasta $700.00 MXN"
+        ]
+      }
+    },
+    "contexto": {
+      "paquetes": [
+        "esencial"
+      ]
+    },
+    "sugerencias": [
+      "Quiero una recomendación",
+      "Qué paquetes ofrecen",
+      "Tienen fotocromáticos"
+    ],
+    "respuesta": "Opciones del catálogo (hasta $700.00 MXN):\n• Esencial: $650.00 MXN\n  Incluye: Lente monofocal base, Capa endurecida."
+  },
+  {
+    "mensaje": "¿Venden lentes fotocromáticos?",
+    "status": 200,
+    "intencion": "buscar_productos",
+    "intencion_modelo": "buscar_productos",
+    "origen_intencion": "consulta_explicita",
+    "confianza_intencion": 0.822745,
+    "confianza_modelo": 0.822745,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": "abrir_recomendador",
+    "datos": {
+      "paquetes": [
+        {
+          "codigo": "fotocromatico",
+          "nombre": "Transición",
+          "descripcion": "Tratamiento fotocromático para quien prefiere adaptación de tono en exteriores.",
+          "precio": "1800.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        },
+        {
+          "codigo": "premium",
+          "nombre": "Integral",
+          "descripcion": "Combina tratamientos del catálogo en un solo paquete.",
+          "precio": "2400.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Antirreflejante",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        }
+      ],
+      "consulta": {
+        "presupuesto_maximo": null,
+        "filtros": [
+          "con fotocromático"
+        ]
+      }
+    },
+    "contexto": {
+      "paquetes": [
+        "fotocromatico",
+        "premium"
+      ]
+    },
+    "sugerencias": [
+      "Quiero una recomendación",
+      "Qué paquetes ofrecen",
+      "Tienen fotocromáticos"
+    ],
+    "respuesta": "Opciones del catálogo (con fotocromático):\n• Transición: $1,800.00 MXN\n  Incluye: Lente monofocal base, Fotocromático, Capa endurecida.\n• Integral: $2,400.00 MXN\n  Incluye: Lente monofocal base, Antirreflejante, Fotocromático, Capa endurecida."
+  },
+  {
+    "mensaje": "¿Cuáles no tienen antirreflejante?",
+    "status": 200,
+    "intencion": "buscar_productos",
+    "intencion_modelo": "informacion_tratamientos",
+    "origen_intencion": "consulta_explicita",
+    "confianza_intencion": 0.595026,
+    "confianza_modelo": 0.595026,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": "abrir_recomendador",
+    "datos": {
+      "paquetes": [
+        {
+          "codigo": "esencial",
+          "nombre": "Esencial",
+          "descripcion": "Una opción accesible para el uso cotidiano.",
+          "precio": "650.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Capa endurecida"
+          ],
+          "fotocromatico": false,
+          "disponible": true
+        },
+        {
+          "codigo": "fotocromatico",
+          "nombre": "Transición",
+          "descripcion": "Tratamiento fotocromático para quien prefiere adaptación de tono en exteriores.",
+          "precio": "1800.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        }
+      ],
+      "consulta": {
+        "presupuesto_maximo": null,
+        "filtros": [
+          "sin antirreflejante"
+        ]
+      }
+    },
+    "contexto": {
+      "paquetes": [
+        "esencial",
+        "fotocromatico"
+      ]
+    },
+    "sugerencias": [
+      "Quiero una recomendación",
+      "Qué paquetes ofrecen",
+      "Tienen fotocromáticos"
+    ],
+    "respuesta": "Opciones del catálogo (sin antirreflejante):\n• Esencial: $650.00 MXN\n  Incluye: Lente monofocal base, Capa endurecida.\n• Transición: $1,800.00 MXN\n  Incluye: Lente monofocal base, Fotocromático, Capa endurecida."
+  },
+  {
+    "mensaje": "¿Qué horario manejan?",
+    "status": 200,
+    "intencion": "politicas",
+    "intencion_modelo": "politicas",
+    "origen_intencion": "consulta_documental",
+    "confianza_intencion": 0.269745,
+    "confianza_modelo": 0.269745,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [
+      {
+        "id": "horario",
+        "titulo": "Horario y atención de la óptica ficticia",
+        "version": "1.0",
+        "origen": "ml/corpus_optica.json",
+        "similitud": 0.184622
+      }
+    ],
+    "accion": null,
+    "datos": {},
+    "contexto": {},
+    "sugerencias": [
+      "Qué paquetes ofrecen",
+      "Cuál es el más barato",
+      "Compara Claridad y Transición",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Esta aplicación no representa una sucursal en funcionamiento y no existe un horario de atención confirmado. El asistente no debe inventar horas de apertura, disponibilidad de citas ni prometer que habrá personal presente. Para un establecimiento real se incorporaría un documento autorizado por sucursal, con días, excepciones, responsable y fecha de vigencia. El servidor local puede usarse durante la exposición mientras sus procesos estén activos; eso es disponibilidad técnica de la demo, no horario de una tienda."
+  },
+  {
+    "mensaje": "¿Puedo pagar con tarjeta?",
+    "status": 200,
+    "intencion": "politicas",
+    "intencion_modelo": "politicas",
+    "origen_intencion": "consulta_documental",
+    "confianza_intencion": 0.365545,
+    "confianza_modelo": 0.365545,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [
+      {
+        "id": "pagos",
+        "titulo": "Pagos y confirmación de solicitudes",
+        "version": "1.0",
+        "origen": "ml/corpus_optica.json",
+        "similitud": 0.221088
+      }
+    ],
+    "accion": null,
+    "datos": {},
+    "contexto": {},
+    "sugerencias": [
+      "Qué paquetes ofrecen",
+      "Cuál es el más barato",
+      "Compara Claridad y Transición",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Esta demostración no procesa pagos con tarjeta, efectivo ni transferencia. Registrar una solicitud guarda la elección y un total confirmado, pero no realiza un cobro. No existe una pasarela de pago ni se han aprobado métodos de pago de una tienda real. Para consultar lo registrado usa tu folio; para cambiar el perfil pide una recomendación nueva y revisa el resultado antes de confirmar."
+  },
+  {
+    "mensaje": "¿Qué es fotocromático?",
+    "status": 200,
+    "intencion": "informacion_tratamientos",
+    "intencion_modelo": "informacion_tratamientos",
+    "origen_intencion": "modelo",
+    "confianza_intencion": 0.888759,
+    "confianza_modelo": 0.888759,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [
+      {
+        "id": "tratamiento_fotocromatico",
+        "titulo": "Qué significa tratamiento fotocromático",
+        "version": "1.0",
+        "url": "https://www.transitions.com/es/",
+        "origen": "ml/corpus_optica.json",
+        "similitud": 0.305439
+      }
+    ],
+    "accion": null,
+    "datos": {
+      "paquetes": [
+        {
+          "codigo": "fotocromatico",
+          "nombre": "Transición",
+          "descripcion": "Tratamiento fotocromático para quien prefiere adaptación de tono en exteriores.",
+          "precio": "1800.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        },
+        {
+          "codigo": "premium",
+          "nombre": "Integral",
+          "descripcion": "Combina tratamientos del catálogo en un solo paquete.",
+          "precio": "2400.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Antirreflejante",
+            "Fotocromático",
+            "Capa endurecida"
+          ],
+          "fotocromatico": true,
+          "disponible": true
+        }
+      ]
+    },
+    "contexto": {
+      "paquetes": [
+        "fotocromatico",
+        "premium"
+      ]
+    },
+    "sugerencias": [
+      "Qué paquetes ofrecen",
+      "Cuál es el más barato",
+      "Compara Claridad y Transición",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Las lentes fotocromáticas cambian de tono con las condiciones de luz: pueden oscurecerse en exteriores y aclararse en interiores. Esto describe un tipo de tratamiento, no una graduación ni una recomendación personalizada. La definición es general; los paquetes ficticios del catálogo no se presentan como productos de la marca de la fuente. Consulta los componentes y precios en el catálogo actual.\n\nLos componentes se describen así en nuestro catálogo:\n• Transición: $1,800.00 MXN\n  Incluye: Lente monofocal base, Fotocromático, Capa endurecida.\nTratamiento fotocromático para quien prefiere adaptación de tono en exteriores.\n• Integral: $2,400.00 MXN\n  Incluye: Lente monofocal base, Antirreflejante, Fotocromático, Capa endurecida.\nCombina tratamientos del catálogo en un solo paquete.\nPuedo comparar esas opciones o abrir el formulario para elegir según tu perfil."
+  },
+  {
+    "mensaje": "¿Cuál es la mejor óptica del mundo?",
+    "status": 200,
+    "intencion": "fuera_dominio",
+    "intencion_modelo": "fuera_dominio",
+    "origen_intencion": "limite_dominio",
+    "confianza_intencion": 0.91575,
+    "confianza_modelo": 0.91575,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": null,
+    "datos": {},
+    "contexto": {},
+    "sugerencias": [
+      "Qué paquetes ofrecen",
+      "Cuál es el más barato",
+      "Compara Claridad y Transición",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Puedo ayudarte con los paquetes y las solicitudes de Lúmina. No tengo información para responder esa consulta externa; sí puedo mostrarte nuestro catálogo o comparar sus opciones."
+  },
+  {
+    "mensaje": "¿Me ayudas a reservar un hotel?",
+    "status": 200,
+    "intencion": "fuera_dominio",
+    "intencion_modelo": "fuera_dominio",
+    "origen_intencion": "limite_dominio",
+    "confianza_intencion": 0.847321,
+    "confianza_modelo": 0.847321,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": null,
+    "datos": {},
+    "contexto": {},
+    "sugerencias": [
+      "Qué paquetes ofrecen",
+      "Cuál es el más barato",
+      "Compara Claridad y Transición",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Puedo ayudarte con los paquetes y las solicitudes de Lúmina. No tengo información para responder esa consulta externa; sí puedo mostrarte nuestro catálogo o comparar sus opciones."
+  },
+  {
+    "mensaje": "Trabajo ocho horas en computadora, ¿qué me recomiendas?",
+    "status": 200,
+    "intencion": "recomendar",
+    "intencion_modelo": "recomendar",
+    "origen_intencion": "consulta_explicita",
+    "confianza_intencion": 0.911884,
+    "confianza_modelo": 0.911884,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": "abrir_recomendador",
+    "datos": {},
+    "contexto": {},
+    "sugerencias": [
+      "Cuál es el más barato",
+      "Compara Claridad y Transición"
+    ],
+    "respuesta": "Te ayudo a elegir. Abre «Completar mi perfil» e indica horas de pantalla, horas de exterior, presupuesto, uso principal y preferencia de fotocromático. El recomendador evaluará tus datos y las reglas. Si solo quieres explorar precios, también puedo filtrar el catálogo por presupuesto."
+  },
+  {
+    "mensaje": "folio",
+    "intencion": "seguimiento",
+    "intencion_modelo": "seguimiento",
+    "origen_intencion": "referencia_explicita",
+    "confianza_intencion": 0.942054,
+    "confianza_modelo": 0.942054,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": null,
+    "datos": {
+      "folio": "d347ca50-f224-4ac3-b5b1-1535ddf04b84",
+      "encontrada": true,
+      "estado": "registrada",
+      "precio_confirmado": "650.00",
+      "recomendacion": {
+        "entradas": {
+          "horas_pantalla": 10.0,
+          "horas_exterior": 2.0,
+          "presupuesto": 1000.0,
+          "uso_principal": "general",
+          "prefiere_fotocromatico": false
+        },
+        "paquete": {
+          "codigo": "esencial",
+          "nombre": "Esencial",
+          "descripcion": "Una opción accesible para el uso cotidiano.",
+          "precio": "650.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Capa endurecida"
+          ],
+          "fotocromatico": false,
+          "disponible": true
+        },
+        "original": "antirreflejante",
+        "confianza_original": 0.925926,
+        "confianza": 0.018519,
+        "corregido": true,
+        "motivo": "Se descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.",
+        "ranking": [
+          {
+            "codigo": "antirreflejante",
+            "nombre": "Claridad",
+            "precio": "1100.00",
+            "probabilidad": 0.925926,
+            "elegible": false,
+            "motivos": [
+              "Precio $1100.00 superior al presupuesto $1000.00."
+            ]
+          },
+          {
+            "codigo": "premium",
+            "nombre": "Integral",
+            "precio": "2400.00",
+            "probabilidad": 0.055556,
+            "elegible": false,
+            "motivos": [
+              "Precio $2400.00 superior al presupuesto $1000.00."
+            ]
+          },
+          {
+            "codigo": "esencial",
+            "nombre": "Esencial",
+            "precio": "650.00",
+            "probabilidad": 0.018519,
+            "elegible": true,
+            "motivos": []
+          },
+          {
+            "codigo": "fotocromatico",
+            "nombre": "Transición",
+            "precio": "1800.00",
+            "probabilidad": 0.0,
+            "elegible": false,
+            "motivos": [
+              "Precio $1800.00 superior al presupuesto $1000.00."
+            ]
+          }
+        ],
+        "version_modelo": "optica-v1-f68e75c47161",
+        "aviso": "Orientación comercial académica con datos sintéticos. No determina graduación ni sustituye una valoración profesional."
+      }
+    },
+    "contexto": {
+      "folio": "d347ca50-f224-4ac3-b5b1-1535ddf04b84"
+    },
+    "sugerencias": [
+      "Y por qué me salió ese paquete",
+      "Quiero rastrear mi orden",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "Tu solicitud d347ca50-f224-4ac3-b5b1-1535ddf04b84 está registrada.\nPaquete: Esencial.\nTotal confirmado: $650.00 MXN.\nPuedes preguntarme por qué se eligió ese paquete. El estado registrado no indica fabricación o retiro."
+  },
+  {
+    "mensaje": "seguimiento de explicación",
+    "intencion": "explicar_recomendacion",
+    "intencion_modelo": "explicar_recomendacion",
+    "origen_intencion": "contexto",
+    "confianza_intencion": 0.899446,
+    "confianza_modelo": 0.899446,
+    "version_asistente": "asistente-v2-a41ddd6a9db8",
+    "fuentes": [],
+    "accion": null,
+    "datos": {
+      "folio": "d347ca50-f224-4ac3-b5b1-1535ddf04b84",
+      "encontrada": true,
+      "estado": "registrada",
+      "precio_confirmado": "650.00",
+      "recomendacion": {
+        "entradas": {
+          "horas_pantalla": 10.0,
+          "horas_exterior": 2.0,
+          "presupuesto": 1000.0,
+          "uso_principal": "general",
+          "prefiere_fotocromatico": false
+        },
+        "paquete": {
+          "codigo": "esencial",
+          "nombre": "Esencial",
+          "descripcion": "Una opción accesible para el uso cotidiano.",
+          "precio": "650.00",
+          "tratamientos": [
+            "Lente monofocal base",
+            "Capa endurecida"
+          ],
+          "fotocromatico": false,
+          "disponible": true
+        },
+        "original": "antirreflejante",
+        "confianza_original": 0.925926,
+        "confianza": 0.018519,
+        "corregido": true,
+        "motivo": "Se descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.",
+        "ranking": [
+          {
+            "codigo": "antirreflejante",
+            "nombre": "Claridad",
+            "precio": "1100.00",
+            "probabilidad": 0.925926,
+            "elegible": false,
+            "motivos": [
+              "Precio $1100.00 superior al presupuesto $1000.00."
+            ]
+          },
+          {
+            "codigo": "premium",
+            "nombre": "Integral",
+            "precio": "2400.00",
+            "probabilidad": 0.055556,
+            "elegible": false,
+            "motivos": [
+              "Precio $2400.00 superior al presupuesto $1000.00."
+            ]
+          },
+          {
+            "codigo": "esencial",
+            "nombre": "Esencial",
+            "precio": "650.00",
+            "probabilidad": 0.018519,
+            "elegible": true,
+            "motivos": []
+          },
+          {
+            "codigo": "fotocromatico",
+            "nombre": "Transición",
+            "precio": "1800.00",
+            "probabilidad": 0.0,
+            "elegible": false,
+            "motivos": [
+              "Precio $1800.00 superior al presupuesto $1000.00."
+            ]
+          }
+        ],
+        "version_modelo": "optica-v1-f68e75c47161",
+        "aviso": "Orientación comercial académica con datos sintéticos. No determina graduación ni sustituye una valoración profesional."
+      }
+    },
+    "contexto": {
+      "folio": "d347ca50-f224-4ac3-b5b1-1535ddf04b84"
+    },
+    "sugerencias": [
+      "Y por qué me salió ese paquete",
+      "Quiero rastrear mi orden",
+      "Quiero una recomendación"
+    ],
+    "respuesta": "En tu solicitud, el modelo propuso antirreflejante con confianza de 92.6%. El paquete guardado fue Esencial, con confianza del modelo de 1.9%.\nSe descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.\nEsta explicación usa el resultado histórico de tu folio, sin volver a predecir."
+  }
+]

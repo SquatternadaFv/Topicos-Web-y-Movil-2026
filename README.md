@@ -2,7 +2,7 @@
 
 Eduardo Osvaldo Rodríguez Gutiérrez · 22121280. Actividades de los apuntes revisadas al 13/11/2026 y **proyectos 1 y 2 de Lúmina Óptica actualizados el 24/11/2026**, con rediseño web/Android, fotos reales de referencia y configuración móvil/Git revisada. Proyecto 3 y la auditoría con IA local quedan fuera de este avance.
 
-**Lúmina P1 + P2:** [empieza aquí](Proyecto_1_Optica_22121280/EMPIEZA_AQUI.md), [guía de defensa de 16 páginas](Proyecto_1_Optica_22121280/optica_22121280/docs/DEFENSA_PROYECTOS_1_Y_2.pdf), [instrucciones Android](Proyecto_1_Optica_22121280/optica_22121280/entrega_android/LEEME.md) y [descarga del APK 1.1.0+2](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases/download/lumina-p1-p2-v1.1.0-2026-11-24/Lumina-Optica-P1-P2.apk).
+**Lúmina P1 + P2:** [empieza aquí](Proyecto_1_Optica_22121280/EMPIEZA_AQUI.md), [arquitectura y patrones](Proyecto_1_Optica_22121280/optica_22121280/docs/ANALISIS_PATRONES_P1_P2.md), [matriz de requisitos](Proyecto_1_Optica_22121280/optica_22121280/docs/MATRIZ_PROYECTOS_1_Y_2.md), [despliegue](Proyecto_1_Optica_22121280/optica_22121280/docs/DESPLIEGUE.md) e [instrucciones Android](Proyecto_1_Optica_22121280/optica_22121280/entrega_android/LEEME.md). Actividades de diciembre: [GitHub Actions](actividades/github-actions/22121280_rodriguez.md) y [auditoría con IA](actividades/auditoria-ia/22121280_rodriguez.md).
 
 El trabajo anterior se conserva. Las entregas de implementación individual y examen teórico de microservicios que ya estaban en GitHub se recuperaron también en esta copia local. Las ampliaciones escritas se elaboraron con asistencia y requieren revisión personal para poder defenderlas; las métricas, capturas y pruebas indicadas como ejecutadas se obtuvieron realmente aquí.
 

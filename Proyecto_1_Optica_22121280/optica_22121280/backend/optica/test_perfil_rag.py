@@ -55,9 +55,27 @@ class PerfilOpticoTests(TestCase):
         self.assertEqual(r.json()['paquete']['ficha_optica']['tipo'], 'Progresivo')
         r = self.post('recomendaciones', {**entrada, 'receta': {**base, 'oi': {**base['oi'], 'adicion': 4}}})
         self.assertEqual(r.status_code, 422)
-        r = self.post('ordenes', entrada, HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()))
+        r = self.post('ordenes', {**entrada, 'receta': {**base, 'oi': {**base['oi'], 'adicion': 4}}},
+                      HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()))
         self.assertEqual(r.status_code, 422)
         self.assertEqual(Orden.objects.count(), 0)
+
+    def test_orden_con_receta_recibe_folio_pendiente_de_revision(self):
+        base = {ojo: {'esfera': -1, 'cilindro': -.5, 'eje': 90, 'adicion': 1.5} for ojo in ('od', 'oi')}
+        entrada = {**PERFIL, 'presupuesto': 5000, 'receta': base}
+        clave = str(uuid.uuid4())
+        r = self.post('ordenes', entrada, HTTP_IDEMPOTENCY_KEY=clave)
+        self.assertEqual(r.status_code, 201, r.content)
+        orden = r.json()
+        self.assertEqual(orden['estado'], 'pendiente de revisión')
+        self.assertTrue(orden['recomendacion']['requiere_revision_profesional'])
+        self.assertEqual(orden['recomendacion']['paquete']['ficha_optica']['tipo'], 'Progresivo')
+        self.assertEqual(orden['entradas']['receta']['od']['adicion'], 1.5)
+        consulta = self.client.get(f"/api/ordenes/{orden['folio']}/").json()
+        self.assertEqual(consulta['recomendacion'], orden['recomendacion'])
+        repetida = self.post('ordenes', entrada, HTTP_IDEMPOTENCY_KEY=clave)
+        self.assertEqual(repetida.status_code, 200)
+        self.assertEqual(Orden.objects.count(), 1)
 
     def test_campos_clinicos_invalidos_y_semilla_conserva_stock(self):
         for invalido in [

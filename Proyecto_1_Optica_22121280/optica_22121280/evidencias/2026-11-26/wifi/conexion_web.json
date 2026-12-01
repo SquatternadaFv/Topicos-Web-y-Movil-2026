@@ -1,0 +1,6 @@
+{
+  "guardada": "http://localhost:8000/api",
+  "restaurada_tras_recarga": true,
+  "catalogo_http": 200,
+  "errores_javascript": []
+}

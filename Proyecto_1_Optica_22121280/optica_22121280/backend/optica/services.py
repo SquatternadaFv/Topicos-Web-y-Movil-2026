@@ -5,6 +5,7 @@ from .recomendador import obtener_recomendador
 from .reglas import motivos_descarte
 from .validation import ErrorDominio, validar_entradas
 
+ESTADO_REVISION = 'pendiente de revisión'
 AVISO = 'Orientación comercial académica con datos sintéticos. No determina graduación ni sustituye una valoración profesional.'
 
 def paquete_json(p):
@@ -38,8 +39,9 @@ class OpticaService:
 
     def registrar(self, datos, clave):
         entradas = validar_entradas(datos)
-        if entradas.get('receta'):
-            raise ErrorDominio('La revisión con receta debe completarse con el profesional. Los datos de graduación no se guardan como solicitud.', 422)
+        # Con receta la orden también recibe folio, pero queda pendiente de que el profesional
+        # confirme diseño, montaje y rangos del proveedor antes de cotizar en firme.
+        estado = ESTADO_REVISION if entradas.get('receta') else 'registrada'
         previa = self.ordenes.por_clave(clave)
         if previa:
             if previa.entradas != entradas:
@@ -50,7 +52,7 @@ class OpticaService:
             with transaction.atomic():
                 resultado = self.recomendar(entradas)
                 paquete = self.catalogo.obtener(resultado['paquete']['codigo'])
-                orden = self.ordenes.crear(clave_idempotencia=clave, paquete=paquete, entradas=entradas, resultado=resultado, precio_confirmado=paquete.precio)
+                orden = self.ordenes.crear(clave_idempotencia=clave, paquete=paquete, entradas=entradas, resultado=resultado, precio_confirmado=paquete.precio, estado=estado)
                 return orden, True
         except IntegrityError:
             previa = self.ordenes.por_clave(clave)

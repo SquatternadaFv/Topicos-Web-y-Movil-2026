@@ -167,7 +167,7 @@ class _FormularioRecetaState extends State<FormularioReceta> {
       ),
       const SizedBox(height: 8),
       const Text(
-        'La receta se usa para revisar compatibilidad durante esta consulta.',
+        'La receta se usa para revisar compatibilidad. Si registras la solicitud, se guarda con el folio para la revisión profesional.',
       ),
     ],
   );

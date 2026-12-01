@@ -1,6 +1,6 @@
 # Lúmina Óptica · Proyectos 1 y 2 individuales
 
-**Lúmina 1.4.0.** La comparación acepta una receta óptica por ojo, el catálogo ofrece diez paquetes de demostración y el asistente redacta respuestas con Ollama local y fuentes recuperadas. [Cómo instalar, probar y reproducir el entrenamiento](docs/RECETA_Y_ASISTENTE.md)
+**Lúmina 1.5.0 (01/12/2026).** Receta óptica por ojo que también termina en folio (estado «pendiente de revisión»), diez paquetes de demostración, asistente con LLM + RAG (Llama 3.2 en Ollama) que busca por graduación, y despliegue en un solo contenedor. [Funcionamiento](docs/RECETA_Y_ASISTENTE.md) · [patrones](docs/ANALISIS_PATRONES_P1_P2.md) · [matriz P1/P2](docs/MATRIZ_PROYECTOS_1_Y_2.md) · [despliegue](docs/DESPLIEGUE.md) · [capturas 1.5.0](evidencias/2026-12-01/)
 
 **Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**  
 Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia  
@@ -8,11 +8,11 @@ Tópicos Selectos de Tecnologías Web y Móvil · Entrega de análisis: 12 de no
 
 Sistema académico que recomienda un **paquete de lentes y tratamientos comerciales**, muestra cómo intervienen el modelo y las reglas, y registra una solicitud con folio. Está construido con Django + SQLite y Flutter. La asignación corresponde a la fila 23 de [Proyectos Flutter (progresivos)](https://ealcaraz85.github.io/topicoswebmobil/#orgcb3827a), consultada el 10/11/2026.
 
-**Revisión conjunta del 17/11/2026:** P1 se conserva y P2 añade un asistente entrenado dentro de la misma aplicación. Para estudiar y exponer utiliza la [guía detallada de ambos proyectos](docs/DEFENSA_PROYECTOS_1_Y_2.md), disponible también en [PDF](docs/DEFENSA_PROYECTOS_1_Y_2.pdf), con arquitectura, datos, entrenamiento, contratos y 50 preguntas de defensa. Consulta la [matriz conjunta](docs/MATRIZ_PROYECTOS_1_Y_2.md), el [análisis de patrones actualizado de dos páginas](docs/ANALISIS_PATRONES_P1_P2.pdf) y la [validación actual](evidencias/VALIDACION_P1_P2_2026-11-17.md). Los informes `Avance_Analisis_22121280.pdf`, `Analisis_Patrones_22121280.pdf` y `GUIA_CONSTRUCCION.md` ya existían y explican P1.
+**Revisión conjunta del 17/11/2026:** P1 se conserva y P2 añade un asistente entrenado dentro de la misma aplicación. Consulta la [matriz conjunta](docs/MATRIZ_PROYECTOS_1_Y_2.md), el [análisis de patrones de dos páginas](docs/ANALISIS_PATRONES_P1_P2.pdf) y la [validación de esa fecha](evidencias/VALIDACION_P1_P2_2026-11-17.md). Los informes `Avance_Analisis_22121280.pdf` y `Analisis_Patrones_22121280.pdf` son los antecedentes de P1.
 
 ## Configuración móvil y Git: apuntes actualizados el 24/11/2026
 
-Se revisaron los apartados nuevos [De Flutter web al celular](https://ealcaraz85.github.io/topicoswebmobil/#org6a74d56), [Actualizar la app con Git](https://ealcaraz85.github.io/topicoswebmobil/#org0999286) y las indicaciones de [desarrollo con IA](https://ealcaraz85.github.io/topicoswebmobil/#orgb12d96e). La revisión cubre configuración, reproducción y documentación de Lúmina P1/P2; la auditoría con IA local se trabajará posteriormente. No se presenta como implementación del proyecto de equipo P3.
+Se revisaron los apartados nuevos [De Flutter web al celular](https://ealcaraz85.github.io/topicoswebmobil/#org6a74d56), [Actualizar la app con Git](https://ealcaraz85.github.io/topicoswebmobil/#org0999286) y las indicaciones de [desarrollo con IA](https://ealcaraz85.github.io/topicoswebmobil/#orgb12d96e). La revisión cubre configuración, reproducción y documentación de Lúmina P1/P2; la auditoría con IA local se realizó el 01/12/2026 ([informe](../../actividades/auditoria-ia/22121280_rodriguez.md)). No se presenta como implementación del proyecto de equipo P3.
 
 | Indicación de los apuntes | Estado de Lúmina |
 |---|---|
@@ -71,9 +71,11 @@ También terminó correctamente `flutter build apk --release` desde ese clon (50
 
 ### Uso de IA en este avance
 
-Se utilizó **OpenAI Codex** para implementar y revisar código, documentación, pruebas, rediseño y configuración bajo las indicaciones del estudiante. No se declara que esta asistencia haya usado Ollama ni una IA local. El apartado del profesor permite herramientas ya disponibles, incluido un plan de pago; no exige comprar uno.
+Se usaron asistentes de IA (**OpenAI Codex** y **Claude Code**) para generar y revisar código, pruebas, rediseño, despliegue y documentación a partir de las decisiones del estudiante, como permite el apartado [Desarrollar el mismo proyecto con IA](https://ealcaraz85.github.io/topicoswebmobil/#orgbe84188). La auditoría de diciembre usó modelos locales en Ollama.
 
-Los generadores de perfiles e intenciones, el entrenamiento scikit-learn y sus artefactos están en `ml/` y `backend/optica/modelo/`; los datos son sintéticos y específicos del dominio, no registros reales de clientes. Se ejecutaron entrenamiento y pruebas documentados en las evidencias; no se atribuyen a una revisión personal del estudiante las verificaciones que hizo el agente. Para la defensa, el estudiante debe revisar y poder explicar perfil → API → modelo/reglas → JSON → pantalla, así como los datos y las métricas. **No se ha realizado la auditoría con IA local de los apartados finales.**
+Lo propio del dominio está en `ml/` y `backend/optica/modelo/`: generadores de perfiles e intenciones, entrenamiento scikit-learn, métricas y artefactos. Los datos son sintéticos, no de clientes reales. Cada cambio se verificó ejecutando pruebas y la app (ver `evidencias/`). El flujo perfil → API → modelo/reglas → JSON → pantalla y las limitaciones del dataset están documentados para poder explicarlos.
+
+**Última auditoría:** 01/12/2026 · Ollama local con `llama3.2` y `qwen2.5-coder:7b` · 4 hallazgos corregidos el mismo día (clave de desarrollo con `DEBUG=0`, CI web sin pruebas, receta sin folio y análisis de patrones desactualizado) y 1 aceptado (URL base del APK). [Informe](../../actividades/auditoria-ia/22121280_rodriguez.md)
 
 ## Rediseño web y Android · 24/11/2026
 
@@ -326,17 +328,13 @@ Define tus propias credenciales y entra a `http://127.0.0.1:8000/admin/`. Puedes
 - El sistema revalida al confirmar: una recomendación preliminar puede cambiar si cambian catálogo, disponibilidad o modelo. La pantalla de orden presenta el resultado final efectivamente guardado.
 - Los PDF, README y guía aportados se usaron como referencias y se contrastaron con los apuntes y el código local. Las afirmaciones de validación anteriores se distinguen de las comprobaciones de esta revisión en Windows.
 
-## Historial y entrega manual en GitHub
+## Historial y repositorio
 
-Se incluye un repositorio local con commits de construcción asistida por IA y un registro legible en `docs/HISTORIAL.txt`. No se ha creado ni publicado un repositorio remoto.
-
-Si tienes Git, desde la raíz puedes usar `git log --oneline` y conectar tu remoto propio. Si en el trabajo no puedes instalarlo, crea un repositorio en GitHub desde el navegador y usa **Add file → Upload files** para subir las carpetas. No subas `.venv`, `.dart_tool`, `build`, credenciales ni `.git` mediante el navegador. Conserva `pubspec.lock`, migraciones, CSV y `.joblib`. Puedes incluir la base demo para la revisión; `.gitignore` la excluye por defecto y siempre se reconstruye con las migraciones y la semilla.
-
-La subida manual crea el historial de GitHub a partir de esos commits web; no transporta automáticamente el historial local. Haz cambios y commits reales posteriores conforme comprendas y ajustes el proyecto.
+El código vive en <https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026> (carpeta `Proyecto_1_Optica_22121280`). `docs/HISTORIAL.txt` conserva el registro del repositorio local inicial del 10/11. Los APK se publican en *Releases* y la web se despliega con `.github/workflows/lumina-deploy.yml`. No subas `.venv`, `.dart_tool`, `build`, `build_despliegue`, credenciales ni bases locales; `.gitignore` ya los excluye. Conserva `pubspec.lock`, migraciones, CSV y `.joblib`.
 
 ## Uso de IA y responsabilidad académica
 
-Se utilizó ChatGPT/Codex para interpretar los requisitos, proponer la separación de responsabilidades, generar el código y datos sintéticos, preparar pruebas, diagramas y documentación. El informe distingue resultados ejecutados de instrucciones pendientes en el equipo del estudiante. Antes de exponer o entregar, Eduardo debe ejecutar el flujo, revisar las decisiones, adaptar lo necesario y explicar con sus palabras las limitaciones del dataset. Esta nota no afirma una revisión personal ni una ejecución en su computadora que todavía no ha ocurrido.
+Ver [Uso de IA en este avance](#uso-de-ia-en-este-avance). Las métricas reportadas son las que producen los scripts de `ml/`; ninguna se escribió a mano.
 
 ## Cómo se produjeron las capturas originales (00–09)
 

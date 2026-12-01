@@ -1,6 +1,6 @@
 # Cómo se conecta el Proyecto 1 con los apuntes
 
-> Antecedente de P1, fechado el 11/11. P2 ya está implementado desde la revisión del 17/11/2026; la trazabilidad vigente de ambos proyectos está en [MATRIZ_PROYECTOS_1_Y_2.md](MATRIZ_PROYECTOS_1_Y_2.md) y la explicación completa en [DEFENSA_PROYECTOS_1_Y_2.md](DEFENSA_PROYECTOS_1_Y_2.md).
+> Antecedente de P1, fechado el 11/11. P2 ya está implementado desde la revisión del 17/11/2026; la trazabilidad vigente de ambos proyectos está en [MATRIZ_PROYECTOS_1_Y_2.md](MATRIZ_PROYECTOS_1_Y_2.md); la arquitectura vigente, en [ANALISIS_PATRONES_P1_P2.md](ANALISIS_PATRONES_P1_P2.md) y [RECETA_Y_ASISTENTE.md](RECETA_Y_ASISTENTE.md).
 
 Eduardo Osvaldo Rodríguez Gutiérrez · 22121280 · Revisión: 11/11/2026 · Entrega prevista: 12/11/2026.
 
@@ -10,7 +10,7 @@ Se consultó la página original completa y su apartado de [Proyecto 1](https://
 
 1. Lee el apartado de Proyecto 1 y [MATRIZ_ENTREGA.md](MATRIZ_ENTREGA.md). Localiza un archivo o evidencia por cada requisito.
 2. Ejecuta `INICIAR_DEMO.cmd` y sigue la demostración del README. Primero entiende qué hace el sistema desde la perspectiva del usuario.
-3. Abre [GUIA_CONSTRUCCION.md](GUIA_CONSTRUCCION.md), secciones 3 a 9, y sigue una petición desde Flutter hasta SQLite.
+3. Abre [ANALISIS_PATRONES_P1_P2.md](ANALISIS_PATRONES_P1_P2.md) y sigue una petición desde Flutter hasta SQLite.
 4. Lee `ml/generar_datos.py`, `ml/entrenar.py` y `ml/metricas.json`. Distingue entrenamiento, inferencia y reglas.
 5. Lee el PDF de patrones junto con los archivos que nombra. Cada patrón debe poder señalarse en código.
 6. Repite la demostración sin leer el guion: presupuesto 3000, presupuesto 700 y presupuesto 500. Explica por qué cambia el resultado.

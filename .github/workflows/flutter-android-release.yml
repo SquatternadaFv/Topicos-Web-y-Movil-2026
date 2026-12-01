@@ -36,7 +36,11 @@ jobs:
       - name: Instalar dependencias
         run: flutter pub get --enforce-lockfile
       - name: Compilar el APK de demostración
-        run: flutter build apk --debug --no-pub
+        # Con la variable del repositorio LUMINA_API_URL (p. ej. https://usuario-lumina-optica.hf.space/api)
+        # el APK abre directo contra el servidor público; sin ella usa la PC local (adb reverse).
+        env:
+          LUMINA_API_URL: ${{ vars.LUMINA_API_URL }}
+        run: flutter build apk --debug --no-pub --dart-define=API_BASE_URL="${LUMINA_API_URL:-http://127.0.0.1:8000/api}"
       - name: Publicar APK en GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}

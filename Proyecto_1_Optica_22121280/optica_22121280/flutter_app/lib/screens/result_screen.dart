@@ -242,25 +242,24 @@ class _ResultScreenState extends State<ResultScreen> {
                 leading: Icon(Icons.fact_check_outlined),
                 title: Text('Revisión profesional'),
                 subtitle: Text(
-                  'Confirma el diseño, el montaje y los rangos del proveedor antes de cotizar. La receta solo se usa en esta consulta.',
-                ),
-              )
-            else
-              FilledButton.icon(
-                onPressed: loading ? null : confirm,
-                icon: loading
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.check),
-                label: Text(
-                  loading
-                      ? 'Registrando…'
-                      : 'Registrar solicitud y obtener folio',
+                  'Al registrarla, la solicitud queda pendiente de revisión: el profesional confirma diseño, montaje y rangos del proveedor antes de cotizar en firme.',
                 ),
               ),
+            FilledButton.icon(
+              onPressed: loading ? null : confirm,
+              icon: loading
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.check),
+              label: Text(
+                loading
+                    ? 'Registrando…'
+                    : 'Registrar solicitud y obtener folio',
+              ),
+            ),
             const SizedBox(height: 24),
           ],
         ),

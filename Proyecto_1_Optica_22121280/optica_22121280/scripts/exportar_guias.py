@@ -3,6 +3,7 @@
 Ejecutar con el Python de .venv; dependencias en docs/requirements-documentos.txt.
 No modifica los informes históricos de P1.
 """
+from datetime import date
 from html import escape
 from pathlib import Path
 import re
@@ -108,7 +109,7 @@ def exportar(nombre):
         canvas.saveState()
         canvas.setFont(regular, 8)
         canvas.setFillColor(colors.HexColor('#52646c'))
-        canvas.drawString(44, 25, 'Lúmina Óptica · 22121280 · P1 y P2 · 17/11/2026')
+        canvas.drawString(44, 25, f'Lúmina Óptica · 22121280 · P1 y P2 · {date.today():%d/%m/%Y}')
         canvas.drawRightString(A4[0]-44, 25, f'Página {doc.page}')
         canvas.restoreState()
 
@@ -123,5 +124,5 @@ def exportar(nombre):
 
 
 if __name__ == '__main__':
-    for archivo in ['DEFENSA_PROYECTOS_1_Y_2', 'ANALISIS_PATRONES_P1_P2', 'MATRIZ_PROYECTOS_1_Y_2']:
+    for archivo in ['ANALISIS_PATRONES_P1_P2', 'MATRIZ_PROYECTOS_1_Y_2']:
         exportar(archivo)

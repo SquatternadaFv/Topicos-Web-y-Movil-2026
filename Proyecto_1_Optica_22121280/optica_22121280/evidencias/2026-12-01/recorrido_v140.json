@@ -1,0 +1,170 @@
+{
+  "origen": "Chrome headless · Flutter web compilado · Django, modelos .joblib y Ollama reales",
+  "url": "http://127.0.0.1:8020",
+  "pasos": [
+    {
+      "recomendacion_corregida": {
+        "original": "antirreflejante",
+        "confianza_original": 1.0,
+        "corregido": true,
+        "motivo": "Se descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.",
+        "elegido": "esencial"
+      }
+    },
+    {
+      "folio_sin_receta": {
+        "folio": "dd5733ff-b5f6-40ab-8b16-f23a6f5e6d36",
+        "estado": "registrada",
+        "paquete": "Esencial"
+      }
+    },
+    {
+      "recomendacion_con_receta": {
+        "elegido": "alto-indice-167",
+        "descartados_por_rango": [
+          [
+            "antirreflejante",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "esencial",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "fotocromatico",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "policarbonato",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "premium",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "progresivo",
+            [
+              "Fuera del rango de fabricación simulado para OD y OI."
+            ]
+          ],
+          [
+            "progresivo-foto",
+            [
+              "Fuera del rango de fabricación simulado para OD y OI."
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "folio_con_receta": {
+        "folio": "755d371e-a72c-4549-afb0-d3e2073a2687",
+        "estado": "pendiente de revisión",
+        "paquete": "Alto Índice 1.67"
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "hola",
+        "intencion": "saludo",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "¡Hola! Puedo mostrar y comparar paquetes, buscar por presupuesto o tratamiento y consultar tu solicitud. ¿Qué te gustaría revisar?"
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "quiero rastrear mi orden",
+        "intencion": "seguimiento",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "Tu solicitud dd5733ff-b5f6-40ab-8b16-f23a6f5e6d36 está registrada.\nPaquete: Esencial.\nTotal confirmado: $650.00 MXN.\nPuedes preguntarme por qué se eligió ese paquete. El estado registrado no indica fabricación o retiro."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿por qué me salió ese paquete?",
+        "intencion": "explicar_recomendacion",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "En tu solicitud, el modelo propuso antirreflejante con confianza de 100.0%. El paquete guardado fue Esencial, con confianza del modelo de 0.0%.\nSe descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.\nEsta explicación usa el resultado histórico de tu folio, sin volver a predecir."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Qué diferencia hay entre el cilindro y el eje?",
+        "intencion": "informacion_optica",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "astigmatismo",
+          "receta-ocular"
+        ],
+        "respuesta": "El cilindro y el eje son términos utilizados en las recetas de anteojos para corregir el astigmatismo. El cilindro representa la potencia de corrección, mientras que el eje indica la orientación de la corrección en grados. La potencia se expresa en dioptrías, mientras que el eje se expresa en grados."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Y cómo se relaciona con el astigmatismo?",
+        "intencion": "informacion_optica",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "receta-ocular",
+          "astigmatismo"
+        ],
+        "respuesta": "El astigmatismo se relaciona con el cilindro en una receta de anteojos, ya que el cilindro indica la corrección del astigmatismo y el eje indica su orientación en grados. La potencia del cilindro se expresa en dioptrías y puede ser necesaria para corregir la visión borrosa o distorsionada tanto de lejos como de cerca."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Qué opciones tienen para alguien con mucha miopía?",
+        "intencion": "buscar_productos",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "catalogo-lumina"
+        ],
+        "respuesta": "Para alguien con mucha miopía, las opciones disponibles son: \n1. Ligereza 1.59: monofocal de policarbonato con potencia mínima de -6 dioptrías y máximo de 4 dioptrías.\n2. Alto Índice 1.67: monofocal de resina de alto índice con potencia mínima de -12 dioptrías y máxima de 8 dioptrías.\n3. Alto Índice Fotocromático: monofocal de resina de alto índice con cambio de tono y potencia mínima de -12 dioptrías y máxima de 8 dioptrías.\n4. Alto Índice 1.74: monofocal con el rango de potencia más amplio del catálogo demo, con potencia mínima de -18 dioptrías y máxima de 10 dioptrías.\nEs importante recordar que la potencia y el cilindro se expresan en dioptrías y grados, respectivamente."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Quién ganó el partido de fútbol?",
+        "intencion": "fuera_dominio",
+        "modo_respuesta": "limite",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "Puedo ayudarte con óptica, salud visual general, lentes y el catálogo de Lúmina."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "Veo muchos destellos repentinos en el ojo",
+        "intencion": "atencion_urgente",
+        "modo_respuesta": "limite",
+        "modelo_llm": null,
+        "fuentes": [
+          "senales-urgentes"
+        ],
+        "respuesta": "Busca atención oftalmológica inmediata o acude a urgencias si tienes esos síntomas."
+      }
+    }
+  ],
+  "errores_javascript": [],
+  "navegador": "158.0.8127.37"
+}

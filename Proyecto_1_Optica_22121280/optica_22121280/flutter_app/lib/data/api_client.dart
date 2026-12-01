@@ -11,10 +11,16 @@ class ApiException implements Exception {
 }
 
 class ApiClient {
-  static const defaultUrl = String.fromEnvironment(
+  static const _definida = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'http://127.0.0.1:8000/api',
   );
+
+  /// `--dart-define=API_BASE_URL=mismo-origen` se usa en el despliegue web:
+  /// Django sirve la app y la API en el mismo dominio, así que no hace falta CORS
+  /// ni conocer la URL pública al compilar.
+  static String get defaultUrl =>
+      _definida == 'mismo-origen' ? '${Uri.base.origin}/api' : _definida;
   final String baseUrl;
   final http.Client _client;
   ApiClient({String? baseUrl, http.Client? client})
@@ -123,7 +129,9 @@ class ApiClient {
   Future<Json> conversar(String mensaje, {String? folio, Json? contexto}) =>
       _request(
         'asistente/',
-        timeout: const Duration(seconds: 60),
+        // En el servidor público el LLM corre en CPU; Django corta a los 80 s
+        // y responde con fuentes, así que el cliente espera un poco más.
+        timeout: const Duration(seconds: 100),
         body: {
           'mensaje': mensaje.trim(),
           if (folio != null && folio.trim().isNotEmpty) 'folio': folio.trim(),

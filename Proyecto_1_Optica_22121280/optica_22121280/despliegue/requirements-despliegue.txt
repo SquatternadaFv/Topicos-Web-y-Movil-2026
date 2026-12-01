@@ -1,0 +1,3 @@
+# Solo para el servidor desplegado; en local no hacen falta.
+gunicorn==27.0.1
+whitenoise==6.12.0

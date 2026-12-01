@@ -26,3 +26,12 @@ flutter_app/android/.gradle/
 !evidencias/flutter_test_2026-11-17.log
 !evidencias/flutter_build_2026-11-17.log
 !evidencias/android_build_2026-11-17.log
+
+# Paquete armado para Hugging Face (se regenera con despliegue/armar_paquete.py)
+build_despliegue/
+backend/staticfiles/
+
+# Material personal de estudio y exposición: se guarda fuera del repo (Material_personal_Lumina)
+docs/DEFENSA_PROYECTOS_1_Y_2.*
+docs/GUIA_CONSTRUCCION.md
+docs/exposicion_*/

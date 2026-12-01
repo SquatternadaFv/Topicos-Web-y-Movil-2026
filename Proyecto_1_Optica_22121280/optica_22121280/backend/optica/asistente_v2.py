@@ -2,7 +2,7 @@
 import re
 import uuid
 from .clasificador_asistente import obtener_clasificador, PATRON_FOLIO
-from .consultas_asistente import texto_simple, identificar_paquetes, linea_paquete, buscar_catalogo, comparar_catalogo
+from .consultas_asistente import texto_simple, identificar_paquetes, linea_paquete, buscar_catalogo, comparar_catalogo, filtro_graduacion
 from .recuperacion import obtener_recuperador
 from .repositories import CatalogoRepository, OrdenRepository
 from .services import OpticaService, paquete_json
@@ -87,7 +87,9 @@ class AsistenteService:
         filtro = filtro or bool(re.search(r'(?:tienen|venden|ofrecen|catalogo|opciones).*(?:progresiv|monofocal|policarbonato|alto indice)|(?:progresiv|monofocal|policarbonato|alto indice).*(?:tienen|venden|ofrecen|disponibl)', texto))
         explicar = bool(re.search(r'por que.*(?:salio|elig|recomend|paquete|confianza|corrig)|explica.*(?:orden|resultado|recomendacion)|^\W*(?:y )?por que\W*$', texto))
         politica = bool(re.search(r'horario|(?:que|a que) hora (?:abren|cierran)|pagar|tarjeta|efectivo|privacidad|garantia|devolucion|limpi\w*|graduacion|dioptria|diagnost\w*|recoger|retiro|fabricacion', texto))
+        por_graduacion = bool(filtro_graduacion(texto) and re.search(r'opciones|paquetes|lentes|tienen|ofrecen|venden|catalogo|que hay|sirve|sirven|recomiendan|manejan', texto))
         if fuera: intencion, origen = 'fuera_dominio', 'limite_dominio'
+        elif por_graduacion and not comparar: intencion, origen = 'buscar_productos', 'consulta_explicita'
         elif politica and not comparar: intencion, origen = 'politicas', 'consulta_documental'
         elif explicar and (folio or intencion in {'explicar_recomendacion', 'aclaracion'}):
             intencion, origen = 'explicar_recomendacion', 'contexto' if not explicit and folio else 'consulta_explicita'

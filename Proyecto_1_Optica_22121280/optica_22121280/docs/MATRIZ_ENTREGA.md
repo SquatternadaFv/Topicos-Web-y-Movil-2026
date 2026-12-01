@@ -21,7 +21,7 @@ Fuente: [apuntes del curso, Proyecto 1](https://ealcaraz85.github.io/topicoswebm
 | Confirmación y folio | Diálogo y OrderDetailScreen | 05_folio.png |
 | Carga, errores y URL configurable | ApiClient, FutureBuilder y estado local | Pruebas Dart/widgets; README; 09_sin_opciones.png |
 | Backend y cliente | Código fuente completo | backend/ y flutter_app/ |
-| Instalación y ejecución | Windows, Linux, web y URL de Android | README y GUIA_CONSTRUCCION.md |
+| Instalación y ejecución | Windows, Linux, web y URL de Android | README y docs/RECETA_Y_ASISTENTE.md |
 | Regenerar .joblib | Generador + entrenador + versiones fijadas | ml/generar_datos.py, entrenar.py, backend/requirements.txt |
 | Capturas de todo el recorrido | Widgets Flutter renderizados por flutter_tester con HTTP real | evidencias/*.png |
 | Caso corregido explicado | Presupuesto $700: Claridad → Esencial | Guía, informe y respuestas HTTP guardadas |

@@ -53,6 +53,34 @@ def limites_presupuesto(mensaje):
     return None, None, True
 
 
+_INTENSO = r'(?:mucha|alta|fuerte|elevada|grande|bastante|demasiada)'
+_DIOPTRIAS = r'(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:dioptrias|d)\b'
+BASE_POTENCIA_MIN, BASE_POTENCIA_MAX, BASE_CILINDRO_MAX = -4, 3, 2
+
+
+def filtro_graduacion(texto):
+    """Traduce «mucha miopía», «-8 dioptrías», etc. a un predicado sobre la ficha óptica.
+
+    Solo orienta la búsqueda en el catálogo: la elección personal con la receta completa
+    sigue en el recomendador (modelo + ReglaReceta).
+    """
+    numero = re.search(_DIOPTRIAS, texto) or re.search(r'(?:miopia|hipermetropia|astigmatismo)\s+de\s+-?\s*(\d{1,2}(?:[.,]\d{1,2})?)', texto)
+    valor = float(numero[1].replace(',', '.')) if numero else None
+    def pide(condicion):
+        return bool(re.search(_INTENSO + r'\s+' + condicion, texto) or re.search(condicion + r'\w*\s+' + _INTENSO, texto)
+                    or (valor is not None and re.search(condicion, texto)))
+    if pide(r'miopi'):
+        limite = -valor if valor else BASE_POTENCIA_MIN - .25
+        return f'miopía de {limite:g} D o más', lambda f: f.get('potencia_min', 0) <= limite
+    if pide(r'hipermetrop'):
+        limite = valor or BASE_POTENCIA_MAX + .25
+        return f'hipermetropía de +{limite:g} D o más', lambda f: f.get('potencia_max', 0) >= limite
+    if pide(r'astigmat'):
+        limite = valor or BASE_CILINDRO_MAX + .25
+        return f'astigmatismo de {limite:g} D o más', lambda f: f.get('cilindro_max', 0) >= limite
+    return None
+
+
 def buscar_catalogo(mensaje, paquetes):
     texto = texto_simple(mensaje)
     low, high, inclusive = limites_presupuesto(mensaje)
@@ -87,6 +115,13 @@ def buscar_catalogo(mensaje, paquetes):
         if re.search(patron, texto):
             opciones = [p for p in opciones if valor in texto_simple(p.ficha_optica.get(campo, ''))]
             filtros.append(valor)
+    graduacion = filtro_graduacion(texto)
+    if graduacion:
+        etiqueta, admite = graduacion
+        opciones = [p for p in opciones if admite(p.ficha_optica or {})]
+        if not re.search(r'progresiv|presbici|adicion|de cerca', texto):
+            opciones = [p for p in opciones if texto_simple((p.ficha_optica or {}).get('tipo', '')) != 'progresivo']
+        filtros.append(etiqueta)
     opciones.sort(key=lambda p: (p.precio, p.codigo))
     if re.search(r'mas (?:barat\w*|varat\w*|economic\w*|accesible\w*)|menor precio|cuesta menos|cueste menos|lo mas barato', texto):
         opciones = opciones[:1]
@@ -98,7 +133,11 @@ def buscar_catalogo(mensaje, paquetes):
     if not opciones:
         return 'No encontré paquetes disponibles que cumplan esos filtros. Puedes cambiar el presupuesto o los tratamientos. No se registró ninguna solicitud.', [], info
     heading = 'Opciones del catálogo' + (' (' + '; '.join(filtros) + ')' if filtros else '') + ':'
-    return heading + '\n' + '\n'.join(linea_paquete(p) for p in opciones), opciones, info
+    texto_respuesta = heading + '\n' + '\n'.join(linea_paquete(p) for p in opciones)
+    if graduacion:
+        texto_respuesta += ('\nLos rangos son del catálogo de demostración. Para elegir con tu receta completa '
+                            '(ambos ojos), usa Mi recomendación → Comparar con una receta óptica.')
+    return texto_respuesta, opciones, info
 
 
 def comparar_catalogo(paquetes):

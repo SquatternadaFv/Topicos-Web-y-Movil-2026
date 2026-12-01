@@ -29,6 +29,24 @@ class AsistenteV2Tests(TestCase):
         self.assertIn('Antirreflejante', r['respuesta'])
         self.assertEqual(Orden.objects.count(), 0)
 
+    def test_busqueda_por_graduacion_usa_rangos_de_la_ficha(self):
+        casos = [
+            ('¿Qué opciones tienen para alguien con mucha miopía?',
+             {'policarbonato', 'alto-indice-167', 'alto-indice-foto', 'alto-indice-174'}),
+            ('Qué lentes manejan para 8 dioptrías de miopía',
+             {'alto-indice-167', 'alto-indice-foto', 'alto-indice-174'}),
+            ('Tengo hipermetropía alta, ¿qué opciones hay?',
+             {'policarbonato', 'alto-indice-167', 'alto-indice-foto', 'alto-indice-174'}),
+            ('¿Qué opciones hay para miopía alta con progresivos?',
+             {'progresivo', 'progresivo-foto'}),
+        ]
+        for mensaje, esperados in casos:
+            r = self.ask(mensaje).json()
+            self.assertEqual(r['intencion'], 'buscar_productos', mensaje)
+            self.assertEqual({p['codigo'] for p in r['datos']['paquetes']}, esperados, mensaje)
+            self.assertIn('Mi recomendación', r['respuesta'])
+        self.assertEqual(Orden.objects.count(), 0)
+
     def test_busqueda_presupuesto_no_inventa_paquetes(self):
         r = self.ask('Tengo 700 pesos, qué opciones tengo').json()
         self.assertEqual([p['codigo'] for p in r['datos']['paquetes']], ['esencial'])

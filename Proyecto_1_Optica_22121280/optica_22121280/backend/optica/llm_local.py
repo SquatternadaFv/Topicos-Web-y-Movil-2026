@@ -1,13 +1,18 @@
 """Cliente de Ollama local con respuesta estructurada y concurrencia acotada."""
 import json
+import os
 from threading import BoundedSemaphore
 from urllib.error import URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
-MODELO = 'llama3.2:latest'
-_CHAT = 'http://127.0.0.1:11434/api/chat'
+# Valores locales por defecto; el despliegue los cambia con variables de entorno.
+MODELO = os.getenv('OPTICA_LLM_MODEL', 'llama3.2:latest')
+_CHAT = os.getenv('OPTICA_LLM_URL', 'http://127.0.0.1:11434/api/chat')
+_API_KEY = os.getenv('OPTICA_LLM_API_KEY', '')  # solo para Ollama Cloud; nunca se versiona
+_TIMEOUT = float(os.getenv('OPTICA_LLM_TIMEOUT', '50'))
+_KEEP_ALIVE = os.getenv('OPTICA_LLM_KEEP_ALIVE', '10m')
 _OPENER = build_opener(ProxyHandler({}))
-_TURNO = BoundedSemaphore(1)
+_TURNO = BoundedSemaphore(int(os.getenv('OPTICA_LLM_CONCURRENCIA', '1')))
 _INSTRUCCIONES = (
     'Eres el asistente en español de Lúmina Óptica. Explica con claridad y responde a la pregunta actual. '
     'Usa exclusivamente los pasajes y los datos públicos que aparecen en el JSON del usuario. '
@@ -47,7 +52,7 @@ def generar(pregunta, evidencias):
             'model': MODELO,
             'stream': False,
             'format': esquema,
-            'keep_alive': '10m',
+            'keep_alive': _KEEP_ALIVE,
             'options': {'temperature': .1, 'num_ctx': 4096, 'num_predict': 260},
             'messages': [
                 {'role': 'system', 'content': _INSTRUCCIONES},
@@ -57,8 +62,11 @@ def generar(pregunta, evidencias):
                 }, ensure_ascii=False)},
             ],
         }
-        req = Request(_CHAT, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
-        with _OPENER.open(req, timeout=50) as response:
+        headers = {'Content-Type': 'application/json'}
+        if _API_KEY:
+            headers['Authorization'] = f'Bearer {_API_KEY}'
+        req = Request(_CHAT, data=json.dumps(payload).encode(), headers=headers)
+        with _OPENER.open(req, timeout=_TIMEOUT) as response:
             generado = json.loads(response.read(32768))
         if generado.get('done_reason') == 'length':
             raise ValueError('Respuesta incompleta.')

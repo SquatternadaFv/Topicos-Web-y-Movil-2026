@@ -5,11 +5,14 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from .asistente import AsistenteService
 from .models import Orden, Paquete
-from .tests import PERFIL
+from .tests import PERFIL, ConSesion
 
 
 @override_settings(OPTICA_LLM_LOCAL=False)
-class AsistenteTests(TestCase):
+class AsistenteTests(ConSesion, TestCase):
+    def setUp(self):
+        self.iniciar_sesion()
+
     @classmethod
     def setUpTestData(cls):
         call_command('sembrar_demo', verbosity=0)
@@ -48,7 +51,7 @@ class AsistenteTests(TestCase):
             d = self.post('quiero rastrear mi orden ' + orden['folio']).json()
             self.assertEqual(d['intencion'], 'seguimiento')
             self.assertEqual(d['datos']['precio_confirmado'], '650.00')
-            self.assertEqual(d['datos']['estado'], 'registrada')
+            self.assertEqual(d['datos']['estado'], 'pendiente de pago')
             d = self.post('explica mi orden', folio=orden['folio']).json()
             self.assertEqual(d['intencion'], 'explicar_recomendacion')
             self.assertEqual(d['datos']['recomendacion'], orden['recomendacion'])

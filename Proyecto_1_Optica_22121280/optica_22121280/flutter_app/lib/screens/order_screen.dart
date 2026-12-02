@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../data/api_client.dart';
 import '../models/models.dart';
 import '../widgets/common.dart';
+import 'payment_screen.dart';
 import 'result_screen.dart';
 
 class OrderLookupScreen extends StatefulWidget {
@@ -39,7 +40,7 @@ class _OrderLookupScreenState extends State<OrderLookupScreen> {
       await Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => OrderDetailScreen(order: order),
+          builder: (_) => OrderDetailScreen(api: widget.api, order: order),
         ),
       );
     } catch (e) {
@@ -62,15 +63,15 @@ class _OrderLookupScreenState extends State<OrderLookupScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SectionIntro(
-              eyebrow: 'TU SOLICITUD, A LA MANO',
+              eyebrow: 'TU PEDIDO, A LA MANO',
               title: 'Consulta tu folio.',
               description:
-                  'Recupera los detalles de tu elección. Solo necesitas el identificador que recibiste al registrar tu solicitud.',
+                  'Con el folio ves el estado de un pedido. El detalle completo solo se muestra en la cuenta que lo hizo.',
             ),
             TextFormField(
               controller: controller,
               decoration: const InputDecoration(
-                labelText: 'Folio de la solicitud',
+                labelText: 'Folio del pedido',
                 prefixIcon: Icon(Icons.receipt_long_outlined),
               ),
               validator: (v) =>
@@ -95,7 +96,7 @@ class _OrderLookupScreenState extends State<OrderLookupScreen> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.search),
-              label: const Text('Consultar solicitud'),
+              label: const Text('Consultar pedido'),
             ),
           ],
         ),
@@ -105,10 +106,12 @@ class _OrderLookupScreenState extends State<OrderLookupScreen> {
 }
 
 class OrderDetailScreen extends StatelessWidget {
+  final ApiClient api;
   final Orden order;
   final bool justCreated;
   const OrderDetailScreen({
     super.key,
+    required this.api,
     required this.order,
     this.justCreated = false,
   });
@@ -116,7 +119,9 @@ class OrderDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(
-        justCreated ? 'Solicitud registrada' : 'Detalle de la solicitud',
+        justCreated
+            ? (order.pago == null ? 'Pedido generado' : 'Pago aprobado')
+            : 'Detalle del pedido',
       ),
     ),
     body: SingleChildScrollView(
@@ -142,8 +147,10 @@ class OrderDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     justCreated
-                        ? 'Listo. Tu solicitud quedó guardada.'
-                        : 'Encontramos tu solicitud.',
+                        ? (order.pago == null
+                              ? 'Tu pedido quedó guardado.'
+                              : 'Listo. Tu pedido está pagado.')
+                        : 'Encontramos tu pedido.',
                     style: const TextStyle(color: Colors.white, fontSize: 24),
                   ),
                   const SizedBox(height: 18),
@@ -176,24 +183,50 @@ class OrderDetailScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            Text(
-              'Estado: ${order.json['estado']} · Total registrado: \$${order.json['precio_confirmado']} MXN',
-            ),
+            Text('Estado: ${order.estado} · Total: \$${order.total} MXN'),
             const SizedBox(height: 8),
             Text(
-              'Fecha: ${DateTime.parse(order.json['creada'] as String).toLocal()}',
+              'Fecha: ${'${DateTime.parse(order.json['creada'] as String).toLocal()}'.substring(0, 16)}',
             ),
-            const SizedBox(height: 16),
-            const Text(
-              'Perfil registrado',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Pantalla: ${order.json['entradas']['horas_pantalla']} h · Exterior: ${order.json['entradas']['horas_exterior']} h\nPresupuesto: \$${order.json['entradas']['presupuesto']} · Uso: ${order.json['entradas']['uso_principal']}\nFotocromático obligatorio: ${order.json['entradas']['prefiere_fotocromatico'] == true ? 'Sí' : 'No'}',
-            ),
-            const SizedBox(height: 24),
-            RecommendationView(result: order.recomendacion),
+            if (order.pago case final Json pago) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Pago simulado: ${pago['marca']} terminada en ${pago['ultimos4']} · Autorización ${pago['autorizacion']}',
+              ),
+            ],
+            if (order.completa && order.pendienteDePago) ...[
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PaymentScreen(api: api, order: order),
+                  ),
+                ),
+                icon: const Icon(Icons.credit_card),
+                label: const Text('Pagar ahora'),
+              ),
+            ],
+            if (!order.completa) ...[
+              const SizedBox(height: 8),
+              Text('Paquete: ${order.paquete}'),
+              const SizedBox(height: 16),
+              const Text(
+                'El perfil, la receta y el pago solo se muestran en la cuenta que hizo el pedido.',
+              ),
+            ] else ...[
+              const SizedBox(height: 16),
+              const Text(
+                'Perfil registrado',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Pantalla: ${numero(order.json['entradas']['horas_pantalla'])} h · Exterior: ${numero(order.json['entradas']['horas_exterior'])} h\nPresupuesto: \$${numero(order.json['entradas']['presupuesto'])} · Uso: ${order.json['entradas']['uso_principal']}\nFotocromático obligatorio: ${order.json['entradas']['prefiere_fotocromatico'] == true ? 'Sí' : 'No'}',
+              ),
+              const SizedBox(height: 24),
+              RecommendationView(result: order.recomendacion),
+            ],
             const SizedBox(height: 24),
           ],
         ),

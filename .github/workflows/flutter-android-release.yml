@@ -37,10 +37,10 @@ jobs:
         run: flutter pub get --enforce-lockfile
       - name: Compilar el APK de demostración
         # Con la variable del repositorio LUMINA_API_URL (p. ej. https://usuario-lumina-optica.hf.space/api)
-        # el APK abre directo contra el servidor público; sin ella usa la PC local (adb reverse).
+        # el APK abre directo contra el servidor público; sin ella busca solo el de la PC o la Wi-Fi.
         env:
           LUMINA_API_URL: ${{ vars.LUMINA_API_URL }}
-        run: flutter build apk --debug --no-pub --dart-define=API_BASE_URL="${LUMINA_API_URL:-http://127.0.0.1:8000/api}"
+        run: flutter build apk --debug --no-pub --dart-define=API_BASE_URL="$LUMINA_API_URL"
       - name: Publicar APK en GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,5 +56,5 @@ jobs:
             gh release create "$GITHUB_REF_NAME" "$apk" \
               --verify-tag --prerelease --latest=false \
               --title "Lúmina Óptica · práctica GitHub Actions · $GITHUB_REF_NAME" \
-              --notes 'APK de demostración. Conéctalo a Django local mediante ADB reverse o desde Conexión en la app.'
+              --notes 'APK de demostración. Con INSTALAR_ANDROID.cmd (USB) o INICIAR_WIFI.cmd encuentra solo a Django.'
           fi

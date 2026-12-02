@@ -88,7 +88,7 @@ def main():
     parser.add_argument('--serial', help='Identificador mostrado por adb devices si hay varios dispositivos.')
     parser.add_argument('--iniciar-emulador', action='store_true', help='Abrir un AVD si no hay un Android conectado.')
     parser.add_argument('--emulador', help='Nombre del AVD para --iniciar-emulador.')
-    parser.add_argument('--apk', type=Path, default=ROOT / 'entrega_android/Lumina-Optica-P1-P2.apk')
+    parser.add_argument('--apk', type=Path, default=ROOT / 'entrega_android/Lumina-Optica-WiFi.apk')
     args = parser.parse_args()
     adb = adb_executable()
     if not adb:

@@ -7,6 +7,12 @@ web servida por WhiteNoise en el mismo dominio que la API.
 import os
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
+# backend/.env es opcional y no se sube a Git; las variables ya definidas tienen prioridad.
+if (BASE_DIR / '.env').is_file():
+    for _linea in (BASE_DIR / '.env').read_text(encoding='utf-8-sig').splitlines():
+        _clave, _igual, _valor = _linea.partition('=')
+        if _igual and not _clave.lstrip().startswith('#'):
+            os.environ.setdefault(_clave.strip(), _valor.strip().strip('"\''))
 DEBUG = os.getenv('DJANGO_DEBUG', '1') == '1'
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or ('solo-desarrollo-optica-22121280-no-produccion' if DEBUG else '')
 if not SECRET_KEY:
@@ -20,6 +26,8 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [], 'APP_DIRS': True, 'OPTIONS': {'context_processors': ['django.template.context_processors.request', 'django.contrib.auth.context_processors.auth', 'django.contrib.messages.context_processors.messages']}}]
 WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': os.getenv('OPTICA_SQLITE_PATH') or BASE_DIR / 'db.sqlite3', 'OPTIONS': {'timeout': 20}}}
+AUTH_PASSWORD_VALIDATORS = [{'NAME': 'django.contrib.auth.password_validation.' + v} for v in (
+    'UserAttributeSimilarityValidator', 'MinimumLengthValidator', 'CommonPasswordValidator', 'NumericPasswordValidator')]
 LANGUAGE_CODE = 'es-mx'
 TIME_ZONE = 'America/Mexico_City'
 USE_I18N = True
@@ -28,6 +36,10 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',')
 OPTICA_LLM_LOCAL = os.getenv('OPTICA_LLM_LOCAL', '1') == '1'
+# Acceso con Google: sin credenciales, la app oculta el botón. Ver docs/GOOGLE.md.
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '')
+GOOGLE_CLIENT_SECRET = os.getenv('GOOGLE_CLIENT_SECRET', '')
+OPTICA_URL_PUBLICA = os.getenv('OPTICA_URL_PUBLICA', '')
 CSRF_TRUSTED_ORIGINS = [o for o in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o]
 
 # Despliegue: Flutter web compilado (WHITENOISE_ROOT) en «/» y la API en «/api/», mismo dominio.

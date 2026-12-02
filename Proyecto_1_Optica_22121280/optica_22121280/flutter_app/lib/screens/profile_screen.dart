@@ -16,11 +16,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final form = GlobalKey<FormState>();
   final pantalla = TextEditingController(text: '8');
   final exterior = TextEditingController(text: '1');
-  final presupuesto = TextEditingController(text: '700');
+  final presupuesto = TextEditingController(text: '3000');
   final od = CamposOjo(), oi = CamposOjo();
   final dp = TextEditingController();
   String uso = 'oficina';
-  bool foto = false, loading = false, conReceta = false;
+  bool foto = false, loading = false;
+  bool conReceta = true, cilindroPositivo = false;
   String? error;
   @override
   void dispose() {
@@ -60,8 +61,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'prefiere_fotocromatico': foto,
       if (conReceta)
         'receta': {
-          'od': od.toJson(),
-          'oi': oi.toJson(),
+          'od': od.toJson(cilindroPositivo: cilindroPositivo),
+          'oi': oi.toJson(cilindroPositivo: cilindroPositivo),
           if (dp.text.trim().isNotEmpty) 'dp': FormularioReceta.numero(dp.text),
         },
     };
@@ -99,8 +100,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
               eyebrow: 'UNA ELECCIÓN PERSONAL',
               title: 'Un paquete a tu medida.',
               description:
-                  'Cuéntanos cómo es tu día. Te ayudamos a encontrar una opción según tu rutina, tus preferencias y tu presupuesto.',
+                  'Tu graduación, tu rutina y tu presupuesto son los datos con los que el modelo compara los paquetes.',
             ),
+            const _Titulo('Tu graduación'),
+            SegmentedButton<bool>(
+              key: const Key('usar_receta'),
+              segments: const [
+                ButtonSegment(value: true, label: Text('Tengo graduación')),
+                ButtonSegment(value: false, label: Text('No tengo o no la sé')),
+              ],
+              selected: {conReceta},
+              onSelectionChanged: loading
+                  ? null
+                  : (v) => setState(() => conReceta = v.first),
+            ),
+            const SizedBox(height: 16),
+            if (conReceta)
+              FormularioReceta(
+                od: od,
+                oi: oi,
+                dp: dp,
+                habilitado: !loading,
+                cilindroPositivo: cilindroPositivo,
+                onNotacion: (v) => setState(() => cilindroPositivo = v),
+              )
+            else
+              const Text(
+                'Compararemos los paquetes base. Un profesional puede medir tu graduación.',
+              ),
+            const SizedBox(height: 28),
+            const _Titulo('Tu rutina y presupuesto'),
             TextFormField(
               key: const Key('pantalla'),
               controller: pantalla,
@@ -167,21 +196,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               value: foto,
               onChanged: loading ? null : (v) => setState(() => foto = v),
             ),
-            const SizedBox(height: 20),
-            SwitchListTile(
-              key: const Key('usar_receta'),
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Comparar con una receta óptica'),
-              subtitle: const Text(
-                'Captura opcional de ambos ojos para revisión profesional.',
-              ),
-              value: conReceta,
-              onChanged: loading
-                  ? null
-                  : (value) => setState(() => conReceta = value),
-            ),
-            if (conReceta)
-              FormularioReceta(od: od, oi: oi, dp: dp, habilitado: !loading),
             const SizedBox(height: 12),
             if (error != null)
               Padding(
@@ -213,6 +227,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ],
         ),
       ),
+    ),
+  );
+}
+
+class _Titulo extends StatelessWidget {
+  final String texto;
+  const _Titulo(this.texto);
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Text(
+      texto,
+      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
     ),
   );
 }

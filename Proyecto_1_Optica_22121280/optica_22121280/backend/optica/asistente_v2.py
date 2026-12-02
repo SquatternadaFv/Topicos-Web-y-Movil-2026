@@ -5,7 +5,7 @@ from .clasificador_asistente import obtener_clasificador, PATRON_FOLIO
 from .consultas_asistente import texto_simple, identificar_paquetes, linea_paquete, buscar_catalogo, comparar_catalogo, filtro_graduacion
 from .recuperacion import obtener_recuperador
 from .repositories import CatalogoRepository, OrdenRepository
-from .services import OpticaService, paquete_json
+from .services import OpticaService, es_privada, paquete_json
 from .validation import ErrorDominio
 
 PENDIENTES = {'seguimiento', 'explicar_recomendacion', 'detalle_producto', 'comparar_productos'}
@@ -54,7 +54,7 @@ class AsistenteService:
         self.recuperador = recuperador
         self.recomendador = recomendador or OpticaService()
 
-    def responder(self, datos):
+    def responder(self, datos, usuario=None):
         if not isinstance(datos, dict) or set(datos) - {'mensaje', 'folio', 'perfil', 'contexto'}:
             raise ErrorDominio('Envía mensaje y, opcionalmente, folio, perfil o contexto.')
         mensaje = datos.get('mensaje')
@@ -115,7 +115,7 @@ class AsistenteService:
             if re.search(r'gracias|agradezco', texto): respuesta = '¡Con gusto! Podemos revisar paquetes, tu folio o una recomendación nueva cuando lo necesites.'
             elif re.search(r'adios|hasta luego|nos vemos', texto): respuesta = '¡Hasta luego! Conserva tu folio para volver a consultar la solicitud.'
         elif intencion == 'ayuda':
-            respuesta = ('Puedes preguntarme:\n• «¿Qué cambia entre Claridad y Transición?»\n• «¿Qué opciones hay con $700?»\n• «¿Cuáles tienen fotocromático?»\n• «Consulta este folio…» y después «¿Por qué me salió ese paquete?».\n\nPara una elección personal, completa Mi recomendación. Revisa el resultado y confirma el registro para obtener tu folio.')
+            respuesta = ('Puedes preguntarme:\n• «¿Qué cambia entre Claridad y Transición?»\n• «¿Qué opciones hay con $700?»\n• «¿Cuáles tienen fotocromático?»\n• «Consulta este folio…» y después «¿Por qué me salió ese paquete?».\n\nPara una elección personal, completa Mi recomendación. Revisa el resultado y confirma el pedido para obtener tu folio.')
             r['accion'] = 'abrir_recomendador'
         elif intencion == 'catalogo':
             respuesta = 'Estos son los paquetes del catálogo actual:\n' + '\n'.join(linea_paquete(p) for p in productos) if productos else 'No hay paquetes activos en el catálogo.'
@@ -181,20 +181,25 @@ class AsistenteService:
                 else:
                     guardado = orden.resultado
                     r['datos'] = {'folio': str(orden.folio), 'encontrada': True, 'estado': orden.estado,
-                                  'precio_confirmado': str(orden.precio_confirmado), 'recomendacion': guardado}
+                                  'precio_confirmado': str(orden.precio_confirmado)}
+                    privada = es_privada(orden, usuario)
+                    if not privada:
+                        r['datos']['recomendacion'] = guardado
                     if intencion == 'seguimiento':
-                        respuesta = f'Tu solicitud {orden.folio} está {orden.estado}.\nPaquete: {guardado["paquete"]["nombre"]}.\nTotal confirmado: ${orden.precio_confirmado} MXN.\nPuedes preguntarme por qué se eligió ese paquete. El estado registrado no indica fabricación o retiro.'
+                        respuesta = f'Tu pedido {orden.folio} está {orden.estado}.\nPaquete: {guardado["paquete"]["nombre"]}.\nTotal confirmado: ${orden.precio_confirmado} MXN.\nPuedes preguntarme por qué se eligió ese paquete. El estado no indica fabricación o retiro.'
+                    elif privada:
+                        respuesta = 'Para explicarte la recomendación de ese pedido, inicia sesión con la cuenta que lo hizo.'
                     else:
-                        respuesta = f'En tu solicitud, el modelo propuso {guardado["original"]} con confianza de {guardado["confianza_original"]:.1%}. El paquete guardado fue {guardado["paquete"]["nombre"]}, con confianza del modelo de {guardado["confianza"]:.1%}.\n{guardado["motivo"]}\nEsta explicación usa el resultado histórico de tu folio, sin volver a predecir.'
+                        respuesta = f'En tu pedido, el modelo propuso {guardado["original"]} con confianza de {guardado["confianza_original"]:.1%}. El paquete guardado fue {guardado["paquete"]["nombre"]}, con confianza del modelo de {guardado["confianza"]:.1%}.\n{guardado["motivo"]}\nEsta explicación usa el resultado histórico de tu folio, sin volver a predecir.'
                     r['sugerencias'] = ['Y por qué me salió ese paquete', 'Quiero rastrear mi orden', 'Quiero una recomendación']
         elif intencion == 'recomendar':
             r['accion'] = 'abrir_recomendador'
             if datos.get('perfil') is not None:
                 recomendacion = self.recomendador.recomendar(datos['perfil'])
                 r['datos']['recomendacion'] = recomendacion
-                respuesta = f'El recomendador del servidor propone {recomendacion["paquete"]["nombre"]}. {recomendacion["motivo"]} Confirma desde Mi recomendación; este mensaje no registró una orden.'
+                respuesta = f'El recomendador del servidor propone {recomendacion["paquete"]["nombre"]}. {recomendacion["motivo"]} Confirma desde Mi recomendación; este mensaje no registró un pedido.'
             else:
-                respuesta = 'Te ayudo a elegir. Abre «Completar mi perfil» e indica horas de pantalla, horas de exterior, presupuesto, uso principal y preferencia de fotocromático. El recomendador evaluará tus datos y las reglas. Si solo quieres explorar precios, también puedo filtrar el catálogo por presupuesto.'
+                respuesta = 'Te ayudo a elegir. Abre «Completar mi perfil» e indica tu rutina, tu presupuesto y la graduación de cada ojo (miopía, hipermetropía, astigmatismo y adición). El recomendador evaluará tus datos y las reglas. Si solo quieres explorar precios, también puedo filtrar el catálogo por presupuesto.'
             r['sugerencias'] = ['Cuál es el más barato', 'Compara Claridad y Transición']
         elif intencion == 'politicas':
             consulta = mensaje

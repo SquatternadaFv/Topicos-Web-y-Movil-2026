@@ -1,6 +1,6 @@
-# Receta óptica y asistente con fuentes en Lúmina 1.5.0
+# Receta óptica y asistente con fuentes en Lúmina 2.0.0
 
-Lúmina compara diez paquetes de demostración. La consulta puede incorporar una receta emitida por un profesional, con esfera, cilindro, eje y adición por ojo y distancia pupilar binocular opcional. Los rangos de fabricación pertenecen al catálogo simulado. Para una cotización profesional se verifican la receta, el montaje y las especificaciones del proveedor. Utiliza datos ficticios en la demo.
+Lúmina compara diez paquetes de demostración. El formulario pide los datos de una receta emitida por un profesional: miopía o hipermetropía, astigmatismo, eje y adición por ojo, y distancia pupilar binocular. Quien no tiene graduación elige **No tengo o no la sé**. Los rangos de fabricación pertenecen al catálogo simulado. Para una cotización profesional se verifican la receta, el montaje y las especificaciones del proveedor. Utiliza datos ficticios en la demo.
 
 ## Ejecutar y probar
 
@@ -13,9 +13,9 @@ ollama pull llama3.2:latest
 .\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
 ```
 
-Ollama debe estar abierto en la misma PC que Django. Su API escucha en `127.0.0.1:11434`. El primer turno puede tardar más mientras se carga el modelo. Abre Flutter web en el puerto `5173` o usa el APK con Django local. El teléfono se conecta a Django por USB con `adb reverse tcp:8000 tcp:8000` o, si la API está habilitada para el laboratorio en la red local, mediante la URL configurada en **Conexión**.
+Ollama debe estar abierto en la misma PC que Django. Su API escucha en `127.0.0.1:11434`. El primer turno puede tardar más mientras se carga el modelo. Abre Flutter web en el puerto `5173` o usa el APK con Django local. El teléfono encuentra a Django por USB (`INSTALAR_ANDROID.cmd`) o por Wi-Fi (`INICIAR_WIFI.cmd`), sin escribir direcciones.
 
-- **Recomendador.** Activa **Comparar con una receta óptica**. Prueba OD −6.00/−2.00 × 90° y OI +3.00/−1.00 × 170°, con presupuesto de $5,000. El resultado explica qué paquetes quedan fuera de rango en cada ojo. Con una adición válida en ambos ojos, el flujo puede mostrar diseños progresivos.
+- **Recomendador.** Prueba OD miopía 6, astigmatismo 2, eje 90° y OI hipermetropía 3, astigmatismo 1, eje 170° (signo de cilindro negativo), con presupuesto de $5,000. El resultado muestra las variables que recibió el modelo y explica qué paquetes quedan fuera de rango en cada ojo. Con una adición válida en ambos ojos, el flujo puede mostrar diseños progresivos.
 - **Asistente.** Pregunta «¿Qué significa el cilindro en el astigmatismo?» y luego «¿Y qué diferencia tiene con el eje?». Cada respuesta generativa usa los pasajes recuperados y muestra sus enlaces. Pregunta por lentes progresivos para consultar el catálogo actual. El seguimiento por folio obtiene los datos de la orden directamente de Django.
 - **Respaldo.** Si Ollama no responde, el asistente muestra las fuentes recuperadas o los datos propios de la aplicación. Para una ejecución sin generador, define `$env:OPTICA_LLM_LOCAL='0'` antes de iniciar Django.
 
@@ -23,9 +23,9 @@ Ollama debe estar abierto en la misma PC que Django. Su API escucha en `127.0.0.
 
 El árbol se entrenó con **12,000 de 15,000 perfiles ficticios únicos**. Se reservan **3,000** para prueba. El modelo obtuvo **92.9 %** de acierto sobre etiquetas simuladas. La métrica mide el aprendizaje de la política de etiquetado y se reporta junto con el desempeño por clase. [Métricas del recomendador](../ml/metricas.json)
 
-El generador asigna pesos distintos para miopía, hipermetropía, astigmatismo, diferencia entre ojos, adición y rutina. Son pesos del etiquetado sintético. El árbol aprende sus propias divisiones y el informe mide importancia de cada entrada al permutarla en prueba. La esfera y el cilindro se normalizan a cilindro negativo. La potencia de los dos meridianos de cada ojo permite comparar con el rango simulado del paquete. El eje y la distancia pupilar se capturan como datos de montaje y quedan fuera de la puntuación.
+El generador asigna pesos distintos para miopía, hipermetropía, astigmatismo, diferencia entre ojos, adición y rutina. Son pesos del etiquetado sintético. El árbol recibe **15 variables**: horas de pantalla y de exterior, presupuesto, uso, preferencia fotocromática, si hay receta, miopía, hipermetropía, astigmatismo y adición de cada ojo, y diferencia entre ojos. Aprende sus propias divisiones y el informe mide la importancia de cada entrada al permutarla en prueba; la del presupuesto es 0 porque lo aplican las reglas. La esfera y el cilindro se normalizan a cilindro negativo. La potencia de los dos meridianos de cada ojo permite comparar con el rango simulado del paquete. El eje y la distancia pupilar se capturan como datos de montaje y quedan fuera de la puntuación.
 
-Django filtra opciones por rango óptico, diseño, presupuesto, disponibilidad y preferencia fotocromática. Con receta, la recomendación también se puede registrar: la orden recibe folio en estado **pendiente de revisión** y guarda la receta normalizada (cilindro negativo) para que el profesional confirme diseño, montaje y rangos del proveedor antes de cotizar en firme. Así los seis paquetes que requieren receta también terminan en un folio consultable. El uso sin receta sigue igual (estado `registrada`).
+Django filtra opciones por rango óptico, diseño, presupuesto, disponibilidad y preferencia fotocromática. La orden se guarda en la cuenta con folio y estado **pendiente de pago**. Al pagar con una tarjeta de prueba queda **confirmada**; si lleva receta queda **pendiente de revisión** y conserva la receta normalizada (cilindro negativo) para que el profesional confirme diseño, montaje y rangos del proveedor. Solo quien hizo el pedido ve su receta y su pago; con el folio, los demás ven el resumen. Las órdenes anteriores a la 2.0.0 conservan el estado `registrada`.
 
 ```powershell
 .\.venv\Scripts\python.exe ml\generar_datos.py

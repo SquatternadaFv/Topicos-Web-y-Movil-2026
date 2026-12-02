@@ -2,8 +2,11 @@ import json
 import uuid
 from functools import wraps
 from django.http import JsonResponse
+from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
-from .services import OpticaService, paquete_json, orden_json
+from . import cuentas, google
+from .pagos import PagoService
+from .services import OpticaService, paquete_json, orden_json, orden_resumen
 from .validation import ErrorDominio
 
 servicio = OpticaService()
@@ -20,7 +23,7 @@ def api(metodos):
                 return fn(request, *args, **kwargs)
             except ErrorDominio as exc:
                 return JsonResponse({'error': str(exc), 'campos': exc.campos}, status=exc.status, json_dumps_params={'ensure_ascii': False})
-        # Endpoints públicos sin sesión; CSRF del admin sigue activo.
+        # La API usa el token de Authorization y no cookies; CSRF del admin sigue activo.
         return csrf_exempt(vista)
     return decorar
 
@@ -55,23 +58,81 @@ def recomendar(request):
     response['Cache-Control'] = 'no-store'
     return response
 
-@api(['POST'])
-def registrar(request):
+def clave_de(request):
     try:
-        clave = uuid.UUID(request.headers.get('Idempotency-Key', ''))
+        return uuid.UUID(request.headers.get('Idempotency-Key', ''))
     except ValueError:
         raise ErrorDominio('Envía Idempotency-Key con un UUID válido.')
-    orden, creada = servicio.registrar(cuerpo(request), clave)
-    return JsonResponse(orden_json(orden), status=201 if creada else 200)
+
+def privado(datos, status=200):
+    response = JsonResponse(datos, status=status)
+    response['Cache-Control'] = 'no-store'
+    return response
+
+@api(['GET', 'POST'])
+def ordenes(request):
+    usuario = cuentas.usuario_de(request, obligatorio=True)
+    if request.method == 'GET':
+        return privado({'resultados': [orden_resumen(o) for o in servicio.ordenes.de_usuario(usuario)]})
+    clave = clave_de(request)
+    orden, creada = servicio.registrar(cuerpo(request), clave, usuario)
+    return privado(orden_json(orden, usuario), 201 if creada else 200)
 
 @api(['GET'])
 def consultar(request, folio):
+    usuario = cuentas.usuario_de(request)
     orden = servicio.ordenes.por_folio(folio)
     if not orden:
         raise ErrorDominio('No se encontró una orden con ese folio.', 404)
-    return JsonResponse(orden_json(orden))
+    return privado(orden_json(orden, usuario))
+
+@api(['POST'])
+def pagar(request, folio):
+    usuario = cuentas.usuario_de(request, obligatorio=True)
+    return privado(orden_json(PagoService().pagar(folio, usuario, cuerpo(request), clave_de(request)), usuario))
 
 @api(['POST'])
 def asistente(request):
     from .asistente import AsistenteService
-    return JsonResponse(AsistenteService().responder(cuerpo(request)),json_dumps_params={'ensure_ascii':False})
+    usuario = cuentas.usuario_de(request)
+    return JsonResponse(AsistenteService().responder(cuerpo(request), usuario), json_dumps_params={'ensure_ascii': False})
+
+@api(['POST'])
+def registro(request):
+    return privado(cuentas.registrar(cuerpo(request)), 201)
+
+@api(['POST'])
+def entrar(request):
+    return privado(cuentas.entrar(cuerpo(request), request.META.get('REMOTE_ADDR', '')))
+
+@api(['POST'])
+def salir(request):
+    cuentas.salir(request)
+    return privado({'estado': 'ok'})
+
+@api(['GET'])
+def cuenta(request):
+    return privado(cuentas.usuario_json(cuentas.usuario_de(request, obligatorio=True)))
+
+@api(['GET'])
+def google_estado(request):
+    return privado({'disponible': google.url_retorno(request) is not None})
+
+@api(['POST'])
+def google_iniciar(request):
+    return privado(google.iniciar(request), 201)
+
+@api(['POST'])
+def google_completar(request):
+    return privado(google.completar(cuerpo(request)))
+
+def google_retorno(request):
+    """Única vista HTML de la API: la abre el navegador al volver de Google."""
+    try:
+        contexto, status = {'codigo': google.retorno(request)}, 200
+    except ErrorDominio as exc:
+        contexto, status = {'error': str(exc)}, exc.status
+    response = render(request, 'optica/google.html', contexto, status=status)
+    response['Cache-Control'] = 'no-store'
+    response['Referrer-Policy'] = 'no-referrer'
+    return response

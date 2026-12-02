@@ -27,9 +27,14 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // HTTP solo para la demo local: flutter build apk -P luminaHttp=true. El público usa HTTPS.
+        manifestPlaceholders["usaHttp"] = (project.findProperty("luminaHttp") ?: "false").toString()
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["usaHttp"] = "true"
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.

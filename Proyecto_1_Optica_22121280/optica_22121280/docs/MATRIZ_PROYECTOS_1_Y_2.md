@@ -1,46 +1,58 @@
 # Matriz de requisitos y evidencias: P1 y P2
 
-Revisión: 01/12/2026 · Lúmina 1.5.0. Fuente: [apuntes del profesor](https://ealcaraz85.github.io/topicoswebmobil/), [P1](https://ealcaraz85.github.io/topicoswebmobil/#org5de5b82) y [P2](https://ealcaraz85.github.io/topicoswebmobil/#org1b911f3). Dominio asignado: óptica, control 22121280 («paquete de lentes / tratamiento sugerido»). Las capturas citadas están en `evidencias/2026-12-01/` y su detalle en `recorrido_v140.json`.
+Revisión: 02/12/2026 · Lúmina 2.0.0. Fuente: [apuntes del profesor](https://ealcaraz85.github.io/topicoswebmobil/), sección «Proyectos Flutter (progresivos)», consultada ese día. Dominio asignado: óptica, control 22121280 («paquete de lentes / tratamiento sugerido»). Las capturas citadas están en `evidencias/2026-12-02/` y su detalle en `recorrido_v200.json`.
 
 ## Proyecto 1
 
 | Requisito publicado | Implementación | Verificación |
 |---|---|---|
-| Entradas, datos y decisión adaptados al tema | `ml/generar_datos.py` → `ml/datos/perfiles_optica.csv`: rutina, presupuesto, preferencia y receta opcional por ojo; 10 paquetes | 15 000 perfiles sintéticos únicos (12 000 entrenamiento / 3 000 prueba), semilla fija |
-| `.joblib` integrado al flujo | `ml/entrenar.py` → `backend/optica/modelo/modelo_optica.joblib`; `recomendador.py`, `services.py` | Accuracy 92.9 % sobre etiquetas sintéticas (`ml/metricas.json`); tests con el modelo real |
-| Clase, confianza y corrección por reglas | `services.py`, `reglas.py` (presupuesto, disponibilidad, preferencia, rango por ojo) | Captura 03: Claridad (100 %) → Esencial por presupuesto de $1,000 |
-| Ranking de alternativas | Probabilidad, precio, elegibilidad y motivos por paquete | Capturas 04 y 08 (descartes por OD/OI) |
-| SQLite con catálogo y órdenes | `models.py`, migraciones, `sembrar_demo` | Tests sobre base temporal |
-| JSON de lista y detalle | GET `/api/catalogo/?q=`, `/api/catalogo/{codigo}/` | Tests de búsqueda, detalle y 404 |
-| POST características → modelo + reglas | POST `/api/recomendaciones/` | Tests con y sin corrección, con receta y sin alternativas (422) |
-| Registro con folio | POST `/api/ordenes/` (recalcula en servidor, `Idempotency-Key`) | Capturas 05 y 09; con receta queda `pendiente de revisión` |
-| GET por folio | GET `/api/ordenes/{UUID}/` | Captura 10; test de snapshot |
-| Flutter: lista, detalle, búsqueda | `catalog_screen.dart` | Capturas 01–02 (10 paquetes) |
-| Formulario de características | `profile_screen.dart`, `widgets/formulario_receta.dart` | Captura 06; tests Flutter de receta y validación |
-| Pantalla de recomendación, confirmación y folio | `result_screen.dart`, `order_screen.dart` | Capturas 03–05, 07–09 |
-| Carga, errores de red, URL configurable | `api_client.dart`, diálogo Conexión, `--dart-define=API_BASE_URL` | Tests de errores HTTP/red |
-| Modelo y reglas solo en el servidor | Ningún `.joblib` en Flutter | Análisis de patrones |
-| Instalación, ejecución y regeneración | `README.md`, `docs/RECETA_Y_ASISTENTE.md`, `docs/DESPLIEGUE.md` | Comandos reproducibles |
-| Caso donde las reglas corrigen al modelo | Presupuesto $1,000 con 9 h de pantalla | Capturas 03–04 y `recorrido_v140.json` |
-| Análisis de patrones web y móvil | `docs/ANALISIS_PATRONES_P1_P2.md` (+ PDF, 2 páginas) | Cada patrón con archivo y problema que evita |
+| Recomendación con entradas propias del dominio | `profile_screen.dart` y `formulario_receta.dart`: graduación por ojo, rutina y presupuesto; 10 paquetes | Capturas 03 y 10 |
+| `.joblib` + reglas dentro del flujo de la app | `recomendador.py`, `reglas.py`, `services.py`; modelo `modelo_optica.joblib` | Pruebas con el modelo real |
+| Clase, confianza, corrección y ranking | JSON de `/api/recomendaciones/` y `result_screen.dart` (incluye las 15 variables del modelo) | Capturas 04, 05, 11 y 12 |
+| SQLite con catálogo y órdenes; datos coherentes | `models.py`, migraciones, `sembrar_demo` (10 paquetes) | Pruebas sobre base temporal |
+| JSON de listado y detalle | GET `/api/catalogo/?q=` y `/api/catalogo/<codigo>/` | Pruebas de búsqueda, detalle y 404 |
+| POST de características → modelo + reglas | POST `/api/recomendaciones/` | Pruebas con y sin corrección, con receta y sin alternativas (422) |
+| Registrar con folio | POST `/api/ordenes/`: recalcula en el servidor, `Idempotency-Key` | Capturas 07, 09 y 13 |
+| GET por folio (adicional) | GET `/api/ordenes/<folio>/` | Captura 15 |
+| Flutter: lista, detalle y búsqueda básica | `catalog_screen.dart` | Capturas 01 y 02; pruebas Flutter |
+| Formulario con los campos que el modelo necesita | Miopía/hipermetropía, astigmatismo, adición por ojo; pantalla, exterior, uso, presupuesto, fotocromático | Captura 10; `variables_modelo` en el JSON del recorrido |
+| Pantalla de recomendación, confirmación y folio | `result_screen.dart`, `payment_screen.dart`, `order_screen.dart` | Capturas 04 a 09 |
+| Carga, errores de red y URL base configurable | `api_client.dart`, `localizador.dart`, `--dart-define=API_BASE_URL` | Pruebas de errores HTTP, búsqueda y normalización de URL |
+| La app solo consume JSON | Ningún `.joblib` ni regla en Flutter | Análisis de patrones |
+| Análisis de patrones web y móvil | `docs/ANALISIS_PATRONES_P1_P2.md` y PDF (2 páginas) | Cada patrón con archivo e inconveniente que evita |
+| Instalación, ejecución y regeneración del `.joblib` | `README.md` | Comandos reproducibles |
+| Capturas entradas → recomendación → reglas → registro → folio | `evidencias/2026-12-02/` | 03 → 04 → 05 → 07 → 09 |
+| Caso donde las reglas corrigen al modelo | Presupuesto de $1,000 con 9 h de pantalla | `README.md` y capturas 04 y 05 |
+| Qué recomienda frente al ejemplo de clase | `README.md` | Párrafo propio |
 
 ## Proyecto 2
 
 | Requisito publicado | Implementación | Verificación |
 |---|---|---|
-| Mismo tema, mismo producto | Pestaña Asistente en la misma app; servicios compartidos | Capturas 11–19 |
+| Mismo tema, un solo producto | Pestaña Asistente en la misma app; servicios compartidos | Capturas 16 a 26 |
 | Dataset propio de preguntas e intenciones | `ml/generar_intenciones.py`, `ml/intenciones_ampliadas.py` → `ml/datos/intenciones_optica.csv` | 500 frases, 12 intenciones |
-| Corpus propio para recuperación | `ml/corpus_optica.json` (fuentes públicas: AAO, NEI…), `ml/indexar_corpus.py` | Índice TF‑IDF `indice_corpus.joblib` |
+| Corpus alineado al dominio | `ml/corpus_optica.json` (16 fuentes), `ml/indexar_corpus.py` | Índice `indice_corpus.joblib` |
 | Entrenar fuera de HTTP y guardar artefacto | `ml/entrenar_asistente_v2.py` → `modelo_asistente.joblib` | No hay `fit` en el backend |
-| Métrica de prueba | `ml/metricas_asistente.json` | 300/100/100; accuracy 73 % (80.8 % en respuestas aceptadas, cobertura 78 %) |
-| POST con el mensaje | POST `/api/asistente/` → `intencion`, `respuesta`, `fuentes`, `modo_respuesta` | Tests de contrato y validación |
-| Folio, productos y remisión al recomendador | `asistente_v2.py` (datos de Django), `OpticaService.recomendar` | Capturas 12–13 y 16; tests de no inventar la decisión |
-| Adapter del formato del modelo | `clasificador_asistente.py`, `llm_local.py` | Tests con LLM simulado y caído |
-| LLM + RAG en el dominio | `asistente.py` + `recuperacion.py` + Llama 3.2 (Ollama) | Capturas 14–15 (`modo_respuesta: llm_rag`, con fuentes) |
-| Fuera de dominio y seguridad | Guardas de urgencia, diagnóstico, instrucciones y fuera de dominio | Capturas 17–18; tests sin llamar al LLM |
-| Chat Flutter y P1 disponible | `chat_screen.dart`, `ApiClient.conversar`; botón Completar mi perfil | Captura 19 (móvil 390 px) |
-| Análisis de patrones actualizado | `docs/ANALISIS_PATRONES_P1_P2.md` | Adapter LLM, guardas, separación cliente/servidor |
+| Métrica sencilla de prueba | `ml/metricas_asistente.json` | 300/100/100; accuracy 73 % (80.8 % en respuestas aceptadas, cobertura 78 %) |
+| POST con el mensaje; `intencion` y `respuesta` | POST `/api/asistente/` | Pruebas de contrato y validación |
+| Folio, productos y remisión al recomendador | `asistente_v2.py`, `OpticaService.recomendar` | Capturas 17, 18 y 22 |
+| Adapter del formato del modelo | `clasificador_asistente.py`, `llm_local.py` | Pruebas con LLM simulado y caído |
+| Generación con recuperación (LLM + RAG) | `asistente.py`, `recuperacion.py`, Llama 3.2 en Ollama | Capturas 19 a 22 (`modo_respuesta: llm_rag`) |
+| Chat Flutter y P1 disponible | `chat_screen.dart`, botón Completar mi perfil | Capturas 25 y 26 (390 px) |
+| Capturas: saludo, folio, dominio y fuera de dominio | `evidencias/2026-12-02/` | 16, 17, 20 y 23 (más 24, señal de alarma) |
+| Nota: enfoque y por qué no inventa la decisión | `README.md`, «Enfoque del asistente» | `docs/ASISTENTE_V2.md` |
+| Análisis de patrones actualizado | `docs/ANALISIS_PATRONES_P1_P2.md` | Adapter, separación cliente/servidor y responsabilidades |
+
+## Agregados que los apuntes no piden
+
+| Agregado | Implementación | Verificación |
+|---|---|---|
+| Registro, inicio de sesión y pedidos por cuenta | `cuentas.py`, `account_screen.dart` | Capturas 06, 14 y 15; pruebas de permisos |
+| Acceso con Google (opcional) | `google.py`, `docs/GOOGLE.md` | Pruebas con respuestas simuladas; falta probarlo con credenciales reales |
+| Pasarela de pagos simulada | `pagos.py`, `payment_screen.dart` | Capturas 07 a 09 y 13; pruebas de rechazo, monto e idempotencia |
+| Conexión sin escribir la IP | `localizador.dart`, `scripts/wifi_demo.py` | Pruebas Flutter y Python; Android en emulador (`android/`) |
+| Escritorio Windows y Linux | `flutter_app/windows`, `flutter_app/linux`, `lumina-apps.yml` | Se compilan en GitHub Actions |
 
 ## Límites declarados
 
-Datos sintéticos y catálogo de demostración: las métricas miden el aprendizaje de la simulación, no desempeño clínico. El LLM redacta con pasajes recuperados y puede simplificar; los precios, folios y la decisión del paquete siempre salen de Django. Las evidencias del 17/11 y 24/11 se conservan como antecedentes.
+Datos sintéticos y catálogo de demostración: las métricas miden el aprendizaje de la simulación, no desempeño clínico. El LLM redacta con pasajes recuperados y puede simplificar; precios, folios y la decisión del paquete siempre salen de Django. No se mueve dinero. Las evidencias anteriores se conservan como antecedentes.

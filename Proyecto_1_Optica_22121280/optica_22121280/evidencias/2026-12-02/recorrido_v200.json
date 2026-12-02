@@ -1,0 +1,201 @@
+{
+  "origen": "Chrome headless · Flutter web compilado · Django, modelos .joblib y Ollama reales",
+  "url": "http://127.0.0.1:8020",
+  "pasos": [
+    {
+      "recomendacion_corregida": {
+        "original": "antirreflejante",
+        "confianza_original": 1.0,
+        "corregido": true,
+        "motivo": "Se descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.",
+        "elegido": "esencial"
+      }
+    },
+    {
+      "pedido_pagado": {
+        "folio": "03fe20fb-c93e-48c4-af82-d6012d212a1c",
+        "estado": "confirmado",
+        "precio_confirmado": "650.00",
+        "pago": {
+          "estado": "aprobado",
+          "monto": "650.00",
+          "marca": "Visa",
+          "ultimos4": "4242",
+          "autorizacion": "SIM-CBAA9191",
+          "fecha": "2026-12-02T20:06:46.348314+00:00",
+          "simulado": true
+        }
+      }
+    },
+    {
+      "recomendacion_con_graduacion": {
+        "elegido": "alto-indice-167",
+        "variables_modelo": {
+          "horas_pantalla": 9.0,
+          "horas_exterior": 1.0,
+          "presupuesto": 5000.0,
+          "uso_principal": "oficina",
+          "prefiere_fotocromatico": false,
+          "con_receta": 1,
+          "od_miopia": 8.0,
+          "od_hipermetropia": 0,
+          "od_astigmatismo": 2.0,
+          "od_adicion": 0.0,
+          "oi_miopia": 0,
+          "oi_hipermetropia": 3.0,
+          "oi_astigmatismo": 1.0,
+          "oi_adicion": 0.0,
+          "diferencia_ojos": 9.5
+        },
+        "descartados_por_rango": [
+          [
+            "antirreflejante",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "esencial",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "fotocromatico",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "policarbonato",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "premium",
+            [
+              "Fuera del rango de fabricación simulado para OD."
+            ]
+          ],
+          [
+            "progresivo",
+            [
+              "Fuera del rango de fabricación simulado para OD y OI."
+            ]
+          ],
+          [
+            "progresivo-foto",
+            [
+              "Fuera del rango de fabricación simulado para OD y OI."
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "hola",
+        "intencion": "saludo",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "¡Hola! Puedo mostrar y comparar paquetes, buscar por presupuesto o tratamiento y consultar tu solicitud. ¿Qué te gustaría revisar?"
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "quiero rastrear mi orden",
+        "intencion": "seguimiento",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "Tu pedido 03fe20fb-c93e-48c4-af82-d6012d212a1c está confirmado.\nPaquete: Esencial.\nTotal confirmado: $650.00 MXN.\nPuedes preguntarme por qué se eligió ese paquete. El estado no indica fabricación o retiro."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿por qué me salió ese paquete?",
+        "intencion": "explicar_recomendacion",
+        "modo_respuesta": "consulta",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "En tu pedido, el modelo propuso antirreflejante con confianza de 100.0%. El paquete guardado fue Esencial, con confianza del modelo de 0.0%.\nSe descartó la primera opción: Precio $1100.00 superior al presupuesto $1000.00.\nEsta explicación usa el resultado histórico de tu folio, sin volver a predecir."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Puedo pagar con tarjeta?",
+        "intencion": "politicas",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "pagos"
+        ],
+        "respuesta": "Sí, puedes pagar con tarjeta dentro de la aplicación. La tarjeta se utiliza solo para una simulación de pago y no se mueve dinero. No se aceptan pagos con efectivo o transferencia."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Qué diferencia hay entre el cilindro y el eje?",
+        "intencion": "informacion_optica",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "astigmatismo",
+          "receta-ocular"
+        ],
+        "respuesta": "El cilindro y el eje son términos utilizados en las recetas de anteojos para corregir problemas de visión. El cilindro representa la potencia necesaria para corregir la astigmatismo, mientras que el eje indica la orientación de la astigmatismo en grados. La potencia se expresa en dioptrías, mientras que el eje se expresa en grados. Ambos son importantes para determinar la prescripción correcta de los anteojos."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Y cómo se relaciona con el astigmatismo?",
+        "intencion": "informacion_optica",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "receta-ocular",
+          "astigmatismo"
+        ],
+        "respuesta": "El astigmatismo se relaciona con el cilindro en una receta de anteojos, ya que el cilindro indica la corrección del astigmatismo y el eje indica su orientación en grados. La potencia del cilindro se expresa en dioptrías y puede ser necesaria para corregir la visión borrosa o distorsionada tanto de lejos como de cerca."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Qué opciones tienen para alguien con mucha miopía?",
+        "intencion": "buscar_productos",
+        "modo_respuesta": "llm_rag",
+        "modelo_llm": "llama3.2:latest",
+        "fuentes": [
+          "catalogo-lumina"
+        ],
+        "respuesta": "Para alguien con mucha miopía, las opciones disponibles son: \n1. Ligereza 1.59: monofocal de policarbonato con potencia mínima de -6 dioptrías y máximo de 4 dioptrías.\n2. Alto Índice 1.67: monofocal de resina de alto índice con potencia mínima de -12 dioptrías y máxima de 8 dioptrías.\n3. Alto Índice Fotocromático: monofocal de resina de alto índice con cambio de tono y potencia mínima de -12 dioptrías y máxima de 8 dioptrías.\n4. Alto Índice 1.74: monofocal con el rango de potencia más amplio del catálogo demo, con potencia mínima de -18 dioptrías y máxima de 10 dioptrías.\nEs importante consultar con un profesional de la salud para determinar la mejor opción para cada caso específico."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "¿Quién ganó el partido de fútbol?",
+        "intencion": "fuera_dominio",
+        "modo_respuesta": "limite",
+        "modelo_llm": null,
+        "fuentes": [],
+        "respuesta": "Puedo ayudarte con óptica, salud visual general, lentes y el catálogo de Lúmina."
+      }
+    },
+    {
+      "chat": {
+        "mensaje": "Veo muchos destellos repentinos en el ojo",
+        "intencion": "atencion_urgente",
+        "modo_respuesta": "limite",
+        "modelo_llm": null,
+        "fuentes": [
+          "senales-urgentes"
+        ],
+        "respuesta": "Busca atención oftalmológica inmediata o acude a urgencias si tienes esos síntomas."
+      }
+    }
+  ],
+  "errores_javascript": [],
+  "navegador": "158.0.8127.91"
+}

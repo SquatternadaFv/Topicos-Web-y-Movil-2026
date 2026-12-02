@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lúmina · Acceso con Google</title>
+<style>
+body { font: 18px/1.6 system-ui, sans-serif; background: #faf9f6; color: #302638; max-width: 520px; margin: 12vh auto; padding: 24px }
+strong { display: block; font-size: 52px; letter-spacing: 10px; margin: 18px 0; font-weight: 600 }
+</style>
+</head>
+<body>
+{% if codigo %}
+<h1>Casi listo</h1>
+<p>Escribe este código en la app de Lúmina donde iniciaste el acceso:</p>
+<strong>{{ codigo }}</strong>
+<p>Vence en 10 minutos. Si no iniciaste este acceso en tu propia app, cierra esta página y no compartas el código.</p>
+{% else %}
+<h1>No se completó el acceso</h1>
+<p>{{ error }}</p>
+{% endif %}
+</body>
+</html>

@@ -1,5 +1,7 @@
 """Expone la API de la demo en la LAN, conservando Django y SQLite en localhost.
 
+La app encuentra esta PC sola: pregunta por difusión UDP y aquí se responde el puerto.
+
 No duplica la base ni cambia el proceso web existente. Solo publica /api/ y el
 APK elegido para descargarlo desde el teléfono. Ctrl+C detiene este acceso.
 """
@@ -13,6 +15,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+import threading
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -22,11 +25,27 @@ ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = 'http://127.0.0.1:8000'
 OPENER = build_opener(ProxyHandler({}))
 APK = ROOT / 'entrega_android/Lumina-Optica-WiFi.apk'
+PUERTO_BUSQUEDA = 8765
+PREGUNTA = b'LUMINA-BUSCAR-1'
 
 
 class WifiServer(ThreadingHTTPServer):
     # En Windows SO_REUSEADDR permite dos procesos en el mismo puerto.
     allow_reuse_address = False
+
+
+def responder_busquedas(sock, puerto_api):
+    """Contesta a la app qué puerto usar; la IP la toma del remitente de esta respuesta."""
+    respuesta = json.dumps({'proyecto': 'Optica 22121280', 'puerto': puerto_api}).encode()
+    while True:
+        try:
+            mensaje, origen = sock.recvfrom(64)
+            if mensaje == PREGUNTA:
+                sock.sendto(respuesta, origen)
+        except ConnectionResetError:
+            continue  # Windows avisa así que quien preguntó ya cerró su puerto.
+        except OSError:
+            return
 
 
 def ip_local():
@@ -62,7 +81,7 @@ class WifiHandler(BaseHTTPRequestHandler):
         if origin in {'http://127.0.0.1:5173', 'http://localhost:5173', f'http://{self.lan_ip}:{self.port}'}:
             self.send_header('Access-Control-Allow-Origin', origin)
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key')
+            self.send_header('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key')
         self.send_header('Vary', 'Origin')
         for key, value in (headers or {}).items():
             self.send_header(key, value)
@@ -79,7 +98,6 @@ class WifiHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == '/':
-            url = escape(f'http://{self.lan_ip}:{self.port}/api')
             try:
                 version = escape(json.loads(self.apk.with_name('apk_info_wifi.json').read_text(encoding='utf8'))['versionName'])
             except (OSError, ValueError, KeyError):
@@ -91,9 +109,7 @@ class WifiHandler(BaseHTTPRequestHandler):
 <h1>Lúmina por Wi-Fi</h1>
 <p>Esta PC y tu teléfono deben permanecer en la misma red Wi-Fi.</p>
 <ol><li><a href="/Lumina-Optica-WiFi.apk">Descargar APK {version} Wi-Fi</a> e instalar la actualización.</li>
-<li>Abre Lúmina. Si necesitas ajustar la conexión, pulsa el icono Wi-Fi del encabezado.</li>
-<li>Usa esta dirección y pulsa <strong>Probar y guardar</strong>:</li></ol>
-<p><code id="url">{url}</code></p>
+<li>Abre Lúmina: encuentra esta PC sola, sin escribir ninguna dirección.</li></ol>
 <p><a href="/api/salud/">Comprobar el servidor</a></p>
 <p>Catálogo, recomendaciones, asistente y folios usan los mismos datos que la web. Conserva encendida la PC y abierta la terminal de INICIAR_WIFI.</p></html>'''.encode('utf8')
             self.reply(200, body, 'text/html; charset=utf-8')
@@ -135,7 +151,8 @@ class WifiHandler(BaseHTTPRequestHandler):
             self.reply(400, b'{"error":"Longitud no valida."}')
             return
         body = self.rfile.read(length) if length else None
-        headers = {k: self.headers[k] for k in ('Content-Type', 'Idempotency-Key') if self.headers.get(k)}
+        headers = {k: self.headers[k] for k in ('Authorization', 'Content-Type', 'Idempotency-Key') if self.headers.get(k)}
+        headers['X-Lumina-Wifi'] = '1'
         request = Request(UPSTREAM + self.path, data=body, headers=headers, method=self.command)
         try:
             timeout = 55 if request.full_url.endswith('/api/asistente/') else 20
@@ -170,7 +187,13 @@ def main():
     server.daemon_threads = True
     backend = None
     log = None
+    busqueda = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
+        try:
+            busqueda.bind(('', PUERTO_BUSQUEDA))
+            threading.Thread(target=responder_busquedas, args=(busqueda, args.port), daemon=True).start()
+        except OSError:
+            print(f'El puerto UDP {PUERTO_BUSQUEDA} está ocupado: la app no encontrará esta PC sola.')
         if not api_disponible():
             logs = ROOT / '.logs'
             logs.mkdir(exist_ok=True)
@@ -182,7 +205,7 @@ def main():
                 time.sleep(.25)
             else: raise RuntimeError('Django no responde; revisa su terminal.')
         print(f'\nLúmina Wi-Fi: http://{address}:{args.port}/', flush=True)
-        print(f'Dirección para la app: http://{address}:{args.port}/api', flush=True)
+        print('La app encuentra esta PC sola; no hay que escribir la dirección.', flush=True)
         print('Abre el primer enlace desde el teléfono conectado a la misma Wi-Fi.', flush=True)
         print('Conserva esta terminal abierta. Ctrl+C detiene el acceso Wi-Fi.', flush=True)
         server.serve_forever(poll_interval=.25)
@@ -190,6 +213,7 @@ def main():
         print('\nAcceso Wi-Fi detenido.')
     finally:
         server.server_close()
+        busqueda.close()
         if backend is not None:
             backend.terminate()
             try: backend.wait(timeout=5)

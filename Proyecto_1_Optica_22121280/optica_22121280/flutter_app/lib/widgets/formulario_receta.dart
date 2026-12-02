@@ -4,20 +4,42 @@ import '../models/models.dart';
 double? _numero(String texto) =>
     double.tryParse(texto.trim().replaceAll(',', '.'));
 
+enum Esfera {
+  ninguna('Sin miopía ni hipermetropía'),
+  miopia('Miopía (−)'),
+  hipermetropia('Hipermetropía (+)');
+
+  final String nombre;
+  const Esfera(this.nombre);
+}
+
+/// Graduación de un ojo, capturada con las mismas variables que usa el modelo.
 class CamposOjo {
+  Esfera tipo = Esfera.ninguna;
   final esfera = TextEditingController();
-  final cilindro = TextEditingController(text: '0');
+  final cilindro = TextEditingController();
   final eje = TextEditingController();
   final adicion = TextEditingController();
 
   bool get tieneCilindro => (_numero(cilindro.text) ?? 0) != 0;
 
-  Json toJson() => {
-    'esfera': _numero(esfera.text),
-    'cilindro': _numero(cilindro.text),
-    if (tieneCilindro) 'eje': _numero(eje.text),
-    if (adicion.text.trim().isNotEmpty) 'adicion': _numero(adicion.text),
-  };
+  /// Pasa miopía, hipermetropía y astigmatismo a la notación de la receta.
+  Json toJson({required bool cilindroPositivo}) {
+    final potencia = (_numero(esfera.text) ?? 0).abs();
+    final astigmatismo = (_numero(cilindro.text) ?? 0).abs();
+    return {
+      'esfera': switch (tipo) {
+        Esfera.ninguna => 0.0,
+        Esfera.miopia => -potencia,
+        Esfera.hipermetropia => potencia,
+      },
+      'cilindro': astigmatismo == 0
+          ? 0.0
+          : (cilindroPositivo ? astigmatismo : -astigmatismo),
+      if (tieneCilindro) 'eje': _numero(eje.text),
+      if (adicion.text.trim().isNotEmpty) 'adicion': _numero(adicion.text),
+    };
+  }
 
   void dispose() {
     esfera.dispose();
@@ -30,7 +52,8 @@ class CamposOjo {
 class FormularioReceta extends StatefulWidget {
   final CamposOjo od, oi;
   final TextEditingController dp;
-  final bool habilitado;
+  final bool habilitado, cilindroPositivo;
+  final ValueChanged<bool> onNotacion;
 
   const FormularioReceta({
     super.key,
@@ -38,6 +61,8 @@ class FormularioReceta extends StatefulWidget {
     required this.oi,
     required this.dp,
     required this.habilitado,
+    required this.cilindroPositivo,
+    required this.onNotacion,
   });
 
   static double? numero(String texto) => _numero(texto);
@@ -47,13 +72,15 @@ class FormularioReceta extends StatefulWidget {
 }
 
 class _FormularioRecetaState extends State<FormularioReceta> {
+  /// [signo] es el que exige la opción elegida: escribir el contrario es un error de captura.
   Widget campo(
     String codigo,
     String nombre,
     TextEditingController controller, {
-    required int min,
-    required int max,
+    required double min,
+    required double max,
     required double paso,
+    int? signo,
     bool opcional = false,
     bool activo = true,
     VoidCallback? onChanged,
@@ -63,20 +90,28 @@ class _FormularioRecetaState extends State<FormularioReceta> {
     enabled: widget.habilitado && activo,
     keyboardType: TextInputType.numberWithOptions(
       decimal: paso < 1,
-      signed: min < 0,
+      signed: signo != null,
     ),
     decoration: InputDecoration(labelText: nombre),
     onChanged: onChanged == null ? null : (_) => onChanged(),
     validator: (texto) {
-      final valor = _numero(texto ?? '');
-      if (!activo || (opcional && (texto ?? '').trim().isEmpty)) return null;
-      if (valor == null ||
-          !valor.isFinite ||
-          valor < min ||
-          valor > max ||
-          (valor / paso) % 1 != 0) {
+      final escrito = (texto ?? '').trim();
+      if (!activo || (opcional && escrito.isEmpty)) return null;
+      final valor = _numero(escrito);
+      if (valor != null && signo != null) {
+        if ((escrito.startsWith('-') && signo > 0) ||
+            (escrito.startsWith('+') && signo < 0)) {
+          return 'El signo no coincide con la opción elegida.';
+        }
+      }
+      final magnitud = signo == null ? valor : valor?.abs();
+      if (magnitud == null ||
+          !magnitud.isFinite ||
+          magnitud < min ||
+          magnitud > max ||
+          (magnitud / paso) % 1 != 0) {
         return paso == 1
-            ? 'Entero entre $min y $max.'
+            ? 'Entero entre ${min.toInt()} y ${max.toInt()}.'
             : 'De $min a $max, paso $paso.';
       }
       return null;
@@ -91,28 +126,56 @@ class _FormularioRecetaState extends State<FormularioReceta> {
       LayoutBuilder(
         builder: (context, constraints) {
           final ancho = constraints.maxWidth >= 540
-              ? (constraints.maxWidth - 36) / 4
+              ? (constraints.maxWidth - 24) / 3
               : (constraints.maxWidth - 12) / 2;
+          final esfera = datos.tipo != Esfera.ninguna;
           return Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [
+              SizedBox(
+                width: constraints.maxWidth >= 540
+                    ? ancho * 2 + 12
+                    : constraints.maxWidth,
+                child: DropdownButtonFormField<Esfera>(
+                  key: Key('${codigo}_tipo'),
+                  initialValue: datos.tipo,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Miopía o hipermetropía',
+                  ),
+                  items: [
+                    for (final tipo in Esfera.values)
+                      DropdownMenuItem(value: tipo, child: Text(tipo.nombre)),
+                  ],
+                  onChanged: widget.habilitado
+                      ? (tipo) => setState(() {
+                          datos.tipo = tipo!;
+                          if (tipo == Esfera.ninguna) datos.esfera.clear();
+                        })
+                      : null,
+                ),
+              ),
               for (final input in [
                 campo(
                   '${codigo}_esfera',
-                  'Esfera (D)',
+                  'Graduación (D)',
                   datos.esfera,
-                  min: -20,
+                  min: .25,
                   max: 20,
                   paso: .25,
+                  signo: datos.tipo == Esfera.miopia ? -1 : 1,
+                  activo: esfera,
                 ),
                 campo(
                   '${codigo}_cilindro',
-                  'Cilindro (D)',
+                  'Astigmatismo (D)',
                   datos.cilindro,
-                  min: -8,
+                  min: 0,
                   max: 8,
                   paso: .25,
+                  signo: widget.cilindroPositivo ? 1 : -1,
+                  opcional: true,
                   onChanged: () => setState(() {
                     if (!datos.tieneCilindro) datos.eje.clear();
                   }),
@@ -149,13 +212,27 @@ class _FormularioRecetaState extends State<FormularioReceta> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const Text(
-        'Copia los datos de la receta tal como fue emitida. Deja la adición y la DP vacías si no figuran.',
+        'Copia los datos de tu receta. Deja vacío lo que no aparezca.',
       ),
       const SizedBox(height: 16),
       ojo('od', 'Ojo derecho · OD', widget.od),
-      const SizedBox(height: 16),
+      const SizedBox(height: 20),
       ojo('oi', 'Ojo izquierdo · OI', widget.oi),
-      const SizedBox(height: 16),
+      const SizedBox(height: 20),
+      DropdownButtonFormField<bool>(
+        key: const Key('notacion'),
+        initialValue: widget.cilindroPositivo,
+        isExpanded: true,
+        decoration: const InputDecoration(
+          labelText: 'Signo del cilindro en tu receta',
+        ),
+        items: const [
+          DropdownMenuItem(value: false, child: Text('Negativo (−)')),
+          DropdownMenuItem(value: true, child: Text('Positivo (+)')),
+        ],
+        onChanged: widget.habilitado ? (v) => widget.onNotacion(v!) : null,
+      ),
+      const SizedBox(height: 12),
       campo(
         'receta_dp',
         'Distancia pupilar binocular (mm)',
@@ -167,7 +244,8 @@ class _FormularioRecetaState extends State<FormularioReceta> {
       ),
       const SizedBox(height: 8),
       const Text(
-        'La receta se usa para revisar compatibilidad. Si registras la solicitud, se guarda con el folio para la revisión profesional.',
+        'La diferencia entre ojos se calcula sola. El eje y la distancia pupilar se guardan para la revisión profesional; el modelo no los usa para elegir.',
+        style: TextStyle(fontSize: 12),
       ),
     ],
   );

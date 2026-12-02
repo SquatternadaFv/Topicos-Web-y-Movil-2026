@@ -83,7 +83,7 @@
     "version": "1.0",
     "audiencia": "publica",
     "activo": true,
-    "contenido": "Primero se solicita una recomendación y después se confirma el registro. La confirmación devuelve un folio UUID que permite consultar la solicitud. La consulta de estado se obtiene de la base de datos y no de este documento. El prototipo registra solicitudes, pero no procesa pagos, no fabrica lentes ni programa entregas o retiros. Tener un folio registrado no prueba que un producto esté listo para recoger. El asistente puede consultar el estado guardado cuando recibe el folio; nunca debe inventar una fecha de entrega o una cita."
+    "contenido": "Primero se solicita una recomendación, después se inicia sesión y se confirma el pedido. La confirmación devuelve un folio UUID; el pedido queda pendiente de pago hasta completar el pago simulado. La consulta de estado se obtiene de la base de datos y no de este documento. El prototipo no fabrica lentes ni programa entregas o retiros. Tener un folio no prueba que un producto esté listo para recoger. El asistente puede consultar el estado guardado cuando recibe el folio; nunca debe inventar una fecha de entrega o una cita."
   },
   {
     "id": "cuidados",
@@ -107,7 +107,7 @@
     "version": "1.0",
     "audiencia": "publica",
     "activo": true,
-    "contenido": "Una solicitud de demostración guarda el perfil de rutina y su resultado en SQLite. La captura opcional de receta se usa durante la consulta y queda fuera de las solicitudes. El chat usa Ollama local y conserva el historial visible en la pantalla; Django no guarda las conversaciones. El folio identifica una solicitud. Para manejo de datos clínicos se requieren controles adicionales de identidad y autorización."
+    "contenido": "Un pedido guarda en SQLite el perfil de rutina, la receta si se capturó, el resultado y la cuenta que lo hizo. Solo esa cuenta ve el perfil, la receta y el pago; con el folio, otra persona consulta únicamente estado, paquete, total y fecha. La contraseña se guarda solo como hash. El chat usa Ollama en el servidor y conserva el historial visible en la pantalla; Django no guarda las conversaciones. Es una demostración: para manejo de datos clínicos se requieren controles adicionales."
   },
   {
     "id": "horario",
@@ -123,7 +123,7 @@
     "version": "1.0",
     "audiencia": "publica",
     "activo": true,
-    "contenido": "Esta demostración no procesa pagos con tarjeta, efectivo ni transferencia. Registrar una solicitud guarda la elección y un total confirmado, pero no realiza un cobro. No existe una pasarela de pago ni se han aprobado métodos de pago de una tienda real. Para consultar lo registrado usa tu folio; para cambiar el perfil pide una recomendación nueva y revisa el resultado antes de confirmar."
+    "contenido": "El pedido se paga dentro de la app con una pasarela simulada: no se mueve dinero y solo acepta tarjetas de prueba. Los pagos con efectivo o transferencia no están disponibles. No escribas una tarjeta real. Si la tarjeta de prueba se aprueba, el pedido cambia a confirmado, o a pendiente de revisión cuando incluye una receta. Si se rechaza, el pedido conserva su folio y puedes intentar de nuevo desde tu cuenta. El servidor fija el total; nunca guarda el número completo, la vigencia ni el CVV."
   },
   {
     "id": "tratamiento_antirreflejante",

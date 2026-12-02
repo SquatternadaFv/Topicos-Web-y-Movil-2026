@@ -14,6 +14,7 @@ fi
 if [ -n "${SPACE_HOST:-}" ]; then
   export DJANGO_ALLOWED_HOSTS="${DJANGO_ALLOWED_HOSTS:-$SPACE_HOST,localhost,127.0.0.1}"
   export DJANGO_CSRF_TRUSTED_ORIGINS="${DJANGO_CSRF_TRUSTED_ORIGINS:-https://$SPACE_HOST}"
+  export OPTICA_URL_PUBLICA="${OPTICA_URL_PUBLICA:-https://$SPACE_HOST}"
 fi
 
 case "${OPTICA_LLM_URL:-http://127.0.0.1:11434/api/chat}" in

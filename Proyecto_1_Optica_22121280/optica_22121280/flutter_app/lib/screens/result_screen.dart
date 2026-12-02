@@ -3,7 +3,8 @@ import 'package:uuid/uuid.dart';
 import '../data/api_client.dart';
 import '../models/models.dart';
 import '../widgets/common.dart';
-import 'order_screen.dart';
+import 'account_screen.dart';
+import 'payment_screen.dart';
 
 class RecommendationView extends StatelessWidget {
   final Recomendacion result;
@@ -42,13 +43,18 @@ class RecommendationView extends StatelessWidget {
         ),
         for (final ojo in const ['od', 'oi'])
           Text(
-            '${ojo.toUpperCase()} · Esfera ${receta[ojo]['esfera']} D · '
-            'Cilindro ${receta[ojo]['cilindro']} D · '
-            'Eje ${receta[ojo]['eje'] == null ? '—' : "${receta[ojo]['eje']}°"} · '
-            'Adición ${receta[ojo]['adicion']} D',
+            '${ojo.toUpperCase()} · Esfera ${numero(receta[ojo]['esfera'])} D · '
+            'Cilindro ${numero(receta[ojo]['cilindro'])} D · '
+            'Eje ${receta[ojo]['eje'] == null ? '—' : "${numero(receta[ojo]['eje'])}°"} · '
+            'Adición ${numero(receta[ojo]['adicion'])} D',
           ),
-        if (receta['dp'] != null) Text('DP binocular ${receta['dp']} mm'),
+        if (receta['dp'] != null)
+          Text('DP binocular ${numero(receta['dp'])} mm'),
         const SizedBox(height: 12),
+      ],
+      if (result.variables case final Json v) ...[
+        VariablesModelo(v),
+        const SizedBox(height: 16),
       ],
       Wrap(
         spacing: 8,
@@ -153,6 +159,75 @@ class RecommendationView extends StatelessWidget {
   );
 }
 
+/// Las 15 variables con las que predijo el modelo, tal como las calculó el servidor.
+class VariablesModelo extends StatelessWidget {
+  final Json v;
+  const VariablesModelo(this.v, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    String d(String campo) => (v[campo] as num).toStringAsFixed(2);
+    TableRow fila(String nombre, String od, String oi) => TableRow(
+      children: [
+        for (final texto in [nombre, od, oi])
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text(texto),
+          ),
+      ],
+    );
+    return Card(
+      elevation: 0,
+      color: Colors.white,
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Lo que analizó el modelo',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+            ),
+            const SizedBox(height: 10),
+            if (v['con_receta'] == 1) ...[
+              Table(
+                columnWidths: const {0: FlexColumnWidth(2)},
+                children: [
+                  fila('Dioptrías', 'OD', 'OI'),
+                  for (final (nombre, campo) in const [
+                    ('Miopía', 'miopia'),
+                    ('Hipermetropía', 'hipermetropia'),
+                    ('Astigmatismo', 'astigmatismo'),
+                    ('Adición', 'adicion'),
+                  ])
+                    fila(nombre, d('od_$campo'), d('oi_$campo')),
+                ],
+              ),
+              Text('Diferencia entre ojos: ${d('diferencia_ojos')} D'),
+            ] else
+              const Text('Sin graduación'),
+            const SizedBox(height: 6),
+            Text(
+              'Pantalla ${numero(v['horas_pantalla'])} h · Exterior ${numero(v['horas_exterior'])} h · '
+              'Uso ${v['uso_principal']} · Presupuesto \$${numero(v['presupuesto'])} · '
+              'Fotocromático ${v['prefiere_fotocromatico'] == true ? 'sí' : 'no'}',
+            ),
+            if (v['con_receta'] == 1)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'Miopía e hipermetropía se miden en el meridiano más fuerte, así que incluyen el cilindro.',
+                  style: TextStyle(fontSize: 12, color: Colors.black54),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ResultScreen extends StatefulWidget {
   final ApiClient api;
   final Recomendacion recommendation;
@@ -170,27 +245,14 @@ class _ResultScreenState extends State<ResultScreen> {
   bool loading = false;
   String? error;
   Future<void> confirm() async {
-    final accepted = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Registrar solicitud'),
-        content: const Text(
-          'Confirma tu solicitud con el precio y la disponibilidad vigentes. Recibirás un folio para consultarla después. No se realizará ningún cobro.',
+    if (widget.api.cuenta.value == null) {
+      final entro = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute<bool>(
+          builder: (_) => LoginScreen(api: widget.api, paraComprar: true),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Volver'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Confirmar registro'),
-          ),
-        ],
-      ),
-    );
-    if (accepted != true || !mounted) {
-      return;
+      );
+      if (entro != true || !mounted) return;
     }
     setState(() {
       loading = true;
@@ -207,7 +269,7 @@ class _ResultScreenState extends State<ResultScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => OrderDetailScreen(order: order, justCreated: true),
+          builder: (_) => PaymentScreen(api: widget.api, order: order),
         ),
       );
     } catch (e) {
@@ -242,7 +304,7 @@ class _ResultScreenState extends State<ResultScreen> {
                 leading: Icon(Icons.fact_check_outlined),
                 title: Text('Revisión profesional'),
                 subtitle: Text(
-                  'Al registrarla, la solicitud queda pendiente de revisión: el profesional confirma diseño, montaje y rangos del proveedor antes de cotizar en firme.',
+                  'Después del pago simulado, el pedido queda pendiente de revisión: el profesional confirma diseño, montaje y rangos del proveedor.',
                 ),
               ),
             FilledButton.icon(
@@ -255,9 +317,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     )
                   : const Icon(Icons.check),
               label: Text(
-                loading
-                    ? 'Registrando…'
-                    : 'Registrar solicitud y obtener folio',
+                loading ? 'Generando tu pedido…' : 'Generar pedido y pagar',
               ),
             ),
             const SizedBox(height: 24),

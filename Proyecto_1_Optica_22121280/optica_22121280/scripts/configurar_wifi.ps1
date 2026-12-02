@@ -1,4 +1,4 @@
-param([string]$Ip, [int]$Port = 8001, [string]$ProjectRoot)
+﻿param([string]$Ip, [int]$Port = 8001, [string]$ProjectRoot)
 $ErrorActionPreference = 'Stop'
 $taskRoot = if ($ProjectRoot) { $ProjectRoot } else { Split-Path -Parent $PSScriptRoot }
 $taskLogs = Join-Path $taskRoot '.logs'
@@ -22,11 +22,9 @@ try {
         throw 'El puerto indicado no corresponde al acceso Python de Lúmina. Inicia INICIAR_WIFI primero.'
     }
     $taskRuleName = "Lumina-WiFi-$Port"
-    $taskRule = Get-NetFirewallRule -Name $taskRuleName -ErrorAction SilentlyContinue
-    if ($taskRule) {
-        Set-NetFirewallRule -Name $taskRuleName -Enabled True -Direction Inbound -Action Allow -Profile $taskProfileName -Protocol TCP -LocalPort $Port -LocalAddress $Ip -RemoteAddress LocalSubnet -InterfaceAlias $taskAddress.InterfaceAlias -Program $taskProgram | Out-Null
-    } else {
-        New-NetFirewallRule -Name $taskRuleName -DisplayName "Lúmina Wi-Fi API local $Port" -Description 'Solo la API de demostración, esta interfaz Wi-Fi, esta IP y clientes de la subred local.' -Enabled True -Direction Inbound -Action Allow -Protocol TCP -LocalPort $Port -LocalAddress $Ip -RemoteAddress LocalSubnet -InterfaceAlias $taskAddress.InterfaceAlias -Profile $taskProfileName -Program $taskProgram | Out-Null
+    foreach ($taskPort in @(@{ Name = $taskRuleName; Protocol = 'TCP'; Number = $Port }, @{ Name = "Lumina-Busqueda-8765"; Protocol = 'UDP'; Number = 8765 })) {
+        Get-NetFirewallRule -Name $taskPort.Name -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+        New-NetFirewallRule -Name $taskPort.Name -DisplayName "Lúmina Wi-Fi $($taskPort.Protocol) $($taskPort.Number)" -Description 'API de demostración y búsqueda automática, solo para la subred local.' -Enabled True -Direction Inbound -Action Allow -Protocol $taskPort.Protocol -LocalPort $taskPort.Number -RemoteAddress LocalSubnet -InterfaceAlias $taskAddress.InterfaceAlias -Profile $taskProfileName -Program $taskProgram | Out-Null
     }
     [ordered]@{ ok = $true; name = $taskRuleName; ip = $Ip; port = $Port; interface = $taskAddress.InterfaceAlias; profile = $taskProfileName; remote = 'LocalSubnet'; program = $taskProgram } | ConvertTo-Json | Set-Content -LiteralPath $taskReceipt -Encoding UTF8
     Write-Output "Lúmina Wi-Fi autorizada en http://${Ip}:$Port, solo para la subred local."

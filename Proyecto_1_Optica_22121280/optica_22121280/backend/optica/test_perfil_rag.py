@@ -6,7 +6,7 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 
 from .models import Orden, Paquete
-from .tests import PERFIL
+from .tests import PERFIL, ConSesion
 
 RECETA = {
     'od': {'esfera': -6, 'cilindro': -2, 'eje': 90},
@@ -15,7 +15,10 @@ RECETA = {
 }
 
 
-class PerfilOpticoTests(TestCase):
+class PerfilOpticoTests(ConSesion, TestCase):
+    def setUp(self):
+        self.iniciar_sesion()
+
     @classmethod
     def setUpTestData(cls):
         call_command('sembrar_demo', verbosity=0)
@@ -67,7 +70,7 @@ class PerfilOpticoTests(TestCase):
         r = self.post('ordenes', entrada, HTTP_IDEMPOTENCY_KEY=clave)
         self.assertEqual(r.status_code, 201, r.content)
         orden = r.json()
-        self.assertEqual(orden['estado'], 'pendiente de revisión')
+        self.assertEqual(orden['estado'], 'pendiente de pago')
         self.assertTrue(orden['recomendacion']['requiere_revision_profesional'])
         self.assertEqual(orden['recomendacion']['paquete']['ficha_optica']['tipo'], 'Progresivo')
         self.assertEqual(orden['entradas']['receta']['od']['adicion'], 1.5)

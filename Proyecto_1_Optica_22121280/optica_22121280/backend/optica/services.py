@@ -3,9 +3,10 @@ from django.db import transaction, IntegrityError
 from .repositories import CatalogoRepository, OrdenRepository
 from .recomendador import obtener_recomendador
 from .reglas import motivos_descarte
+from .pagos import PENDIENTE_PAGO, pago_json
+from .receta import caracteristicas
 from .validation import ErrorDominio, validar_entradas
 
-ESTADO_REVISION = 'pendiente de revisión'
 AVISO = 'Orientación comercial académica con datos sintéticos. No determina graduación ni sustituye una valoración profesional.'
 
 def paquete_json(p):
@@ -35,30 +36,41 @@ class OpticaService:
         original = ranking[0]
         corregido = original['codigo'] != elegida['codigo']
         con_receta = bool(entradas.get('receta'))
-        return {'entradas': entradas, 'paquete': paquete_json(catalogo[elegida['codigo']]), 'original': original['codigo'], 'confianza_original': original['probabilidad'], 'confianza': elegida['probabilidad'], 'corregido': corregido, 'motivo': 'Se descartó la primera opción: ' + ' '.join(original['motivos']) if corregido else 'La primera opción del modelo cumple los filtros aplicados.', 'ranking': ranking, 'version_modelo': predictor.version, 'aviso': AVISO, 'requiere_revision_profesional': con_receta}
+        return {'entradas': entradas, 'paquete': paquete_json(catalogo[elegida['codigo']]), 'original': original['codigo'], 'confianza_original': original['probabilidad'], 'confianza': elegida['probabilidad'], 'corregido': corregido, 'motivo': 'Se descartó la primera opción: ' + ' '.join(original['motivos']) if corregido else 'La primera opción del modelo cumple los filtros aplicados.', 'ranking': ranking, 'variables_modelo': caracteristicas(entradas), 'version_modelo': predictor.version, 'aviso': AVISO, 'requiere_revision_profesional': con_receta}
 
-    def registrar(self, datos, clave):
+    def registrar(self, datos, clave, usuario):
         entradas = validar_entradas(datos)
-        # Con receta la orden también recibe folio, pero queda pendiente de que el profesional
-        # confirme diseño, montaje y rangos del proveedor antes de cotizar en firme.
-        estado = ESTADO_REVISION if entradas.get('receta') else 'registrada'
         previa = self.ordenes.por_clave(clave)
         if previa:
-            if previa.entradas != entradas:
-                raise ErrorDominio('La clave de confirmación ya fue utilizada con otro perfil.', 409)
-            return previa, False
+            return self._repetida(previa, entradas, usuario), False
         # Recalcular aquí impide aceptar precios o recomendaciones manipulados por el cliente.
         try:
             with transaction.atomic():
                 resultado = self.recomendar(entradas)
                 paquete = self.catalogo.obtener(resultado['paquete']['codigo'])
-                orden = self.ordenes.crear(clave_idempotencia=clave, paquete=paquete, entradas=entradas, resultado=resultado, precio_confirmado=paquete.precio, estado=estado)
+                orden = self.ordenes.crear(clave_idempotencia=clave, usuario=usuario, paquete=paquete, entradas=entradas, resultado=resultado, precio_confirmado=paquete.precio, estado=PENDIENTE_PAGO)
                 return orden, True
         except IntegrityError:
             previa = self.ordenes.por_clave(clave)
-            if previa and previa.entradas == entradas:
-                return previa, False
-            raise ErrorDominio('Conflicto al registrar la orden. Reintenta con una clave nueva.', 409)
+            if previa:
+                return self._repetida(previa, entradas, usuario), False
+            raise ErrorDominio('Conflicto al registrar el pedido. Reintenta con una clave nueva.', 409)
 
-def orden_json(o):
-    return {'folio': str(o.folio), 'estado': o.estado, 'creada': o.creada.isoformat(), 'precio_confirmado': str(o.precio_confirmado), 'entradas': o.entradas, 'recomendacion': o.resultado}
+    @staticmethod
+    def _repetida(previa, entradas, usuario):
+        if previa.entradas != entradas or previa.usuario_id != usuario.pk:
+            raise ErrorDominio('La clave de confirmación ya fue utilizada con otro perfil.', 409)
+        return previa
+
+def es_privada(orden, usuario):
+    """Un pedido con cuenta solo se muestra completo a su dueño: puede incluir una receta."""
+    return orden.usuario_id is not None and (usuario is None or orden.usuario_id != usuario.pk)
+
+def orden_resumen(o):
+    return {'folio': str(o.folio), 'estado': o.estado, 'creada': o.creada.isoformat(), 'precio_confirmado': str(o.precio_confirmado),
+            'paquete': {'codigo': o.paquete.codigo, 'nombre': o.resultado['paquete']['nombre']}, 'completa': False}
+
+def orden_json(o, usuario=None):
+    if es_privada(o, usuario):
+        return orden_resumen(o)
+    return {**orden_resumen(o), 'completa': True, 'entradas': o.entradas, 'recomendacion': o.resultado, 'pago': pago_json(o)}

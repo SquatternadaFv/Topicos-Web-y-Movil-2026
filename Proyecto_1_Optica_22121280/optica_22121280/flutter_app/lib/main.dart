@@ -1,23 +1,16 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'data/api_client.dart';
-import 'data/connection_preferences.dart';
+import 'data/localizador.dart';
+import 'models/models.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/order_screen.dart';
 import 'screens/chat_screen.dart';
-import 'screens/connection_dialog.dart';
+import 'screens/account_screen.dart';
 import 'widgets/common.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  String? savedUrl;
-  try {
-    savedUrl = await ConnectionPreferences().loadUrl();
-  } catch (_) {
-    // La configuración de compilación sigue disponible si falla el almacenamiento.
-  }
-  runApp(OpticaApp(api: ApiClient(baseUrl: savedUrl)));
-}
+void main() => runApp(const OpticaApp());
 
 class OpticaApp extends StatelessWidget {
   final ApiClient? api;
@@ -84,20 +77,106 @@ class OpticaApp extends StatelessWidget {
         ),
       ),
     ),
-    home: HomeScreen(api: api),
+    home: api == null ? const Arranque() : HomeScreen(api: api!),
   );
 }
 
+/// Encuentra el servidor, recupera la sesión y abre la app.
+class Arranque extends StatefulWidget {
+  final Localizador? localizador;
+  const Arranque({super.key, this.localizador});
+  @override
+  State<Arranque> createState() => _ArranqueState();
+}
+
+class _ArranqueState extends State<Arranque> {
+  late final localizador = widget.localizador ?? Localizador();
+  ApiClient? api;
+  bool fallo = false;
+
+  @override
+  void initState() {
+    super.initState();
+    conectar();
+  }
+
+  Future<void> conectar() async {
+    final url = await localizador.localizar();
+    Cuenta? cuenta;
+    if (url != null) cuenta = await _recordada(url);
+    if (!mounted) return;
+    setState(() {
+      fallo = url == null;
+      if (url != null) {
+        api = ApiClient(
+          baseUrl: url,
+          cuenta: cuenta,
+          alCambiarCuenta: _recordar,
+          relocalizar: localizador.fija ? null : localizador.localizar,
+        );
+      }
+    });
+  }
+
+  /// La sesión solo se usa con el servidor que la emitió.
+  Future<Cuenta?> _recordada(String url) async {
+    try {
+      final texto = await localizador.leer('sesion');
+      if (texto == null) return null;
+      final datos = jsonDecode(texto) as Json;
+      return datos['servidor'] == ApiClient.normalizeBaseUrl(url)
+          ? Cuenta.fromJson(datos)
+          : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _recordar(Cuenta? cuenta, String servidor) =>
+      localizador.guardar(
+        'sesion',
+        cuenta == null
+            ? null
+            : jsonEncode({...cuenta.toJson(), 'servidor': servidor}),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    if (api != null) return HomeScreen(api: api!);
+    return Scaffold(
+      body: fallo
+          ? ErrorPanel(
+              error:
+                  'No encontramos el servidor de Lúmina. En la PC abre INICIAR_DEMO (o INICIAR_WIFI para usar el teléfono) y reintenta.',
+              retry: () {
+                setState(() => fallo = false);
+                conectar();
+              },
+            )
+          : const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 20),
+                  Text('Conectando con Lúmina…'),
+                ],
+              ),
+            ),
+    );
+  }
+}
+
 class HomeScreen extends StatefulWidget {
-  final ApiClient? api;
-  const HomeScreen({super.key, this.api});
+  final ApiClient api;
+  const HomeScreen({super.key, required this.api});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  late ApiClient api = widget.api ?? ApiClient();
+  ApiClient get api => widget.api;
   late final tabs = TabController(length: 4, vsync: this);
   int selected = 0;
   void select(int index) {
@@ -105,21 +184,10 @@ class _HomeScreenState extends State<HomeScreen>
     setState(() => selected = index);
   }
 
-  Future<void> configureConnection() async {
-    final next = await showDialog<ApiClient>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => ConnectionDialog(currentUrl: api.baseUrl),
-    );
-    if (next == null) return;
-    if (!mounted) {
-      next.dispose();
-      return;
-    }
-    final previous = api;
-    setState(() => api = next);
-    previous.dispose();
-  }
+  void abrirCuenta() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(builder: (_) => AccountScreen(api: api)),
+  );
 
   @override
   void dispose() {
@@ -174,10 +242,15 @@ class _HomeScreenState extends State<HomeScreen>
                 ],
               ),
             ),
-          IconButton(
-            tooltip: 'Conexión',
-            onPressed: configureConnection,
-            icon: const Icon(Icons.wifi_rounded),
+          ValueListenableBuilder<Cuenta?>(
+            valueListenable: api.cuenta,
+            builder: (_, cuenta, _) => IconButton(
+              tooltip: cuenta == null ? 'Iniciar sesión' : 'Mi cuenta',
+              onPressed: abrirCuenta,
+              icon: Icon(
+                cuenta == null ? Icons.person_outline : Icons.person_rounded,
+              ),
+            ),
           ),
           Padding(
             padding: EdgeInsets.only(

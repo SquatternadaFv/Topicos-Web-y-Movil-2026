@@ -1,6 +1,6 @@
 # Actividades y proyectos de Tópicos Web y Móvil
 
-Eduardo Osvaldo Rodríguez Gutiérrez · 22121280. Actividades de los apuntes revisadas al 13/11/2026 y **proyectos 1 y 2 de Lúmina Óptica actualizados el 24/11/2026**, con rediseño web/Android, fotos reales de referencia y configuración móvil/Git revisada. Proyecto 3 y la auditoría con IA local quedan fuera de este avance.
+Eduardo Osvaldo Rodríguez Gutiérrez · 22121280. Actividades de los apuntes revisadas al 13/11/2026 y **proyectos 1 y 2 de Lúmina Óptica actualizados el 02/12/2026** (versión 2.0.0: graduación por ojo, cuentas, pago simulado y apps web, Android y escritorio). Proyecto 3 queda fuera de este avance.
 
 **Lúmina P1 + P2:** [empieza aquí](Proyecto_1_Optica_22121280/EMPIEZA_AQUI.md), [arquitectura y patrones](Proyecto_1_Optica_22121280/optica_22121280/docs/ANALISIS_PATRONES_P1_P2.md), [matriz de requisitos](Proyecto_1_Optica_22121280/optica_22121280/docs/MATRIZ_PROYECTOS_1_Y_2.md), [despliegue](Proyecto_1_Optica_22121280/optica_22121280/docs/DESPLIEGUE.md) e [instrucciones Android](Proyecto_1_Optica_22121280/optica_22121280/entrega_android/LEEME.md). Actividades de diciembre: [GitHub Actions](actividades/github-actions/22121280_rodriguez.md) y [auditoría con IA](actividades/auditoria-ia/22121280_rodriguez.md).
 

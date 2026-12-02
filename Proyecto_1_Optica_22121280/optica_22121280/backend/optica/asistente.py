@@ -53,8 +53,8 @@ def _limite(resultado, intencion, respuesta, fuentes=()):
 
 
 class AsistenteService(ConsultasOptica):
-    def responder(self, datos):
-        actual = super().responder(datos)
+    def responder(self, datos, usuario=None):
+        actual = super().responder(datos, usuario)
         pregunta = datos['mensaje'].strip()
         texto = texto_simple(pregunta).strip('¿?¡!')
         contexto = actual['contexto']

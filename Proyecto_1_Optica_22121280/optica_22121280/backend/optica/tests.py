@@ -1,13 +1,24 @@
 import json
 import uuid
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.core.management import call_command
+from .cuentas import abrir_sesion
 from .models import Orden, Paquete
 from .services import OpticaService
 
 PERFIL = {'horas_pantalla': 8, 'horas_exterior': 1, 'presupuesto': 700, 'uso_principal': 'oficina', 'prefiere_fotocromatico': False}
 
-class FlujoTests(TestCase):
+class ConSesion:
+    """Da a self.client la sesión de un comprador, como la app al iniciar sesión."""
+    def iniciar_sesion(self):
+        usuario = get_user_model().objects.create_user('cliente@example.com', 'cliente@example.com')
+        self.client.defaults['HTTP_AUTHORIZATION'] = 'Bearer ' + abrir_sesion(usuario)['token']
+
+class FlujoTests(ConSesion, TestCase):
+    def setUp(self):
+        self.iniciar_sesion()
+
     @classmethod
     def setUpTestData(cls):
         call_command('sembrar_demo', verbosity=0)

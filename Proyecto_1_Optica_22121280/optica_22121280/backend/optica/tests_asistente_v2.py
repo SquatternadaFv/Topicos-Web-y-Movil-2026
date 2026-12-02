@@ -4,11 +4,13 @@ from unittest.mock import patch
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from .models import Paquete, Orden
-from .tests import PERFIL
+from .tests import PERFIL, ConSesion
 
 
 @override_settings(OPTICA_LLM_LOCAL=False)
-class AsistenteV2Tests(TestCase):
+class AsistenteV2Tests(ConSesion, TestCase):
+    def setUp(self): self.iniciar_sesion()
+
     @classmethod
     def setUpTestData(cls): call_command('sembrar_demo', verbosity=0)
 
@@ -132,4 +134,5 @@ class AsistenteV2Tests(TestCase):
         r = self.ask('Puedo pagar con tarjeta').json()
         self.assertEqual(r['intencion'], 'politicas')
         self.assertEqual(r['fuentes'][0]['id'], 'pagos')
-        self.assertIn('no procesa pagos', r['respuesta'])
+        self.assertIn('simulada', r['respuesta'])
+        self.assertIn('no se mueve dinero', r['respuesta'])

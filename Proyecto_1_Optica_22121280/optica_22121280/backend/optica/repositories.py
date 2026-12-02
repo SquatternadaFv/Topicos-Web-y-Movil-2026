@@ -1,4 +1,4 @@
-"""Único borde de persistencia usado por los servicios de negocio."""
+"""Borde de persistencia del catálogo y de los pedidos."""
 from .models import Paquete, Orden
 from django.db.models import Q
 
@@ -19,6 +19,9 @@ class OrdenRepository:
 
     def por_folio(self, folio):
         return Orden.objects.select_related('paquete').filter(folio=folio).first()
+
+    def de_usuario(self, usuario):
+        return list(Orden.objects.select_related('paquete').filter(usuario=usuario)[:50])
 
     def crear(self, **datos):
         return Orden.objects.create(**datos)

@@ -1,382 +1,171 @@
 # Lúmina Óptica · Proyectos 1 y 2 individuales
 
-**Lúmina 1.5.0 (01/12/2026).** Receta óptica por ojo que también termina en folio (estado «pendiente de revisión»), diez paquetes de demostración, asistente con LLM + RAG (Llama 3.2 en Ollama) que busca por graduación, y despliegue en un solo contenedor. [Funcionamiento](docs/RECETA_Y_ASISTENTE.md) · [patrones](docs/ANALISIS_PATRONES_P1_P2.md) · [matriz P1/P2](docs/MATRIZ_PROYECTOS_1_Y_2.md) · [despliegue](docs/DESPLIEGUE.md) · [capturas 1.5.0](evidencias/2026-12-01/)
+**Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**
+Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia
+Tópicos Selectos de Tecnologías Web y Móvil · **Versión 2.0.0 (02/12/2026)**
 
-**Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**  
-Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia  
-Tópicos Selectos de Tecnologías Web y Móvil · Entrega de análisis: 12 de noviembre de 2026
+Lúmina recomienda un **paquete de lentes** a partir de la graduación de cada ojo, la rutina y el presupuesto; muestra qué decidió el modelo y qué corrigieron las reglas; genera el pedido con folio y lo cobra con una **pasarela simulada**. Un asistente responde sobre productos, folios y óptica general. Es un monolito Django + SQLite con una sola app Flutter para **web, Android, Windows y Linux**.
 
-Sistema académico que recomienda un **paquete de lentes y tratamientos comerciales**, muestra cómo intervienen el modelo y las reglas, y registra una solicitud con folio. Está construido con Django + SQLite y Flutter. La asignación corresponde a la fila 23 de [Proyectos Flutter (progresivos)](https://ealcaraz85.github.io/topicoswebmobil/#orgcb3827a), consultada el 10/11/2026.
-
-**Revisión conjunta del 17/11/2026:** P1 se conserva y P2 añade un asistente entrenado dentro de la misma aplicación. Consulta la [matriz conjunta](docs/MATRIZ_PROYECTOS_1_Y_2.md), el [análisis de patrones de dos páginas](docs/ANALISIS_PATRONES_P1_P2.pdf) y la [validación de esa fecha](evidencias/VALIDACION_P1_P2_2026-11-17.md). Los informes `Avance_Analisis_22121280.pdf` y `Analisis_Patrones_22121280.pdf` son los antecedentes de P1.
-
-## Configuración móvil y Git: apuntes actualizados el 24/11/2026
-
-Se revisaron los apartados nuevos [De Flutter web al celular](https://ealcaraz85.github.io/topicoswebmobil/#org6a74d56), [Actualizar la app con Git](https://ealcaraz85.github.io/topicoswebmobil/#org0999286) y las indicaciones de [desarrollo con IA](https://ealcaraz85.github.io/topicoswebmobil/#orgb12d96e). La revisión cubre configuración, reproducción y documentación de Lúmina P1/P2; la auditoría con IA local se realizó el 01/12/2026 ([informe](../../actividades/auditoria-ia/22121280_rodriguez.md)). No se presenta como implementación del proyecto de equipo P3.
-
-| Indicación de los apuntes | Estado de Lúmina |
+| Para revisar | Documento |
 |---|---|
-| Mismo cliente para web y Android | `flutter_app/lib/` compartido; Django, modelos y corpus permanecen en el servidor |
-| Flutter estable, SDK Android, licencias y dispositivo | Flutter 3.47.9 stable / Dart 3.13.7; SDK 36, JDK de Android Studio y realme RMX3760 detectados. Se instalaron las Command-line Tools 23; `flutter doctor -v` ya marca Android en verde y licencias aceptadas |
-| Dirección de API configurable | `ApiClient.defaultUrl` usa `String.fromEnvironment('API_BASE_URL')`; equivale al nombre ilustrativo `API_BASE` de los apuntes |
-| Permiso de Internet y HTTP de laboratorio | INTERNET en el manifest principal; cleartext únicamente en `src/debug/AndroidManifest.xml`. Release requiere una API HTTPS |
-| APK instalable que habla con la API | APK debug con firma verificada, catálogo, recomendación, folio y chat comprobados en esta PC y teléfono. Los apuntes permiten explícitamente debug para demostrar en el salón |
-| Código, lockfile, Android y assets en Git | Incluidos; fuentes y fotografías locales también. Se excluyen compilaciones, `.dart_tool`, configuración de SDK, `.env`, claves y keystores |
-| Versión identificable del avance | `pubspec.yaml`: **1.1.0+2**; Android usa esos valores como versionName/versionCode |
-| Mismo historial para web y móvil | Avance publicado en `main` y en `revision-movil-2026-11-24`. Se conserva el historial anterior |
+| Requisitos de P1 y P2 y su evidencia | [docs/MATRIZ_PROYECTOS_1_Y_2.md](docs/MATRIZ_PROYECTOS_1_Y_2.md) |
+| Análisis de patrones web y móvil (2 páginas) | [PDF](docs/ANALISIS_PATRONES_P1_P2.pdf) · [fuente](docs/ANALISIS_PATRONES_P1_P2.md) |
+| Receta, modelo y asistente por dentro | [docs/RECETA_Y_ASISTENTE.md](docs/RECETA_Y_ASISTENTE.md) · [docs/ASISTENTE_V2.md](docs/ASISTENTE_V2.md) |
+| Capturas de esta versión (Chrome y Android) | [evidencias/2026-12-02](evidencias/2026-12-02/) |
+| Acceso con Google | [docs/GOOGLE.md](docs/GOOGLE.md) |
+| Android y Wi-Fi | [entrega_android/LEEME.md](entrega_android/LEEME.md) · [entrega_android/WIFI.md](entrega_android/WIFI.md) |
+| Despliegue en un contenedor | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
 
-La advertencia restante de doctor corresponde a Visual Studio para aplicaciones **Windows de escritorio**; no es requisito para web o Android. El paquete de herramientas se obtuvo del índice oficial de Google y se verificó contra su checksum. La descarga actual de los apuntes devolvió HTTP 200, `Last-Modified: 24/11/2026 04:44:58 GMT` y SHA-256 `6a170f78801f94c4219577584fbbaeec7243b1a6d2a95187b5e827fbad29ca7d`.
+## Qué cambia en la 2.0.0
 
-### URL por destino
-
-| Destino | `--dart-define=API_BASE_URL=...` | Backend |
-|---|---|---|
-| Chrome en esta PC | `http://127.0.0.1:8000/api` | Django local |
-| Emulador sin túnel | `http://10.0.2.2:8000/api` | Django accesible desde el emulador |
-| Teléfono por USB, método usado aquí | `http://127.0.0.1:8000/api` más `adb reverse tcp:8000 tcp:8000` | Django local; mantener USB y backend activos |
-| Teléfono por Wi-Fi | `http://IP_DE_LA_PC:8000/api` | `runserver 0.0.0.0:8000`, `DJANGO_ALLOWED_HOSTS` con esa IP y acceso de red permitido |
-| Release | `https://TU_API/api` | API HTTPS accesible; no usar el backend HTTP local con este artefacto |
-
-El túnel ADB es la razón por la que localhost funciona en la APK instalada; sin túnel debe cambiarse la URL. El nombre de la constante puede diferir del ejemplo del profesor; deben coincidir `--dart-define` y `String.fromEnvironment`.
-
-### Actualizar desde Git y reconstruir
-
-Ejecuta Git desde la raíz **Topicos-Web-y-Movil-2026**, donde está el remoto `origin`. Esta copia antigua también contiene un `.git` interno sin remoto, con un historial del 11/11. Windows impidió moverlo; se conserva intacto. Dentro de la carpeta de Lúmina usa `GIT_LUMINA.cmd status`, `GIT_LUMINA.cmd log` o `git -C RUTA_DEL_REPOSITORIO_PRINCIPAL ...` para evitar consultar ese historial antiguo. El `.git` interno no se distribuye al clonar el repositorio principal.
-
-```powershell
-# Desde Topicos-Web-y-Movil-2026, con el trabajo local previamente guardado:
-git status
-git fetch origin
-git switch main
-git pull --ff-only
-cd Proyecto_1_Optica_22121280/optica_22121280/flutter_app
-flutter pub get
-flutter analyze
-flutter test
-
-# Demostración local por USB; permite HTTP solo en debug:
-flutter build apk --debug --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
-adb reverse tcp:8000 tcp:8000
-
-# Empaquetado release, cuando exista una API HTTPS:
-flutter build apk --release --dart-define=API_BASE_URL=https://TU_API/api
-```
-
-`flutter clean` es opcional y se reserva para problemas de caché. `pubspec.lock` se conserva en Git. El avance está [publicado en main](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/tree/main) y también en `revision-movil-2026-11-24`; `git pull --ff-only` permite traerlo al repositorio actualizado. La [entrega Android 1.1.0+2](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases/tag/lumina-p1-p2-v1.1.0-2026-11-24) adjunta APK, SHA-256 y manifiesto. La entrega del 17/11 se conserva como antecedente.
-
-Se comprobó un clon nuevo del commit **`0bdbeba`**: dependencias resueltas con `flutter pub get --offline`, `flutter analyze` sin avisos, once pruebas aprobadas y APK debug 1.1.0+2 compilada. Esa APK, no una copia de la build anterior, se instaló con `adb install -r` en el realme; Android confirmó versionName 1.1.0, versionCode 2 y el túnel al puerto 8000. Los comandos y resultados están en [validacion_clon.json](evidencias/2026-11-24/configuracion/validacion_clon.json) y [telefono_1_1_0.json](evidencias/2026-11-24/configuracion/telefono_1_1_0.json). El JSON de entrega incluye commit de origen, versión y SHA-256 para identificar el binario.
-
-También terminó correctamente `flutter build apk --release` desde ese clon (50.8 MB). Esta fue una comprobación de empaquetado con la dirección HTTPS reservada `https://example.invalid/api`; no es un servidor de Lúmina ni una release conectada a una API desplegada. No se instaló ese binario. La demostración funcional permanece en la APK debug con backend local, admitida por los apuntes. El clon terminó sin cambios en los archivos versionados.
-
-### Uso de IA en este avance
-
-Se usaron asistentes de IA (**OpenAI Codex** y **Claude Code**) para generar y revisar código, pruebas, rediseño, despliegue y documentación a partir de las decisiones del estudiante, como permite el apartado [Desarrollar el mismo proyecto con IA](https://ealcaraz85.github.io/topicoswebmobil/#orgbe84188). La auditoría de diciembre usó modelos locales en Ollama.
-
-Lo propio del dominio está en `ml/` y `backend/optica/modelo/`: generadores de perfiles e intenciones, entrenamiento scikit-learn, métricas y artefactos. Los datos son sintéticos, no de clientes reales. Cada cambio se verificó ejecutando pruebas y la app (ver `evidencias/`). El flujo perfil → API → modelo/reglas → JSON → pantalla y las limitaciones del dataset están documentados para poder explicarlos.
-
-**Última auditoría:** 01/12/2026 · Ollama local con `llama3.2` y `qwen2.5-coder:7b` · 4 hallazgos corregidos el mismo día (clave de desarrollo con `DEBUG=0`, CI web sin pruebas, receta sin folio y análisis de patrones desactualizado) y 1 aceptado (URL base del APK). [Informe](../../actividades/auditoria-ia/22121280_rodriguez.md)
-
-## Rediseño web y Android · 24/11/2026
-
-La interfaz comparte una paleta marfil, ciruela y lavanda, portada editorial con fotografías reales de lentes, catálogo adaptable, navegación superior en escritorio e inferior en móvil. Se retiró la referencia P1/P2 del encabezado visible. Formulario, folio y asistente conservan la API existente. Las fuentes Roboto y su licencia se incluyen en `flutter_app/assets/fonts/`; la compilación web usa `--no-web-resources-cdn` para servir también CanvasKit localmente.
-
-Se mantienen los cuatro paquetes: la consigna pide catálogo coherente, listado, detalle y búsqueda, sin establecer un mínimo de productos. Las cinco fotos se incluyen como assets locales en `flutter_app/assets/images/` y funcionan sin descargar imágenes durante el uso. Son referencias visuales de armazones; no acreditan tratamientos ópticos ni equivalen a inventario real.
-
-Fotos utilizadas bajo la [licencia de Pexels](https://www.pexels.com/license/): [Esencial, Pixabay](https://www.pexels.com/photo/gold-framed-eye-glasses-53177/), [Claridad, Saliem Moeslan](https://www.pexels.com/photo/close-up-shot-of-a-pair-of-eyeglasses-13430489/), [Transición, Evgeniy Alekseyev](https://www.pexels.com/photo/a-close-up-shot-of-an-eyeglasses-on-white-surface-7357976/), [Integral, Curtis Adams](https://www.pexels.com/photo/close-up-of-eyeglasses-17246017/) y [portada, Evgeniy Alekseyev](https://www.pexels.com/photo/eyeglasses-in-close-up-shot-7357970/). `assets/images/sources.json` conserva fuentes, autores, fecha y enlaces de descarga.
-
-Para verlo, ejecuta `INICIAR_DEMO.cmd`. El APK actualizado se genera localmente en `entrega_android/Lumina-Optica-P1-P2.apk` y está adjunto a la entrega 1.1.0+2 del 24/11. Las capturas del rediseño y el recorrido real se guardan en `evidencias/2026-11-24/`. Se ejecutaron 11 pruebas Flutter, incluida navegación a 320, 390, 900 y 1440 px, y el recorrido Chrome con catálogo, recomendación, registro, consulta de folio y asistente.
-
-**Cuentas y pagos según la consigna:** en la copia de los apuntes consultada el 17/11, los apartados [P1](https://ealcaraz85.github.io/topicoswebmobil/#orgd85c21d) y [P2](https://ealcaraz85.github.io/topicoswebmobil/#orga05f98b) no enumeran registro/inicio de sesión de usuarios. P1 pide registrar la operación con folio y añade la consulta GET por folio; P2 conserva esa búsqueda y la integra con el asistente. «Registrar la operación» significa guardar una solicitud, no crear una cuenta. La [consideración final de P3](https://ealcaraz85.github.io/topicoswebmobil/#org6560959) aclara expresamente: «No se pide publicar en tiendas ni pagos reales». El seguimiento por folio no necesita una pasarela de pagos. Esto describe el texto disponible, sin asumir instrucciones verbales posteriores.
-
-## En tu computadora, después de esta revisión
-
-La revisión del 11/11/2026 parte del código y los documentos que ya estaban en esta carpeta. Se contrastaron con el apartado original del curso y se preparó un entorno Python 3.12 separado: `optica_22121280/.venv` (el entorno de la carpeta superior sigue usando Python 3.15). Flutter está en `C:\dev\flutter`; puedes usar su ruta completa si `flutter` no aparece en PATH.
-
-Abre **INICIAR_DEMO.cmd** para iniciar la API y la versión web compilada en `http://127.0.0.1:5173`. Mantén abierta su terminal y usa Ctrl+C para detener ambos procesos. Este acceso requiere `.venv` y `flutter_app/build/web`, preparados en este equipo; un ZIP de código no lleva entornos de Python ni SDK. En otro equipo sigue la instalación completa de abajo y compila Flutter antes de usarlo.
-
-El informe tiene también fuente editable en [docs/AVANCE_ANALISIS.md](docs/AVANCE_ANALISIS.md). La relación detallada con los apartados originales está en [docs/RELACION_APUNTES.md](docs/RELACION_APUNTES.md). El registro de esta revisión está en [evidencias/VALIDACION_LOCAL_2026-11-11.md](evidencias/VALIDACION_LOCAL_2026-11-11.md); `VALIDACION.md` documenta la construcción anterior.
+- **Formulario con las variables del modelo:** miopía o hipermetropía, astigmatismo, eje y adición por ojo, distancia pupilar, horas de pantalla y exterior, uso, presupuesto y fotocromático. El resultado muestra las 15 variables que recibió el árbol.
+- **Sin IP manual:** la app encuentra sola al servidor (última dirección que funcionó, esta PC o el cable USB, y después la Wi-Fi). `--dart-define=API_BASE_URL` sigue disponible para fijar un servidor.
+- **Cuentas:** registro, inicio de sesión, «Mis pedidos» y acceso opcional con Google. Comprar exige sesión; recomendar, buscar y preguntar no.
+- **Pago simulado:** el pedido nace «pendiente de pago» con folio y pasa a «confirmado», o a «pendiente de revisión» si lleva receta. No se mueve dinero ni se guarda la tarjeta.
+- **Escritorio:** proyectos Windows y Linux, que se compilan en GitHub Actions.
 
 ## Qué recomienda frente al ejemplo de clase
 
-El ejemplo del curso recomienda medios de transporte a partir de distancia, peso y contexto de envío. Esta adaptación utiliza horas de pantalla, horas en exteriores, presupuesto, uso principal y preferencia de fotocromático para sugerir **Esencial, Claridad, Transición o Integral**. Conserva la tubería aprendida: CSV → partición entrenamiento/prueba → preprocesamiento → árbol → `.joblib` → `predict_proba` → reglas → JSON → Flutter → orden con folio. El objetivo es una elección comercial académica: no se determina graduación, diagnóstico ni eficacia clínica.
+El ejemplo del curso predice el medio de transporte de un envío a partir de distancia, peso y contexto. Lúmina conserva la tubería (CSV → partición → preprocesamiento → árbol → `.joblib` → `predict_proba` → reglas → JSON → Flutter → orden con folio) y cambia el dominio: predice cuál de **diez paquetes de lentes** conviene según la graduación, la rutina y las preferencias. Las reglas descartan lo que no se puede vender (presupuesto, disponibilidad, rango de fabricación por ojo, fotocromático obligatorio). Es una elección comercial con datos sintéticos: no calcula graduaciones ni da diagnósticos.
 
-## Alcance
+## Caso donde las reglas corrigen al modelo
 
-- Catálogo con cuatro paquetes, búsqueda por nombre y detalle desde la API.
-- Formulario Flutter con validación local y validación independiente en Django.
-- Recomendación real de un árbol entrenado: original, final, confianza de ambas opciones, ranking, corrección y motivos de descarte.
-- Reglas de presupuesto, disponibilidad y preferencia fotocromática obligatoria.
-- Confirmación con recálculo en el servidor, precio y resultado históricos, folio UUID y consulta por folio.
-- Carga, reintentos, mensajes de error, URL base configurable e idempotencia de confirmación.
-- Admin Django para catálogo y consulta de órdenes. No hay credenciales predefinidas.
+Sin graduación, 9 h de pantalla, 1 h de exterior, oficina y presupuesto de **$1,000**: el árbol propone **Claridad** (100 %), pero cuesta $1,100. `ReglaPresupuesto` la descarta y queda **Esencial** ($650), con 0 % de confianza del modelo. La pantalla lo muestra tal cual: la regla garantiza una restricción, no una probabilidad. Capturas [04](evidencias/2026-12-02/04_recomendacion_corregida_por_reglas.png) y [05](evidencias/2026-12-02/05_ranking_y_motivos.png).
 
-P2 incorpora chat, clasificador TF-IDF + regresión logística entrenado con 160 frases propias, consultas a catálogo/órdenes, explicación histórica por folio y recuperación de seis documentos públicos con fuentes. No hay LLM ni servicio comercial de chat. El asistente dirige al recomendador P1 para decisiones nuevas. Se mantiene el monolito; microservicios/gateway de P3 están fuera de este alcance. Los precios, paquetes, etiquetas y reglas son supuestos de una óptica ficticia, no requisitos clínicos dictados por el docente.
+## Enfoque del asistente
 
-## Estructura
+Un clasificador propio (TF-IDF + regresión logística, 500 frases y 12 intenciones) decide qué quiere la persona. El folio y los productos salen de SQLite; lo óptico se recupera de un corpus con fuentes y Llama 3.2 (Ollama) solo lo redacta. El asistente **no inventa la decisión del recomendador**: para una elección personal abre el formulario o llama a `OpticaService.recomendar`, y para explicar un folio usa el resultado guardado. Sin Ollama responde con las fuentes.
 
-| Carpeta | Responsabilidad |
-|---|---|
-| `backend/config/` | Configuración y entrada de rutas Django |
-| `backend/optica/` | Modelos, API, repositorios, reglas y casos de uso |
-| `backend/optica/modelo/` | Artefacto entrenado incluido |
-| `ml/` | CSV sintético, generación, entrenamiento y métricas |
-| `flutter_app/lib/` | Cliente web/Android: modelos, HTTP, pantallas y widgets |
-| `docs/` | Análisis, guía, trazabilidad y diagramas PNG/SVG/DOT |
-| `evidencias/` | Capturas de flutter_tester con HTTP real y JSON del recorrido |
-| `scripts/` | Prueba HTTP reproducible |
+## Instalar y ejecutar
 
-## Requisitos de desarrollo
-
-- Python **3.12** recomendado, con `pip` y `venv`.
-- Flutter estable con Dart 3.8 o superior. Se verificó con Flutter 3.47.9 / Dart 3.13.7.
-- Chrome o Edge para la ejecución web. Android Studio + SDK/emulador solo si ejecutarás Android.
-- Acceso a Internet en la primera instalación de dependencias.
-
-Comprueba en PowerShell:
-
-```powershell
-python --version
-python -m pip --version
-flutter --version
-flutter doctor
-```
-
-Si `python` o `py` no se reconocen, instala Python desde [python.org](https://www.python.org/downloads/windows/), habilita **Add python.exe to PATH** y abre una terminal nueva. En una PC con instalación restringida usa tu equipo personal o solicita la instalación al responsable. Flutter se instala siguiendo [la guía oficial](https://docs.flutter.dev/install); añade `flutter\bin` a PATH. No basta con instalar las extensiones de VS Code.
-
-## Inicio rápido en Windows: backend
-
-Descomprime el ZIP en una ruta corta como `C:\Proyectos\optica_22121280`. Abre esa carpeta en VS Code. Los comandos siguientes parten de la raíz que contiene `backend`, `ml` y `flutter_app`.
+Requisitos: Python **3.12**, Flutter **3.47.9** (Dart 3.13), Chrome o Edge; Android Studio/SDK para el APK; [Ollama](https://ollama.com) con `llama3.2` para las respuestas generadas (opcional). Desde esta carpeta:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 .\.venv\Scripts\python.exe backend\manage.py migrate
 .\.venv\Scripts\python.exe backend\manage.py sembrar_demo
-.\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
-```
-
-Se usa el ejecutable del entorno directamente; no es necesario cambiar la política de ejecución de PowerShell. Mantén abierta esta terminal. Visita `http://127.0.0.1:8000/api/catalogo/` y comprueba que aparecen cuatro paquetes. El ZIP incluye `backend/db.sqlite3` con datos de demostración; migraciones y semilla también permiten reconstruirla desde cero. La semilla crea/actualiza el catálogo, restablece disponibilidad y no borra órdenes.
-
-En Linux/macOS:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python backend/manage.py migrate
-.venv/bin/python backend/manage.py sembrar_demo
-.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
-```
-
-## Inicio rápido: Flutter web
-
-Abre una **segunda terminal** desde la raíz:
-
-```powershell
+ollama pull llama3.2:latest
 cd flutter_app
 flutter pub get
-flutter run -d chrome --web-port=5173 --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
+flutter build web --release --no-web-resources-cdn
 ```
 
-Si usas Edge: sustituye `-d chrome` por `-d edge`. El backend permite CORS para `http://localhost:5173` y `http://127.0.0.1:5173`. Si cambias el puerto, cambia también la variable de entorno del backend y reinícialo:
+| Quiero | Abro |
+|---|---|
+| Web local | `INICIAR_DEMO.cmd` → http://127.0.0.1:5173 |
+| App de escritorio (Windows) | `INSTALAR_ESCRITORIO.cmd` (descarga el Release) y `INICIAR_DEMO.cmd` abierto |
+| Android por USB | `INSTALAR_ANDROID.cmd` |
+| Android en emulador | `ABRIR_ANDROID.cmd` |
+| Android por Wi-Fi | `INICIAR_WIFI.cmd` ([regla de firewall](entrega_android/WIFI.md)) |
 
-```powershell
-$env:CORS_ALLOWED_ORIGINS="http://localhost:5300,http://127.0.0.1:5300"
-```
+En Linux/macOS usa `.venv/bin/python` y `python scripts/iniciar_demo.py`. `backend/.env` es opcional (copia [`.env.example`](backend/.env.example)); Git lo ignora. La semilla carga diez paquetes y no borra órdenes.
 
-Las variables de `backend/.env.example` son ejemplos: el proyecto **no carga `.env` automáticamente**. Se exportan en la terminal. `API_BASE_URL` se define al compilar; después de cambiarla detén la app y ejecútala de nuevo. La URL termina en `/api`, sin duplicar `/api/api`.
+### Dirección del servidor
 
-## Android
+| Compilación | Servidor que usa |
+|---|---|
+| Sin `API_BASE_URL` (Android y escritorio) | Última que funcionó → `127.0.0.1:8000` (PC o `adb reverse`) → `10.0.2.2:8000` (emulador) → búsqueda UDP en la Wi-Fi |
+| Sin `API_BASE_URL` (web) | `http://127.0.0.1:8000/api` |
+| `--dart-define=API_BASE_URL=https://servidor/api` | Solo esa |
+| `--dart-define=API_BASE_URL=mismo-origen` | El dominio donde se abrió la web (despliegue) |
 
-**APK actual de P1 + P2: 1.1.0+2, del 24/11/2026:** [descargar Lumina-Optica-P1-P2.apk](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases/download/lumina-p1-p2-v1.1.0-2026-11-24/Lumina-Optica-P1-P2.apk). Guarda la descarga en `entrega_android/`. Para abrirlo en el emulador de esta PC ejecuta **`ABRIR_ANDROID.cmd`** desde la raíz de la aplicación. Inicia el AVD, instala la app y conecta su puerto 8000 al mismo Django mediante `adb reverse`. Consulta [las instrucciones Android](entrega_android/LEEME.md) y [la verificación actual del teléfono](evidencias/2026-11-24/configuracion/telefono_1_1_0.json). El APK es debug para demostración, con firma verificada; el código fuente y comandos permiten regenerarlo.
-
-Con el emulador activo:
-
-```powershell
-cd flutter_app
-flutter devices
-flutter run -d ID_DEL_EMULADOR --dart-define=API_BASE_URL=http://10.0.2.2:8000/api
-```
-
-El manifest principal incluye el permiso INTERNET; el manifest de **debug** habilita HTTP local. La versión release debe usar HTTPS. Para un teléfono físico, conecta ambos equipos a la misma red, utiliza la IP de tu PC en `API_BASE_URL` y arranca Django así (ejemplo: IP 192.168.1.50):
-
-```powershell
-$env:DJANGO_ALLOWED_HOSTS="localhost,127.0.0.1,10.0.2.2,192.168.1.50"
-.\.venv\Scripts\python.exe backend\manage.py runserver 0.0.0.0:8000
-```
-
-Revisa la regla de firewall para el puerto 8000 en la red privada si eliges conexión por Wi-Fi. `localhost` en Android apunta al dispositivo; el acceso `ABRIR_ANDROID.cmd` usa un túnel ADB que redirige ese puerto a la PC. El código compartido cubre P1 y P2; la revisión Android posterior a la web se documenta por separado y no implica implementar microservicios ni gateway de P3.
+El APK release solo admite HTTP si se compila con `-P luminaHttp=true` (demo local). Con HTTPS no hace falta.
 
 ## Demostración de cinco minutos
 
-1. En **Catálogo**, busca `Claridad`, abre su detalle y vuelve. Limpia la búsqueda para ver las cuatro opciones.
-2. Abre **Mi recomendación**. El formulario inicia con pantalla `8`, exterior `1`, presupuesto `700`, uso `Oficina`, preferencia fotocromática desactivada.
-3. Pulsa **Obtener recomendación**. El árbol propone `antirreflejante` (Claridad, $1,100) con 85%; la regla de presupuesto lo descarta y elige `esencial` (Esencial, $650). La confianza para la alternativa final es **0%**, un resultado real que la UI muestra sin inflarlo.
-4. Explica que 0% significa que el árbol no asignó masa a esa clase en esa hoja; la política comercial garantiza restricciones, no confianza estadística. Ante empates se ordena por código; no hay una promesa de que la alternativa sea la óptima. En una versión real se podría pedir revisión humana bajo un umbral justificado.
-5. Revisa el ranking y los motivos. Pulsa **Registrar solicitud y obtener folio**; confirma en el diálogo.
-6. Copia el folio. Vuelve al inicio, abre **Consultar folio**, pégalo y comprueba el paquete, precio y perfil históricos.
-7. Repite con presupuesto `3000`: el modelo y las reglas coinciden en Claridad. Repite con `500`: aparece error de negocio y no se guarda orden.
-8. Activa fotocromático con presupuesto `700`: no hay opción válida. Con presupuesto `2000`, sí se puede recomendar Transición.
-
-## Regenerar los datos y el modelo
-
-Desde la raíz y sin el servidor en ejecución:
-
-```powershell
-.\.venv\Scripts\python.exe ml\generar_datos.py
-.\.venv\Scripts\python.exe ml\entrenar.py
-```
-
-La primera orden regenera 1,200 filas con semilla 22121280. La segunda separa 960 para entrenamiento y 240 para prueba (estratificado, semilla 42), entrena un Pipeline con OneHotEncoder y árbol (profundidad 6, hoja mínima 12), y escribe `.joblib`, `ml/metricas.json` y `ml/arbol.txt`. Reinicia Django: el modelo se mantiene en caché por proceso.
-
-Se fijan las versiones en `requirements.txt` para que entrenamiento y carga usen el mismo scikit-learn. El artefacto se genera con código propio y no debe reemplazarse por un `.joblib` de origen desconocido. La accuracy de 93.75% mide reproducción de etiquetas sintéticas en la partición de prueba. No demuestra desempeño clínico, generalización a clientes reales ni cumplimiento de las reglas: esas restricciones se verifican aparte.
+1. **Catálogo:** busca `Claridad`, abre el detalle y vuelve.
+2. **Mi recomendación** → *No tengo o no la sé*, 9 h de pantalla, $1,000 → corrección Claridad → Esencial, ranking y motivos.
+3. **Generar pedido y pagar** → crea una cuenta → folio «pendiente de pago».
+4. Paga con *Rechazada* (no confirma) y luego con *Visa aprobada* → «confirmado» y autorización.
+5. Repite con graduación: OD miopía 6, astigmatismo 2, eje 90; OI hipermetropía 3, astigmatismo 1, eje 170; $5,000 → Alto Índice 1.67 y paquetes descartados por ojo.
+6. Cierra sesión y consulta el folio: solo se ve el resumen, no la receta.
+7. **Asistente:** `hola`, `quiero rastrear mi orden` (con el folio), `¿Qué diferencia hay entre el cilindro y el eje?`, `¿Quién ganó el partido de fútbol?`.
 
 ## API
 
-### P2: entrenar y demostrar el asistente
-
-Desde la raíz, usando el mismo entorno que el backend:
-
-```powershell
-.\.venv\Scripts\python.exe ml\generar_intenciones.py
-.\.venv\Scripts\python.exe ml\entrenar_asistente.py
-.\.venv\Scripts\python.exe ml\indexar_corpus.py
-```
-
-El dataset tiene 160 frases y ocho intenciones. La partición estratificada reserva 32 para prueba y usa 128 para entrenamiento; la accuracy medida es **75 %** (24/32), antes del umbral de aclaración. Los errores se entregan en `ml/prueba_asistente.csv`. Reinicia Django al cambiar los artefactos: los modelos y el índice permanecen en caché por proceso.
-
-En **Asistente**, escribe `hola`, `qué paquetes ofrecen`, `quiero rastrear mi orden`, `explica mi orden`, `cuál es el horario de atención` y `quién ganó el partido de fútbol`. Para seguimiento/explicación pega un folio creado desde P1 en el campo de referencia. `qué paquete me recomiendas` abre el formulario P1: el chat no inventa una clase. Consulta la guía conjunta para distinguir entrenamiento de intenciones, corpus público y datos actuales de SQLite.
-
-Para repetir las capturas conjuntas con la demo activa y Playwright instalado:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\capturar_navegador.py --con-asistente --salida evidencias\2026-11-17
-```
-
-Usa `--chrome RUTA_AL_EJECUTABLE` si tu navegador no está en la ruta predeterminada. El comando registra una solicitud demo y verifica que el chat use el mismo folio. El viewport móvil es una comprobación de diseño adaptable en navegador, no una prueba Android.
-
-Para regenerar los documentos conjuntos sin sobrescribir los informes históricos:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r docs\requirements-documentos.txt
-.\.venv\Scripts\python.exe scripts\exportar_guias.py
-```
-
-### Endpoints
-
-Todos los endpoints terminan con `/`. Los POST de recomendación y orden reciben el perfil completo, **sin precio, clase final ni confianza enviados por Flutter**. El POST del asistente recibe `mensaje` y, opcionalmente, `folio` o un `perfil` completo para delegar en el recomendador.
+Las rutas terminan en `/`. Los POST usan `Content-Type: application/json` y la sesión viaja en `Authorization: Bearer <token>`. Flutter nunca envía precio, clase ni confianza.
 
 | Método | Ruta | Resultado |
 |---|---|---|
 | GET | `/api/salud/` | Estado de la API |
-| GET | `/api/catalogo/?q=Claridad` | Lista y búsqueda por nombre |
-| GET | `/api/catalogo/esencial/` | Detalle de un paquete |
-| POST | `/api/asistente/` | Mensaje y folio opcional → intención, respuesta, fuentes, acción y datos |
-| POST | `/api/recomendaciones/` | Vista previa con modelo + reglas; no guarda |
-| POST | `/api/ordenes/` | Recalcula, guarda y devuelve folio; requiere `Idempotency-Key` UUID |
-| GET | `/api/ordenes/<folio>/` | Resultado histórico de la orden |
+| GET | `/api/catalogo/?q=` · `/api/catalogo/<codigo>/` | Lista con búsqueda · detalle |
+| POST | `/api/recomendaciones/` | Modelo + reglas, ranking y variables; no guarda |
+| POST | `/api/ordenes/` | Recalcula y guarda con folio. Pide sesión e `Idempotency-Key` |
+| GET | `/api/ordenes/` | Pedidos de la cuenta |
+| GET | `/api/ordenes/<folio>/` | Resumen; completo solo para quien lo hizo |
+| POST | `/api/ordenes/<folio>/pago/` | Cobro simulado (402 si se rechaza) |
+| POST | `/api/asistente/` | `intencion`, `respuesta`, `fuentes`, `modo_respuesta` |
+| POST | `/api/cuenta/registro/` · `entrar/` · `salir/` | Cuenta y token |
+| GET | `/api/cuenta/` · `/api/cuenta/google/` | Cuenta activa · si hay acceso con Google |
+| POST | `/api/cuenta/google/iniciar/` · `completar/` | Acceso con Google en dos pasos |
 
-```json
-{
-  "horas_pantalla": 8,
-  "horas_exterior": 1,
-  "presupuesto": 700,
-  "uso_principal": "oficina",
-  "prefiere_fotocromatico": false
-}
-```
+Tarjetas de prueba (cualquier vigencia futura y CVV de 3 dígitos): `4242 4242 4242 4242` aprobada, `5555 5555 5555 4444` aprobada, `4000 0000 0000 0002` rechazada, `4000 0000 0000 9995` sin fondos. Cualquier otro número se rechaza para que nadie escriba una real.
 
-En `evidencias/02_recomendacion.json` hay una respuesta real completa. Los códigos son 200 (consulta o reintento de confirmación), 201 (orden creada), 400 (entrada/clave inválida), 404 (recurso inexistente), 405 (método), 409 (clave reutilizada con otro perfil), 413 (cuerpo grande), 415 (Content-Type), 422 (sin alternativa elegible), 503 (modelo ausente). La ruta de consulta exige un UUID válido; una ruta mal formada responde 404 del enrutador Django.
+## Estructura
 
-## Verificación
+| Carpeta | Responsabilidad |
+|---|---|
+| `backend/optica/` | Modelos, API, reglas, recomendador, asistente, cuentas, Google y pagos |
+| `backend/optica/modelo/` | Tres `.joblib`: árbol, intenciones e índice del corpus |
+| `ml/` | Datos sintéticos, generación, entrenamiento, corpus y métricas |
+| `flutter_app/lib/` | Cliente único: `data/` (HTTP, localizador, plataforma), `models/`, `screens/`, `widgets/` |
+| `flutter_app/{web,android,windows,linux}/` | Empaquetado por plataforma |
+| `scripts/` | Demo, Wi-Fi, instaladores, verificación y capturas |
+| `despliegue/` | Contenedor Docker |
+| `evidencias/` | Capturas y validaciones por fecha |
 
-Backend desde raíz:
+## Regenerar datos y modelos
 
 ```powershell
-.\.venv\Scripts\python.exe backend\manage.py check
+.\.venv\Scripts\python.exe ml\generar_datos.py
+.\.venv\Scripts\python.exe ml\entrenar.py
+.\.venv\Scripts\python.exe ml\generar_intenciones.py
+.\.venv\Scripts\python.exe ml\entrenar_asistente_v2.py
+.\.venv\Scripts\python.exe ml\indexar_corpus.py
+```
+
+El recomendador usa 15 000 perfiles sintéticos únicos (12 000 de entrenamiento, 3 000 de prueba; semillas 22121280 y 42) y obtiene **92.9 %** de acierto sobre etiquetas simuladas. El clasificador del asistente obtiene **73 %** en 100 frases de prueba (80.8 % en las que responde). Miden el aprendizaje de la simulación, no desempeño clínico: [ml/metricas.json](ml/metricas.json) y [ml/metricas_asistente.json](ml/metricas_asistente.json). Reinicia Django tras reentrenar.
+
+## Verificar
+
+```powershell
 .\.venv\Scripts\python.exe backend\manage.py test optica
-.\.venv\Scripts\python.exe scripts\verificar_api.py
+.\.venv\Scripts\python.exe scripts\test_wifi_demo.py
+.\.venv\Scripts\python.exe scripts\verificar_api.py     # con Django encendido
+cd flutter_app; flutter analyze; flutter test
 ```
 
-El tercer comando requiere Django activo y registra una orden demo. Comprueba original/final, POST, reintento idempotente y GET por folio. Con una base modificada debes restaurar el catálogo mediante `sembrar_demo` para reproducir los importes de la prueba.
+Para repetir las capturas: `pip install -r scripts\requirements-evidencias.txt` y `scripts\capturar_v200.py`. Los scripts de captura anteriores corresponden a versiones previas de la interfaz.
 
-Flutter, desde `flutter_app`:
+## Git y entregas
 
-```powershell
-flutter analyze
-flutter test
-flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
-```
+Trabaja desde la raíz **Topicos-Web-y-Movil-2026**. En esta PC la carpeta de Lúmina conserva un `.git` antiguo sin remoto: usa `GIT_LUMINA.cmd status` o `git -C <raíz>` para no consultarlo. Al clonar no aparece. Para actualizar: `git switch main`, `git pull --ff-only` y `flutter pub get`.
 
-El registro de validación, versiones y límites de lo comprobado está en `evidencias/VALIDACION.md`.
-
-## Administrar los datos
-
-```powershell
-.\.venv\Scripts\python.exe backend\manage.py createsuperuser
-```
-
-Define tus propias credenciales y entra a `http://127.0.0.1:8000/admin/`. Puedes marcar un paquete como no disponible para probar la regla. No borres ni renombres códigos usados como clases del modelo; si añades una nueva clase, necesitas datos, entrenamiento y una revisión del contrato. El precio confirmado y el snapshot de cada orden permanecen históricos aunque edites el catálogo.
+| Workflow | Cuándo corre | Qué produce |
+|---|---|---|
+| `flutter-web.yml` | Push que toca Flutter | Análisis, pruebas y web |
+| `lumina-apps.yml` | Etiqueta `lumina-vX.Y.Z` | Release con web, Android, Windows y Linux |
+| `flutter-android-release.yml` | Etiqueta `vX.Y.Z` | APK de la práctica de Actions |
+| `lumina-deploy.yml` | Push a `main` | Pruebas y, si hay credenciales, despliegue |
 
 ## Decisiones y límites
 
-- Monolito Django con API: una app cliente separada no constituye microservicios.
-- SQLite: apropiado para una demostración individual local; no se promete concurrencia de producción.
-- API pública sin datos personales ni autenticación del comprador. El folio UUID dificulta adivinar solicitudes, pero no sustituye autorización. Antes de manejar clientes reales harían falta identidad, permisos, límites de consumo y HTTPS.
-- El admin conserva sus mecanismos de sesión y CSRF. Solo los endpoints públicos JSON están exentos de CSRF; no aceptan sesión como autorización.
-- Orden equivale a solicitud académica. No hay pago real, graduación médica, envío ni descuento de existencias físicas. `disponible` representa disponibilidad del paquete, no inventario por unidad.
-- El sistema revalida al confirmar: una recomendación preliminar puede cambiar si cambian catálogo, disponibilidad o modelo. La pantalla de orden presenta el resultado final efectivamente guardado.
-- Los PDF, README y guía aportados se usaron como referencias y se contrastaron con los apuntes y el código local. Las afirmaciones de validación anteriores se distinguen de las comprobaciones de esta revisión en Windows.
+- Monolito: una app cliente separada no lo convierte en microservicios. Gateway y P3 quedan fuera.
+- SQLite es suficiente para la demo local; no se promete concurrencia de producción.
+- El token de sesión se guarda en el almacenamiento local de cada dispositivo y vence a los 30 días. No hay verificación de correo ni recuperación de contraseña.
+- Por Wi-Fi local el tráfico es HTTP sin cifrar y la app confía en el servidor que responde a la búsqueda: úsalo en una red propia y con datos ficticios. Un servidor público usa HTTPS.
+- Los pagos son simulados: no hay cobro, factura, envío ni descuento de existencias.
+- El eje y la distancia pupilar se guardan para la revisión profesional; el modelo no los usa.
 
-## Historial y repositorio
+## Uso de IA
 
-El código vive en <https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026> (carpeta `Proyecto_1_Optica_22121280`). `docs/HISTORIAL.txt` conserva el registro del repositorio local inicial del 10/11. Los APK se publican en *Releases* y la web se despliega con `.github/workflows/lumina-deploy.yml`. No subas `.venv`, `.dart_tool`, `build`, `build_despliegue`, credenciales ni bases locales; `.gitignore` ya los excluye. Conserva `pubspec.lock`, migraciones, CSV y `.joblib`.
+Se usaron asistentes de IA (**OpenAI Codex** y **Claude Code**) para generar y revisar código, pruebas, diseño, despliegue y documentación a partir de las decisiones del estudiante, como permiten los [apuntes](https://ealcaraz85.github.io/topicoswebmobil/) (apartado de desarrollo con IA). Los datos, generadores, entrenamiento y métricas están en `ml/`; ninguna métrica se escribió a mano. Auditoría del 01/12/2026 con modelos locales: [informe](../../actividades/auditoria-ia/22121280_rodriguez.md).
 
-## Uso de IA y responsabilidad académica
+## Créditos
 
-Ver [Uso de IA en este avance](#uso-de-ia-en-este-avance). Las métricas reportadas son las que producen los scripts de `ml/`; ninguna se escribió a mano.
+Fotografías bajo la [licencia de Pexels](https://www.pexels.com/license/): [Esencial, Pixabay](https://www.pexels.com/photo/gold-framed-eye-glasses-53177/), [Claridad, Saliem Moeslan](https://www.pexels.com/photo/close-up-shot-of-a-pair-of-eyeglasses-13430489/), [Transición, Evgeniy Alekseyev](https://www.pexels.com/photo/a-close-up-shot-of-an-eyeglasses-on-white-surface-7357976/), [Integral, Curtis Adams](https://www.pexels.com/photo/close-up-of-eyeglasses-17246017/) y [portada, Evgeniy Alekseyev](https://www.pexels.com/photo/eyeglasses-in-close-up-shot-7357970/). Son referencias visuales, no inventario. Detalle en `flutter_app/assets/images/sources.json`; Roboto y su licencia en `flutter_app/assets/fonts/`.
 
-## Cómo se produjeron las capturas originales (00–09)
+## Antecedentes
 
-Las imágenes PNG muestran los widgets reales de la aplicación ejecutados con `LiveTestWidgetsFlutterBinding` y `flutter_tester`. El cliente hizo peticiones HTTP al backend Django con el árbol entrenado y la base SQLite; no se usó `MockClient` para estas capturas. La tipografía Roboto y los iconos se cargaron del SDK. La build web se comprobó por compilación; la captura automatizada en Chromium no pudo ejecutarse por las restricciones de sockets de este entorno. No se presentan estas imágenes como capturas de navegador o emulador.
-
-Para regenerarlas, mantén Django activo en el puerto 8000. En otra terminal, desde `flutter_app`:
-
-```powershell
-$env:FLUTTER_ROOT="C:\src\flutter" # ajusta a donde instalaste el SDK
-flutter test tool\capturar_evidencias.dart --update-goldens
-```
-
-Este comando registra una solicitud de prueba y actualiza las evidencias. No forma parte de `flutter test` normal, que usa dobles HTTP y no requiere el backend. La versión móvil del formulario en las capturas es un viewport de 390 × 844; no implica ejecución en un teléfono.
-
-## Capturas de Chrome de esta revisión (10–17)
-
-La revisión del 11/11/2026 también ejecutó la build web en Chrome con la API real. Se comprobó recomendación → reglas → registro → folio → consulta y ausencia de opciones; no hubo errores JavaScript. Los anexos del PDF actualizado utilizan estas capturas. Para regenerarlas con la demo activa:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r scripts\requirements-evidencias.txt
-.\.venv\Scripts\python.exe scripts\capturar_navegador.py
-```
-
-Requiere Chrome instalado; no descarga otro navegador. El comando crea una solicitud de demostración y guarda ocho PNG y `evidencias/recorrido_chrome.json`. Consulta [la validación local](evidencias/VALIDACION_LOCAL_2026-11-11.md) para distinguir las comprobaciones de Windows de las evidencias previas.
-
-## Regenerar los informes de entrega
-
-Desde la raíz del proyecto, con Python 3.12:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r docs\requirements-documentos.txt
-.\.venv\Scripts\python.exe scripts\generar_informes.py
-```
-
-El generador usa Arial en Windows y DejaVu Sans en Linux. Regenera ambos PDF y las fuentes Markdown del avance y de patrones. La fecha de entrega predeterminada es 12/11/2026; puedes cambiarla con `$env:FECHA_ENTREGA="2026-11-12"` antes de ejecutarlo. Requiere conservar `docs/diagramas/`, `ml/metricas.json` y las evidencias JSON/PNG del proyecto.
-
-## Preparar el ZIP de entrega
-
-Detén la demo con Ctrl+C y ejecuta:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\empaquetar_entrega.py
-```
-
-El ZIP se escribe en la carpeta superior. Incluye código backend y Flutter, CSV, modelo entrenado, SQLite demo, informes, diagramas y evidencias. Excluye entornos, SDK, build web, cachés, `.git` y configuración local. En otro equipo se instala y compila siguiendo este README. El historial local previo está exportado en `docs/HISTORIAL.txt`; la revisión actual está descrita en `docs/REVISION_2026-11-11.md` y no se ha publicado en un remoto.
+[Avance de análisis P1](docs/Avance_Analisis_22121280.pdf), [patrones P1](docs/Analisis_Patrones_22121280.pdf), [relación con los apuntes](docs/RELACION_APUNTES.md), [validación P1+P2 del 17/11](evidencias/VALIDACION_P1_P2_2026-11-17.md) y las evidencias por fecha conservan el estado de cada entrega.

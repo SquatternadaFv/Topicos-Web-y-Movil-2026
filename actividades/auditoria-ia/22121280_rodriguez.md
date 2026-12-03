@@ -53,6 +53,6 @@ Las dos recibieron **exactamente la misma entrada** mediante [`ejecutar_auditori
 
 ## 6. Pendientes y por qué
 
-- **Hallazgo 2 (URL base del APK):** aceptado. El APK de Releases se compila con la variable `LUMINA_API_URL` cuando hay servidor público; sin ella apunta a la PC local y el diálogo Conexión permite cambiarla.
+- **Hallazgo 2 (URL base del APK):** resuelto en Lúmina 2.0.0 (02/12/2026); la tabla conserva lo que había el 01/12. El diálogo Conexión ya no existe: si el APK se compila con `LUMINA_API_URL`, usa solo esa dirección; si no, la app busca sola el servidor (`localizador.dart`): prueba la última dirección que funcionó, la PC o el túnel USB y, al final, pregunta por difusión en la Wi-Fi.
 - **Segunda opinión en la nube:** no se usó para no enviar código a terceros; las dos opiniones son locales.
 - **Precisión del LLM:** al redactar, Llama 3.2 puede simplificar (por ejemplo, mezclar «dioptrías y grados» en una frase). Los precios, folios y la elección del paquete nunca salen del LLM.

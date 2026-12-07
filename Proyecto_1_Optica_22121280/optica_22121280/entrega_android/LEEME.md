@@ -1,6 +1,6 @@
-# App Android: Lúmina 2.0.1
+# App Android: Lúmina 2.1.0
 
-La app encuentra sola al servidor: no hay que escribir ninguna IP. El APK local es `Lumina-Optica-WiFi.apk` (2.0.1+8, release con firma de demostración); sirve por USB, en emulador y por Wi-Fi. El repositorio no guarda APK: se compila con el comando de abajo o se descarga del [Release](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases). `apk_info_wifi.json` y `WIFI_SHA256SUMS.txt` identifican la compilación local.
+La app encuentra sola al servidor: no hay que escribir ninguna IP. El APK local es `Lumina-Optica-WiFi.apk` (2.1.0+9, release con firma de demostración); sirve por USB, en emulador y por Wi-Fi. El repositorio no guarda APK: se compila con el comando de abajo o se descarga del [Release](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases). `apk_info_wifi.json` y `WIFI_SHA256SUMS.txt` identifican la compilación local.
 
 | Forma | Pasos |
 |---|---|
@@ -28,3 +28,5 @@ Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\entrega_android\Lumin
 El 02/12/2026 se actualizó el emulador Android de 1.0.0 a 2.0.0 con `scripts/android_demo.py` y se completó graduación → recomendación → registro → pago → «Mis pedidos» sin escribir direcciones; al reinstalar se conservó la sesión. Capturas en `evidencias/2026-12-02/android/`. La búsqueda por Wi-Fi está cubierta por pruebas automáticas; falta repetirla con un teléfono físico.
 
 El 07/12/2026 la 2.0.1 se instaló sobre la 2.0.0 en el emulador (API 37) sin desinstalar, porque comparten la firma local. El logo nuevo aparece en el lanzador ([captura](../evidencias/2026-12-07/icono_android_cajon.png)) y la app abre normal. Pruebas: Flutter 27, backend 61, Wi-Fi 9.
+
+El 07/12/2026 la 2.1.0 (rediseño de tienda) se instaló sobre la 2.0.1 en el mismo emulador, también sin desinstalar, y abre con el diseño nuevo ([captura](../evidencias/2026-12-07/diseno/a01_android_inicio.png)). Pruebas: Flutter 29, backend 61, Wi-Fi 9.

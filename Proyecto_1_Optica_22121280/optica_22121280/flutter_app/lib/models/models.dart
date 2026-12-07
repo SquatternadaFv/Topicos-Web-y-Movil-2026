@@ -52,6 +52,9 @@ class Orden {
   String get paquete => completa
       ? recomendacion.paquete.nombre
       : (json['paquete'] as Json)['nombre'] as String;
+  String get codigoPaquete => completa
+      ? recomendacion.paquete.codigo
+      : (json['paquete'] as Json)['codigo'] as String;
   Recomendacion get recomendacion =>
       Recomendacion(json['recomendacion'] as Json);
 }

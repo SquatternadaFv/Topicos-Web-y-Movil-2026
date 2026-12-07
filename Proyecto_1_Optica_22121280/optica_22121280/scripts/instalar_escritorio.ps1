@@ -1,7 +1,7 @@
 ﻿# Instala o actualiza Lúmina de escritorio para el usuario actual, sin permisos de administrador.
 # Descarga el ZIP que GitHub Actions publicó en el Release y comprueba su SHA-256.
 param(
-    [string]$Version = 'lumina-v2.0.1',
+    [string]$Version = 'lumina-v2.1.0',
     [string]$Zip,
     [string]$Destino = (Join-Path $env:LOCALAPPDATA 'Programs\LuminaOptica')
 )

@@ -1,4 +1,4 @@
-"""Dibuja el logo de Lúmina y genera los íconos de Android, Windows y web.
+"""Dibuja el logo de Lúmina y genera los íconos de Android, Windows y web, y el logo de la app.
 
 El logo es una lente hecha de puntos: los del centro son grandes y claros, y se
 apagan hacia el borde, como la luz que un lente concentra. Retoma el ícono que la
@@ -107,8 +107,16 @@ def web():
         icono(t, 'lleno', 0.5).save(APP / f'web/icons/Icon-maskable-{t}.png', optimize=True)
 
 
+def marca():
+    """Logo dentro de la app: la loseta para fondos claros y solo la lente para fondos oscuros."""
+    imagenes = APP / 'assets/images'
+    icono(256, 'loseta', 0.62, margen=0.02).save(imagenes / 'logo.png', optimize=True)
+    icono(256, None, 0.94, rejilla=3).save(imagenes / 'logo_claro.png', optimize=True)
+
+
 if __name__ == '__main__':
     android()
     windows()
     web()
+    marca()
     print('Íconos generados en', APP)

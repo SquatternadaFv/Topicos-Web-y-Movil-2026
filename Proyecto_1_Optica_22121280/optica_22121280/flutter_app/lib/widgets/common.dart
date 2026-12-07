@@ -8,6 +8,32 @@ const muted = Color(0xFF726B78);
 const line = Color(0xFFE6E1E8);
 const lilac = Color(0xFFF0EAF7);
 
+/// '1100.00' → '$1,100' (o '$1,100.00' con centavos), como en una tienda.
+String pesos(String valor, {bool centavos = false}) {
+  final partes = (double.tryParse(valor) ?? 0).toStringAsFixed(2).split('.');
+  final miles = partes.first.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => ',',
+  );
+  return centavos ? '\$$miles.${partes.last}' : '\$$miles';
+}
+
+/// Los primeros 8 caracteres del folio, para nombrar el pedido.
+String folioCorto(String folio) => folio.split('-').first.toUpperCase();
+
+const _meses = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', //
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/// '2026-12-02T16:30:00Z' → '2 de diciembre de 2026' (con la hora local si se pide).
+String fechaLarga(String iso, {bool hora = false}) {
+  final f = DateTime.parse(iso).toLocal();
+  final texto = '${f.day} de ${_meses[f.month - 1]} de ${f.year}';
+  if (!hora) return texto;
+  return '$texto, ${f.hour.toString().padLeft(2, '0')}:${f.minute.toString().padLeft(2, '0')}';
+}
+
 class PageBody extends StatelessWidget {
   final Widget child;
   final double maxWidth;

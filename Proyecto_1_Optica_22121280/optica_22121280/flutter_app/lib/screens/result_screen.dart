@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 import '../data/api_client.dart';
 import '../models/models.dart';
 import '../widgets/common.dart';
+import '../widgets/tienda.dart';
 import 'account_screen.dart';
 import 'payment_screen.dart';
 
@@ -30,8 +31,12 @@ class RecommendationView extends StatelessWidget {
         ),
       ),
       Text(
-        '\$${result.paquete.precio} MXN',
-        style: const TextStyle(fontSize: 22, color: ink),
+        '${pesos(result.paquete.precio, centavos: true)} MXN',
+        style: const TextStyle(
+          fontSize: 22,
+          color: ink,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       const SizedBox(height: 18),
       FichaOpticaView(ficha: result.paquete.fichaOptica),
@@ -136,7 +141,7 @@ class RecommendationView extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   (r['motivos'] as List).isEmpty
-                      ? 'Cumple las reglas · \$${r['precio']} MXN'
+                      ? 'Cumple las reglas · ${pesos('${r['precio']}', centavos: true)} MXN'
                       : (r['motivos'] as List).join(' '),
                   style: const TextStyle(fontSize: 12),
                 ),
@@ -285,12 +290,31 @@ class _ResultScreenState extends State<ResultScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Tu recomendación')),
+    appBar: tiendaAppBar(context),
     body: SingleChildScrollView(
       child: PageBody(
+        maxWidth: 880,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const MigasDePan(ruta: ['Recomendador', 'Resultado']),
+            const SizedBox(height: 20),
+            const PasosCompra(actual: 0),
+            const SizedBox(height: 28),
+            const Text(
+              'Tu recomendación',
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Revisa el paquete sugerido y genera tu pedido para pagarlo.',
+              style: TextStyle(color: muted),
+            ),
+            const SizedBox(height: 24),
             RecommendationView(result: widget.recommendation),
             const SizedBox(height: 24),
             if (error != null)
@@ -299,12 +323,21 @@ class _ResultScreenState extends State<ResultScreen> {
                 child: Text(error!, style: const TextStyle(color: Colors.red)),
               ),
             if (widget.recommendation.requiereRevision)
-              const ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.fact_check_outlined),
-                title: Text('Revisión profesional'),
-                subtitle: Text(
-                  'Después del pago simulado, el pedido queda pendiente de revisión: el profesional confirma diseño, montaje y rangos del proveedor.',
+              Container(
+                margin: const EdgeInsets.only(bottom: 18),
+                decoration: BoxDecoration(
+                  color: lilac,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const ListTile(
+                  leading: Icon(Icons.fact_check_outlined, color: ink),
+                  title: Text(
+                    'Revisión profesional',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    'Después del pago simulado, el pedido queda pendiente de revisión: el profesional confirma diseño, montaje y rangos del proveedor.',
+                  ),
                 ),
               ),
             FilledButton.icon(

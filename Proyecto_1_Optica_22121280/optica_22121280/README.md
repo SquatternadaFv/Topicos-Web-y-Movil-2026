@@ -2,7 +2,7 @@
 
 **Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**
 Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia
-Tópicos Selectos de Tecnologías Web y Móvil · **Versión 2.0.1 (07/12/2026)**
+Tópicos Selectos de Tecnologías Web y Móvil · **Versión 2.1.0 (07/12/2026)**
 
 Lúmina recomienda un **paquete de lentes** a partir de la graduación de cada ojo, la rutina y el presupuesto; muestra qué decidió el modelo y qué corrigieron las reglas; genera el pedido con folio y lo cobra con una **pasarela simulada**. Un asistente responde sobre productos, folios y óptica general. Es un monolito Django + SQLite con una sola app Flutter para **web, Android, Windows y Linux**.
 
@@ -15,6 +15,18 @@ Lúmina recomienda un **paquete de lentes** a partir de la graduación de cada o
 | Acceso con Google | [docs/GOOGLE.md](docs/GOOGLE.md) |
 | Android y Wi-Fi | [entrega_android/LEEME.md](entrega_android/LEEME.md) · [entrega_android/WIFI.md](entrega_android/WIFI.md) |
 | Despliegue en un contenedor | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
+
+## Qué cambia en la 2.1.0
+
+Rediseño con la estructura de una óptica en línea, sin cambiar la paleta (tinta, lila y crema):
+
+- **Encabezado de tienda:** franja de avisos, logo, buscador, cuenta y «Mis pedidos». **El logo lleva siempre a la página principal**, desde cualquier sección o pantalla abierta, y limpia la búsqueda.
+- **Página principal:** portada, beneficios, compra por tipo de lente (monofocales, progresivos, fotocromáticos), tarjetas de producto con precio, ayudas para elegir, «¿Por qué elegir Lúmina?» y pie de página. Cada paquete tiene su página de producto con ficha técnica.
+- **Pasarela de pago:** pasos de compra, vista de la tarjeta mientras se escribe, resumen del pedido y aviso de pago simulado.
+- **Inicio de sesión y registro** lado a lado con los beneficios de la cuenta; **Mis pedidos** con estado de color, foto y total; **Rastrea tu pedido** (consultar folio) con la explicación de cada estado, y una línea de seguimiento en el detalle del pedido.
+- **Logo en la web:** pantalla de carga con el logo mientras arranca Flutter.
+
+Capturas en [`evidencias/2026-12-07/diseno/`](evidencias/2026-12-07/diseno/LEEME.md).
 
 ## Qué cambia en la 2.0.1
 

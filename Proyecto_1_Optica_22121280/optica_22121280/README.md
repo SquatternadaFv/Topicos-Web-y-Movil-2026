@@ -2,7 +2,7 @@
 
 **Eduardo Osvaldo Rodríguez Gutiérrez · 22121280**
 Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia
-Tópicos Selectos de Tecnologías Web y Móvil · **Versión 2.0.0 (02/12/2026)**
+Tópicos Selectos de Tecnologías Web y Móvil · **Versión 2.0.1 (07/12/2026)**
 
 Lúmina recomienda un **paquete de lentes** a partir de la graduación de cada ojo, la rutina y el presupuesto; muestra qué decidió el modelo y qué corrigieron las reglas; genera el pedido con folio y lo cobra con una **pasarela simulada**. Un asistente responde sobre productos, folios y óptica general. Es un monolito Django + SQLite con una sola app Flutter para **web, Android, Windows y Linux**.
 
@@ -15,6 +15,10 @@ Lúmina recomienda un **paquete de lentes** a partir de la graduación de cada o
 | Acceso con Google | [docs/GOOGLE.md](docs/GOOGLE.md) |
 | Android y Wi-Fi | [entrega_android/LEEME.md](entrega_android/LEEME.md) · [entrega_android/WIFI.md](entrega_android/WIFI.md) |
 | Despliegue en un contenedor | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
+
+## Qué cambia en la 2.0.1
+
+- **Logo propio** en Android (ícono adaptable y temático), Windows y web: una lente de puntos con los colores de la app, dibujada por [`scripts/generar_iconos.py`](scripts/generar_iconos.py) en lugar del ícono de Flutter.
 
 ## Qué cambia en la 2.0.0
 

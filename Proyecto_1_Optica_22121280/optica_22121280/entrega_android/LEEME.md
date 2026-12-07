@@ -1,6 +1,6 @@
-# App Android: Lúmina 2.0.0
+# App Android: Lúmina 2.0.1
 
-La app encuentra sola al servidor: no hay que escribir ninguna IP. El APK local es `Lumina-Optica-WiFi.apk` (2.0.0+7, release con firma de demostración); sirve por USB, en emulador y por Wi-Fi. El repositorio no guarda APK: se compila con el comando de abajo o se descarga del [Release](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases). `apk_info_wifi.json` y `WIFI_SHA256SUMS.txt` identifican la compilación local.
+La app encuentra sola al servidor: no hay que escribir ninguna IP. El APK local es `Lumina-Optica-WiFi.apk` (2.0.1+8, release con firma de demostración); sirve por USB, en emulador y por Wi-Fi. El repositorio no guarda APK: se compila con el comando de abajo o se descarga del [Release](https://github.com/SquatternadaFv/Topicos-Web-y-Movil-2026/releases). `apk_info_wifi.json` y `WIFI_SHA256SUMS.txt` identifican la compilación local.
 
 | Forma | Pasos |
 |---|---|
@@ -11,7 +11,7 @@ La app encuentra sola al servidor: no hay que escribir ninguna IP. El APK local 
 
 Conserva abierta la terminal que inició Django. Con varios dispositivos: `scripts\android_demo.py --serial IDENTIFICADOR` (el que muestra `adb devices`). `unauthorized` significa que falta aceptar el permiso en el teléfono.
 
-Si Android rechaza la actualización por una firma distinta (por ejemplo, entre el APK local y el del Release), desinstala la anterior e instala de nuevo. Los pedidos no se pierden: están en el servidor, no en el teléfono.
+Si Android rechaza la actualización por una firma distinta (por ejemplo, entre el APK local y el del Release), desinstala la anterior e instala de nuevo. Los pedidos no se pierden: están en el servidor, no en el teléfono. El APK local siempre lleva la misma firma (la de depuración de esta PC); el del Release cambia de firma en cada compilación de GitHub Actions, porque cada máquina de Actions crea su propia llave de depuración.
 
 ## Recompilar
 
@@ -26,3 +26,5 @@ Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\entrega_android\Lumin
 ## Comprobado
 
 El 02/12/2026 se actualizó el emulador Android de 1.0.0 a 2.0.0 con `scripts/android_demo.py` y se completó graduación → recomendación → registro → pago → «Mis pedidos» sin escribir direcciones; al reinstalar se conservó la sesión. Capturas en `evidencias/2026-12-02/android/`. La búsqueda por Wi-Fi está cubierta por pruebas automáticas; falta repetirla con un teléfono físico.
+
+El 07/12/2026 la 2.0.1 se instaló sobre la 2.0.0 en el emulador (API 37) sin desinstalar, porque comparten la firma local. El logo nuevo aparece en el lanzador ([captura](../evidencias/2026-12-07/icono_android_cajon.png)) y la app abre normal. Pruebas: Flutter 27, backend 61, Wi-Fi 9.

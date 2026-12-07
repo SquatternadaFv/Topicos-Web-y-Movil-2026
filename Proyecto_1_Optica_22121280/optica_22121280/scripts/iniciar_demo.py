@@ -17,6 +17,14 @@ import webbrowser
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class SinCache(SimpleHTTPRequestHandler):
+    """Obliga al navegador a revalidar cada archivo: tras recompilar, se ve la versión nueva al recargar."""
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-cache')
+        super().end_headers()
+
+
 def api_disponible():
     try:
         with urlopen('http://127.0.0.1:8000/api/salud/', timeout=1) as response:
@@ -35,7 +43,7 @@ def main():
         return 1
     try:
         server = ThreadingHTTPServer(
-            ('127.0.0.1', 5173), partial(SimpleHTTPRequestHandler, directory=str(web))
+            ('127.0.0.1', 5173), partial(SinCache, directory=str(web))
         )
     except OSError:
         print('El puerto 5173 está ocupado. Cierra la demo anterior antes de reiniciarla.')
